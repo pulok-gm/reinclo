@@ -70,8 +70,14 @@ fn normalize_phone(p: &str) -> String {
     p.chars().filter(|c| c.is_ascii_digit()).collect()
 }
 
-pub async fn health() -> Json<serde_json::Value> {
-    Json(json!({ "status": "ok", "service": "reinclo" }))
+pub async fn health(State(state): State<AppState>) -> Result<Json<serde_json::Value>, AppError> {
+    sqlx::query("SELECT 1")
+        .fetch_one(&state.db)
+        .await
+        .map_err(AppError::from)?;
+    Ok(Json(
+        json!({ "status": "ok", "service": "reinclo", "database": "ok" }),
+    ))
 }
 
 #[derive(Serialize)]
@@ -130,7 +136,9 @@ pub async fn list_products(State(state): State<AppState>) -> Result<Json<Vec<Pro
     .fetch_all(&state.db)
     .await?;
 
-    Ok(Json(rows.into_iter().map(ProductRow::into_product).collect()))
+    Ok(Json(
+        rows.into_iter().map(ProductRow::into_product).collect(),
+    ))
 }
 
 pub async fn get_product(
@@ -311,7 +319,11 @@ pub async fn checkout(
 
     let payment_method = match req.payment_method.trim() {
         "Cash on Delivery" | "bKash / Nagad" | "Card" => req.payment_method.trim().to_string(),
-        _ => return Err(AppError::BadRequest("Unsupported payment method".to_string())),
+        _ => {
+            return Err(AppError::BadRequest(
+                "Unsupported payment method".to_string(),
+            ))
+        }
     };
 
     let currency = match req.currency.trim().to_uppercase().as_str() {
@@ -335,7 +347,9 @@ pub async fn checkout(
                 "Item quantity must be between 1 and 20".to_string(),
             ));
         }
-        *merged.entry((item.product_id.trim().to_string(), sz)).or_insert(0) += item.qty;
+        *merged
+            .entry((item.product_id.trim().to_string(), sz))
+            .or_insert(0) += item.qty;
     }
 
     let now = Utc::now().timestamp_millis();
@@ -425,8 +439,7 @@ pub async fn checkout(
             .await?
             .ok_or_else(|| AppError::BadRequest(format!("Invalid promo code: {code}")))?;
 
-            let disc = evaluate_promo(&promo, subtotal_usd, now)
-                .map_err(AppError::BadRequest)?;
+            let disc = evaluate_promo(&promo, subtotal_usd, now).map_err(AppError::BadRequest)?;
 
             let inc_res = sqlx::query(
                 "UPDATE promo_codes SET uses_count = uses_count + 1 WHERE code = ? AND (max_uses IS NULL OR uses_count < max_uses)",

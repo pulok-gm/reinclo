@@ -68,15 +68,16 @@ pub struct ProductRow {
 
 impl ProductRow {
     pub fn into_product(self) -> Product {
-        let svg_config: SvgConfig = serde_json::from_str(&self.svg_config_json).unwrap_or(SvgConfig {
-            base_color: "#0E0E11".to_string(),
-            accent_color: "#D9FF00".to_string(),
-            trim_color: "#F4F4F6".to_string(),
-            pattern: "stripes".to_string(),
-            front_mark: "REINCLO".to_string(),
-            back_text: "ARCHIVE".to_string(),
-            number: "01".to_string(),
-        });
+        let svg_config: SvgConfig =
+            serde_json::from_str(&self.svg_config_json).unwrap_or(SvgConfig {
+                base_color: "#0E0E11".to_string(),
+                accent_color: "#D9FF00".to_string(),
+                trim_color: "#F4F4F6".to_string(),
+                pattern: "stripes".to_string(),
+                front_mark: "REINCLO".to_string(),
+                back_text: "ARCHIVE".to_string(),
+                number: "01".to_string(),
+            });
         let gallery_urls: Vec<String> =
             serde_json::from_str(&self.gallery_json).unwrap_or_default();
 

@@ -1377,6 +1377,23 @@ window.setAuthMode = (mode) => {
   document.getElementById("authErrorMsg").classList.add("hidden");
 };
 
+window.requestPasswordReset = async () => {
+  const email = document.getElementById("authEmail").value.trim().toLowerCase();
+  if (!email) {
+    showToast("Enter your email address first");
+    return;
+  }
+  try {
+    await apiFetch("/api/auth/password/forgot", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    });
+    showToast("If the account exists, password reset instructions were created");
+  } catch (err) {
+    showToast(err.message);
+  }
+};
+
 document.getElementById("customerAuthForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = document.getElementById("authEmail").value.trim().toLowerCase();
@@ -1678,13 +1695,30 @@ window.renderAdminOrders = () => {
             <div class="md:col-span-4">
               <input id="track-${esc(o.orderId)}" type="text" value="${esc(o.trackingNote || "")}" placeholder="Courier tracking note..." class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 text-xs text-chrome" />
             </div>
-            <div class="md:col-span-2">
+            <div class="md:col-span-2 space-y-1.5">
               <button type="button" onclick="saveAdminOrder('${esc(o.orderId)}')" class="w-full bg-chrome text-obsidian hover:bg-white py-1.5 rounded-sm font-mono font-bold uppercase text-[11px] transition">Save</button>
+              ${o.paymentStatus === "Paid" ? `<button type="button" onclick="refundAdminOrder('${esc(o.orderId)}')" class="w-full border border-red-900 text-red-400 hover:border-red-400 py-1.5 rounded-sm font-mono font-bold uppercase text-[11px] transition">Refund</button>` : ""}
             </div>
           </div>
         </div>`;
     })
     .join("");
+};
+
+window.refundAdminOrder = async (orderId) => {
+  if (!window.confirm(`Refund ${orderId} and restore sold stock?`)) return;
+  try {
+    await apiFetch(`/api/admin/orders/${encodeURIComponent(orderId)}/refund`, {
+      method: "POST",
+      body: JSON.stringify({ reason: "Refund issued from admin studio" }),
+    });
+    showToast(`Refunded ${orderId} and restored stock`);
+    products = await apiFetch("/api/products");
+    renderAllStorefront();
+    await refreshAdminData();
+  } catch (err) {
+    showToast(err.message);
+  }
 };
 
 window.saveAdminOrder = async (orderId) => {

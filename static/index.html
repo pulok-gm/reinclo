@@ -641,15 +641,13 @@
           </div>
           <div>
             <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Password</label>
-            <input id="authPassword" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+            <input id="authPassword" type="password" required minlength="12" placeholder="Min. 12 characters" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
           </div>
           <div id="authErrorMsg" class="hidden font-mono text-xs text-red-400"></div>
           <button id="authSubmitBtn" type="submit" class="w-full bg-chrome text-obsidian hover:bg-white py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">
             Sign In
           </button>
-          <p class="font-mono text-[10px] text-concrete">
-            Demo customer: <span class="text-chrome">member@reinclo.com</span> / <span class="text-chrome">ReincloMember!2026</span>
-          </p>
+          <button type="button" onclick="requestPasswordReset()" class="w-full text-center font-mono text-[10px] uppercase text-concrete hover:text-chrome transition">Forgot Password</button>
         </form>
       </div>
 

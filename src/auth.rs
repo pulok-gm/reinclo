@@ -140,7 +140,8 @@ impl FromRequestParts<AppState> for AuthUser {
         state: &AppState,
     ) -> Result<Self, Self::Rejection> {
         let OptionalUser(maybe) = OptionalUser::from_request_parts(parts, state).await?;
-        let user = maybe.ok_or_else(|| AppError::Unauthorized("Authentication required".to_string()))?;
+        let user =
+            maybe.ok_or_else(|| AppError::Unauthorized("Authentication required".to_string()))?;
         Ok(AuthUser(user))
     }
 }

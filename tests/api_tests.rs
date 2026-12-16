@@ -13,6 +13,7 @@ use tower::ServiceExt;
 use uuid::Uuid;
 
 use reinclo::{
+    auth::hash_password,
     build_router, db,
     services::payments::expire_stale_reservations,
     state::{AppState, PaymentConfig},
@@ -40,8 +41,21 @@ async fn spawn_test_app() -> TestApp {
     let uploads_dir = std::env::temp_dir().join(format!("reinclo_up_{id}"));
     let _ = std::fs::create_dir_all(&uploads_dir);
 
+    std::env::set_var("REINCLO_ADMIN_EMAIL", "admin@reinclo.com");
+    std::env::set_var("REINCLO_ADMIN_PASSWORD", "TestAdminPassword!2026");
+
     let db_url = format!("sqlite://{}", db_path.display());
     let pool = db::init_db(&db_url).await.expect("init test db");
+    let member_hash = hash_password("ReincloMember!2026").expect("hash test member password");
+    sqlx::query(
+        "INSERT OR IGNORE INTO users (id, email, password_hash, full_name, phone, default_address, default_city, role, created_at) VALUES (?, 'member@reinclo.com', ?, 'Rafi Ahmed', '', '', '', 'customer', ?)",
+    )
+    .bind(Uuid::new_v4().to_string())
+    .bind(member_hash)
+    .bind(Utc::now().timestamp_millis())
+    .execute(&pool)
+    .await
+    .expect("seed test member");
 
     let state = AppState {
         db: pool,
@@ -118,6 +132,53 @@ async fn login_cookie(router: &Router, email: &str, password: &str) -> String {
 }
 
 #[tokio::test]
+async fn password_reset_is_hashed_expiring_and_single_use() {
+    let app = spawn_test_app().await;
+    std::env::set_var("PASSWORD_RESET_DEV_TOKEN", "true");
+
+    let (forgot_status, _, forgot) = send_json(
+        &app.router,
+        Method::POST,
+        "/api/auth/password/forgot",
+        Some(json!({ "email": "member@reinclo.com" })),
+        None,
+    )
+    .await;
+    assert_eq!(forgot_status, StatusCode::OK);
+    let token = forgot["developmentToken"]
+        .as_str()
+        .expect("development reset token");
+
+    let (reset_status, _, _) = send_json(
+        &app.router,
+        Method::POST,
+        "/api/auth/password/reset",
+        Some(json!({ "token": token, "password": "A-New-Strong-Password-2026" })),
+        None,
+    )
+    .await;
+    assert_eq!(reset_status, StatusCode::OK);
+
+    let (reuse_status, _, _) = send_json(
+        &app.router,
+        Method::POST,
+        "/api/auth/password/reset",
+        Some(json!({ "token": token, "password": "Another-Strong-Password-2026" })),
+        None,
+    )
+    .await;
+    assert_eq!(reuse_status, StatusCode::BAD_REQUEST);
+
+    let cookie = login_cookie(
+        &app.router,
+        "member@reinclo.com",
+        "A-New-Strong-Password-2026",
+    )
+    .await;
+    assert!(!cookie.is_empty());
+}
+
+#[tokio::test]
 async fn bootstrap_hides_webhook_and_seeds_catalog() {
     let app = spawn_test_app().await;
     let (st, _, body) = send_json(&app.router, Method::GET, "/api/bootstrap", None, None).await;
@@ -131,7 +192,8 @@ async fn bootstrap_hides_webhook_and_seeds_catalog() {
 async fn admin_routes_enforce_role_boundaries() {
     let app = spawn_test_app().await;
 
-    let (st_anon, _, _) = send_json(&app.router, Method::GET, "/api/admin/orders", None, None).await;
+    let (st_anon, _, _) =
+        send_json(&app.router, Method::GET, "/api/admin/orders", None, None).await;
     assert_eq!(st_anon, StatusCode::UNAUTHORIZED);
 
     let cust_cookie = login_cookie(&app.router, "member@reinclo.com", "ReincloMember!2026").await;
@@ -145,7 +207,8 @@ async fn admin_routes_enforce_role_boundaries() {
     .await;
     assert_eq!(st_cust, StatusCode::FORBIDDEN);
 
-    let admin_cookie = login_cookie(&app.router, "admin@reinclo.com", "ReincloAdmin!2026").await;
+    let admin_cookie =
+        login_cookie(&app.router, "admin@reinclo.com", "TestAdminPassword!2026").await;
     let (st_adm, _, _) = send_json(
         &app.router,
         Method::GET,
@@ -278,7 +341,14 @@ async fn guest_tracking_requires_matching_contact_and_customer_cancel_restores_s
     assert_eq!(st_cancel, StatusCode::OK);
     assert_eq!(cancelled["status"], "Cancelled");
 
-    let (_, _, prod) = send_json(&app.router, Method::GET, "/api/products/rcl-001", None, None).await;
+    let (_, _, prod) = send_json(
+        &app.router,
+        Method::GET,
+        "/api/products/rcl-001",
+        None,
+        None,
+    )
+    .await;
     assert_eq!(prod["stock"]["S"], 5);
 }
 
@@ -333,7 +403,14 @@ async fn sandbox_payment_approve_fail_and_reservation_expiry() {
     )
     .await;
     assert_eq!(st_fail, StatusCode::OK);
-    let (_, _, prod) = send_json(&app.router, Method::GET, "/api/products/rcl-001", None, None).await;
+    let (_, _, prod) = send_json(
+        &app.router,
+        Method::GET,
+        "/api/products/rcl-001",
+        None,
+        None,
+    )
+    .await;
     assert_eq!(prod["stock"]["S"], 5);
 
     // 2. Test reservation expiry reaper
@@ -368,8 +445,14 @@ async fn sandbox_payment_approve_fail_and_reservation_expiry() {
     let released = expire_stale_reservations(&app.state).await.unwrap();
     assert_eq!(released, 1);
 
-    let (_, _, prod_after) =
-        send_json(&app.router, Method::GET, "/api/products/rcl-001", None, None).await;
+    let (_, _, prod_after) = send_json(
+        &app.router,
+        Method::GET,
+        "/api/products/rcl-001",
+        None,
+        None,
+    )
+    .await;
     assert_eq!(prod_after["stock"]["S"], 5);
 }
 
@@ -448,9 +531,81 @@ async fn stripe_webhook_verifies_signature_and_marks_paid() {
 }
 
 #[tokio::test]
+async fn admin_refund_restores_stock_and_is_idempotent() {
+    let app = spawn_test_app().await;
+
+    let (checkout_status, _, order) = send_json(
+        &app.router,
+        Method::POST,
+        "/api/checkout",
+        Some(json!({
+            "customerName": "Refund Test",
+            "email": "refund@example.com",
+            "phone": "+8801711000099",
+            "address": "Dhaka",
+            "city": "Dhaka",
+            "shippingZone": "dhaka",
+            "paymentMethod": "Cash on Delivery",
+            "currency": "BDT",
+            "items": [{ "productId": "rcl-001", "size": "S", "qty": 2 }]
+        })),
+        None,
+    )
+    .await;
+    assert_eq!(checkout_status, StatusCode::OK);
+    let order_id = order["orderId"].as_str().expect("order id");
+
+    let admin_cookie =
+        login_cookie(&app.router, "admin@reinclo.com", "TestAdminPassword!2026").await;
+    let (paid_status, _, _) = send_json(
+        &app.router,
+        Method::PATCH,
+        &format!("/api/admin/orders/{order_id}"),
+        Some(json!({ "status": "Delivered", "paymentStatus": "Paid", "trackingNote": "Paid and delivered" })),
+        Some(&admin_cookie),
+    )
+    .await;
+    assert_eq!(paid_status, StatusCode::OK);
+
+    let (refund_status, _, refunded) = send_json(
+        &app.router,
+        Method::POST,
+        &format!("/api/admin/orders/{order_id}/refund"),
+        Some(json!({ "reason": "Customer return accepted" })),
+        Some(&admin_cookie),
+    )
+    .await;
+    assert_eq!(refund_status, StatusCode::OK);
+    assert_eq!(refunded["paymentStatus"], "Refunded");
+
+    let (repeat_status, _, repeated) = send_json(
+        &app.router,
+        Method::POST,
+        &format!("/api/admin/orders/{order_id}/refund"),
+        Some(json!({ "reason": "Duplicate request" })),
+        Some(&admin_cookie),
+    )
+    .await;
+    assert_eq!(repeat_status, StatusCode::OK);
+    assert_eq!(repeated["paymentStatus"], "Refunded");
+
+    let (product_status, _, product) = send_json(
+        &app.router,
+        Method::GET,
+        "/api/products/rcl-001",
+        None,
+        None,
+    )
+    .await;
+    assert_eq!(product_status, StatusCode::OK);
+    assert_eq!(product["stock"]["S"], 5);
+}
+
+#[tokio::test]
 async fn admin_product_gallery_urls_roundtrip() {
     let app = spawn_test_app().await;
-    let admin_cookie = login_cookie(&app.router, "admin@reinclo.com", "ReincloAdmin!2026").await;
+    let admin_cookie =
+        login_cookie(&app.router, "admin@reinclo.com", "TestAdminPassword!2026").await;
 
     let (st, _, saved) = send_json(
         &app.router,
@@ -498,5 +653,8 @@ async fn admin_product_gallery_urls_roundtrip() {
     )
     .await;
     assert_eq!(st_get, StatusCode::OK);
-    assert_eq!(fetched["galleryUrls"][1], "https://example.com/lookbook-angle.jpg");
+    assert_eq!(
+        fetched["galleryUrls"][1],
+        "https://example.com/lookbook-angle.jpg"
+    );
 }

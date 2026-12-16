@@ -68,7 +68,10 @@ pub fn build_router(state: AppState) -> Router {
         .route("/bootstrap", get(handlers::storefront::get_bootstrap))
         .route("/products", get(handlers::storefront::list_products))
         .route("/products/:id", get(handlers::storefront::get_product))
-        .route("/promo/validate", post(handlers::storefront::validate_promo))
+        .route(
+            "/promo/validate",
+            post(handlers::storefront::validate_promo),
+        )
         .route("/checkout", post(handlers::storefront::checkout))
         .route("/orders/track", get(handlers::storefront::track_order))
         // Payment Gateways & Webhooks
@@ -105,6 +108,11 @@ pub fn build_router(state: AppState) -> Router {
         .route("/auth/login", post(handlers::auth::login))
         .route("/auth/logout", post(handlers::auth::logout))
         .route("/auth/me", get(handlers::auth::me))
+        .route(
+            "/auth/password/forgot",
+            post(handlers::auth::forgot_password),
+        )
+        .route("/auth/password/reset", post(handlers::auth::reset_password))
         .route("/account/profile", put(handlers::auth::update_profile))
         .route("/account/orders", get(handlers::auth::my_orders))
         .route(
@@ -119,6 +127,10 @@ pub fn build_router(state: AppState) -> Router {
             get(handlers::admin::export_orders_csv),
         )
         .route("/admin/orders/:id", patch(handlers::admin::update_order))
+        .route(
+            "/admin/orders/:id/refund",
+            post(handlers::admin::refund_order),
+        )
         .route("/admin/products", post(handlers::admin::upsert_product))
         .route(
             "/admin/products/:id/stock",
@@ -136,10 +148,7 @@ pub fn build_router(state: AppState) -> Router {
             "/admin/promos",
             get(handlers::admin::list_promos).post(handlers::admin::upsert_promo),
         )
-        .route(
-            "/admin/promos/:code",
-            delete(handlers::admin::delete_promo),
-        )
+        .route("/admin/promos/:code", delete(handlers::admin::delete_promo))
         .route(
             "/admin/settings",
             get(handlers::admin::get_settings).put(handlers::admin::update_settings),

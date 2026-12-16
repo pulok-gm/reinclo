@@ -3,7 +3,7 @@ use sqlx::{sqlite::SqliteConnectOptions, sqlite::SqliteJournalMode, SqlitePool};
 use std::str::FromStr;
 
 use crate::{
-    auth::hash_password,
+    auth::{hash_password, verify_password},
     models::{OrderItemRecord, OrderRow, OrderWithItems, SvgConfig},
 };
 
@@ -117,6 +117,16 @@ pub async fn init_db(db_url: &str) -> Result<SqlitePool, sqlx::Error> {
             sheet_webhook_url TEXT NOT NULL DEFAULT '',
             sheet_auto_sync INTEGER NOT NULL DEFAULT 1
         );
+
+        CREATE TABLE IF NOT EXISTS password_reset_tokens (
+            token_hash TEXT PRIMARY KEY,
+            user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            expires_at INTEGER NOT NULL,
+            used_at INTEGER,
+            created_at INTEGER NOT NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_password_reset_user ON password_reset_tokens(user_id);
 
         CREATE TABLE IF NOT EXISTS payment_events (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -264,51 +274,79 @@ async fn seed_defaults(pool: &SqlitePool) -> Result<(), sqlx::Error> {
         .await?;
     }
 
-    // Seed Admin and Demo Customer accounts if no users exist
+    // Seed the initial admin only from explicit deployment configuration.
     let admin_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM users WHERE role = 'admin'")
         .fetch_one(pool)
         .await?;
     if admin_count == 0 {
-        let admin_email =
-            std::env::var("REINCLO_ADMIN_EMAIL").unwrap_or_else(|_| "admin@reinclo.com".to_string());
-        let admin_password = std::env::var("REINCLO_ADMIN_PASSWORD")
-            .unwrap_or_else(|_| "ReincloAdmin!2026".to_string());
-        let hash = hash_password(&admin_password)
-            .map_err(|e| sqlx::Error::Protocol(format!("Failed to hash admin password: {e:?}")))?;
+        if let (Ok(admin_email), Ok(admin_password)) = (
+            std::env::var("REINCLO_ADMIN_EMAIL"),
+            std::env::var("REINCLO_ADMIN_PASSWORD"),
+        ) {
+            let admin_email = admin_email.trim().to_lowercase();
+            let admin_password = admin_password.trim();
+            if !admin_email.contains('@') || admin_password.len() < 12 {
+                tracing::warn!("REINCLO_ADMIN_EMAIL or REINCLO_ADMIN_PASSWORD is invalid; no admin account was seeded");
+            } else {
+                let hash = hash_password(admin_password).map_err(|e| {
+                    sqlx::Error::Protocol(format!("Failed to hash admin password: {e:?}"))
+                })?;
 
-        sqlx::query(
-            r#"
-            INSERT INTO users (id, email, password_hash, full_name, phone, default_address, default_city, role, created_at)
-            VALUES (?, ?, ?, 'REINCLO Operations', '+880 1700-000001', 'Studio 01, Dhanmondi', 'Dhaka', 'admin', ?)
-            "#,
-        )
-        .bind(uuid::Uuid::new_v4().to_string())
-        .bind(admin_email.to_lowercase())
-        .bind(hash)
-        .bind(now)
+                sqlx::query(
+                    r#"
+                    INSERT INTO users (id, email, password_hash, full_name, phone, default_address, default_city, role, created_at)
+                    VALUES (?, ?, ?, 'REINCLO Operations', '+880 1700-000001', 'Studio 01, Dhanmondi', 'Dhaka', 'admin', ?)
+                    "#,
+                )
+                .bind(uuid::Uuid::new_v4().to_string())
+                .bind(admin_email)
+                .bind(hash)
+                .bind(now)
+                .execute(pool)
+                .await?;
+
+                tracing::info!("Seeded initial admin account from deployment configuration");
+            }
+        } else {
+            tracing::warn!("REINCLO_ADMIN_EMAIL and REINCLO_ADMIN_PASSWORD are not configured; no admin account was seeded");
+        }
+    }
+
+    sqlx::query("DELETE FROM users WHERE LOWER(email) = 'member@reinclo.com'")
         .execute(pool)
         .await?;
 
-        tracing::info!(email = %admin_email, "Seeded default admin account");
-    }
-
-    let member_count: i64 =
-        sqlx::query_scalar("SELECT COUNT(*) FROM users WHERE email = 'member@reinclo.com'")
-            .fetch_one(pool)
-            .await?;
-    if member_count == 0 {
-        if let Ok(hash) = hash_password("ReincloMember!2026") {
-            let _ = sqlx::query(
-                r#"
-                INSERT INTO users (id, email, password_hash, full_name, phone, default_address, default_city, role, created_at)
-                VALUES (?, 'member@reinclo.com', ?, 'Rafi Ahmed', '+880 1711-000000', 'House 14, Road 9, Dhanmondi', 'Dhaka', 'customer', ?)
-                "#,
-            )
-            .bind(uuid::Uuid::new_v4().to_string())
-            .bind(hash)
-            .bind(now)
-            .execute(pool)
-            .await;
+    if let (Ok(admin_email), Ok(admin_password)) = (
+        std::env::var("REINCLO_ADMIN_EMAIL"),
+        std::env::var("REINCLO_ADMIN_PASSWORD"),
+    ) {
+        let admin_email = admin_email.trim().to_lowercase();
+        let admin_password = admin_password.trim();
+        if admin_email.contains('@') && admin_password.len() >= 12 {
+            if let Ok(hash) = hash_password(admin_password) {
+                sqlx::query(
+                    "UPDATE users SET password_hash = ? WHERE role = 'admin' AND LOWER(email) = ?",
+                )
+                .bind(hash)
+                .bind(admin_email)
+                .execute(pool)
+                .await?;
+            }
+        }
+    } else {
+        let legacy_admin: Option<(String, String)> = sqlx::query_as(
+            "SELECT email, password_hash FROM users WHERE role = 'admin' AND LOWER(email) = 'admin@reinclo.com'",
+        )
+        .fetch_optional(pool)
+        .await?;
+        if let Some((email, password_hash)) = legacy_admin {
+            if verify_password("ReincloAdmin!2026", &password_hash) {
+                sqlx::query("DELETE FROM users WHERE role = 'admin' AND LOWER(email) = ?")
+                    .bind(email.to_lowercase())
+                    .execute(pool)
+                    .await?;
+                tracing::warn!("Removed legacy default admin account; configure REINCLO_ADMIN_EMAIL and REINCLO_ADMIN_PASSWORD");
+            }
         }
     }
 

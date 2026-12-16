@@ -1,5 +1,5 @@
-use std::path::PathBuf;
 use sqlx::SqlitePool;
+use std::path::PathBuf;
 
 #[derive(Clone)]
 pub struct PaymentConfig {

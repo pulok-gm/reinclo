@@ -31,8 +31,8 @@ fn html_esc(s: &str) -> String {
 }
 
 /* -----------------------------------------------------------------------
-   STRIPE WEBHOOK & CANCEL REDIRECT
-   ----------------------------------------------------------------------- */
+STRIPE WEBHOOK & CANCEL REDIRECT
+----------------------------------------------------------------------- */
 pub async fn stripe_webhook(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -50,7 +50,9 @@ pub async fn stripe_webhook(
         .ok_or_else(|| AppError::Unauthorized("Missing Stripe-Signature header".to_string()))?;
 
     if !verify_stripe_signature(secret, sig, &body) {
-        return Err(AppError::Unauthorized("Invalid Stripe signature".to_string()));
+        return Err(AppError::Unauthorized(
+            "Invalid Stripe signature".to_string(),
+        ));
     }
 
     let event: Value = serde_json::from_slice(&body)
@@ -73,8 +75,16 @@ pub async fn stripe_webhook(
         if paid_status == "paid" {
             let session_id = obj["id"].as_str().unwrap_or("stripe");
             let amount_total = obj["amount_total"].as_f64().unwrap_or(0.0) / 100.0;
-            mark_order_paid(&state, order_id, "stripe", session_id, amount_total, "USD", &raw_str)
-                .await?;
+            mark_order_paid(
+                &state,
+                order_id,
+                "stripe",
+                session_id,
+                amount_total,
+                "USD",
+                &raw_str,
+            )
+            .await?;
         }
     } else if event_type == "checkout.session.expired" {
         cancel_unpaid_order_and_restore_stock(
@@ -115,8 +125,8 @@ pub async fn stripe_cancel(
 }
 
 /* -----------------------------------------------------------------------
-   SSLCOMMERZ CALLBACKS & IPN VALIDATION
-   ----------------------------------------------------------------------- */
+SSLCOMMERZ CALLBACKS & IPN VALIDATION
+----------------------------------------------------------------------- */
 #[derive(Deserialize, Debug)]
 pub struct SslCommerzCallbackForm {
     pub tran_id: Option<String>,
@@ -154,7 +164,9 @@ async fn validate_and_complete_sslcommerz(
         &state.payments.sslcommerz_store_id,
         &state.payments.sslcommerz_store_passwd,
     ) else {
-        return Err(AppError::BadRequest("SSLCommerz not configured".to_string()));
+        return Err(AppError::BadRequest(
+            "SSLCommerz not configured".to_string(),
+        ));
     };
 
     let validator_url = if state.payments.sslcommerz_sandbox {
@@ -199,7 +211,8 @@ async fn validate_and_complete_sslcommerz(
     let order_with_items = fetch_order_with_items(&state.db, tran_id)
         .await?
         .ok_or_else(|| AppError::NotFound(format!("Order {tran_id} not found")))?;
-    let expected_bdt = (order_with_items.order.total_usd * crate::services::sheets::USD_TO_BDT).round();
+    let expected_bdt =
+        (order_with_items.order.total_usd * crate::services::sheets::USD_TO_BDT).round();
     if (amount_bdt - expected_bdt).abs() > 2.0 {
         return Err(AppError::BadRequest(format!(
             "Paid amount mismatch: expected {expected_bdt} BDT, got {amount_bdt} BDT"
@@ -248,7 +261,11 @@ pub async fn sslcommerz_ipn(
         .await;
         (StatusCode::OK, Json(json!({ "ok": true }))).into_response()
     } else {
-        (StatusCode::BAD_REQUEST, Json(json!({ "error": "Missing tran_id" }))).into_response()
+        (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": "Missing tran_id" })),
+        )
+            .into_response()
     }
 }
 
@@ -302,8 +319,8 @@ pub async fn sslcommerz_cancel(
 }
 
 /* -----------------------------------------------------------------------
-   BUILT-IN SIGNED SANDBOX GATEWAY (DEV / TEST MODE)
-   ----------------------------------------------------------------------- */
+BUILT-IN SIGNED SANDBOX GATEWAY (DEV / TEST MODE)
+----------------------------------------------------------------------- */
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SandboxPageQuery {
@@ -318,10 +335,14 @@ pub async fn sandbox_page(
 ) -> Result<Html<String>, AppError> {
     let oid = q.order_id.trim().to_uppercase();
     if !verify_sandbox_token(&state.session_secret, &oid, q.expires, q.sig.trim()) {
-        return Err(AppError::Forbidden("Invalid sandbox payment signature".to_string()));
+        return Err(AppError::Forbidden(
+            "Invalid sandbox payment signature".to_string(),
+        ));
     }
     if Utc::now().timestamp_millis() > q.expires {
-        return Err(AppError::BadRequest("Payment session has expired".to_string()));
+        return Err(AppError::BadRequest(
+            "Payment session has expired".to_string(),
+        ));
     }
 
     let order = fetch_order_with_items(&state.db, &oid)
@@ -332,7 +353,14 @@ pub async fn sandbox_page(
     let items_html = order
         .items
         .iter()
-        .map(|i| format!("<li>{}× {} ({})</li>", i.qty, html_esc(&i.name), html_esc(&i.size)))
+        .map(|i| {
+            format!(
+                "<li>{}× {} ({})</li>",
+                i.qty,
+                html_esc(&i.name),
+                html_esc(&i.size)
+            )
+        })
         .collect::<Vec<_>>()
         .join("");
 
@@ -426,7 +454,9 @@ pub async fn sandbox_complete(
 ) -> Result<Json<Value>, AppError> {
     let oid = req.order_id.trim().to_uppercase();
     if !verify_sandbox_token(&state.session_secret, &oid, req.expires, req.sig.trim()) {
-        return Err(AppError::Forbidden("Invalid sandbox payment signature".to_string()));
+        return Err(AppError::Forbidden(
+            "Invalid sandbox payment signature".to_string(),
+        ));
     }
     if Utc::now().timestamp_millis() > req.expires {
         let _ = cancel_unpaid_order_and_restore_stock(
@@ -462,7 +492,9 @@ pub async fn sandbox_complete(
                 "sandbox:approve",
             )
             .await?;
-            Ok(Json(json!({ "redirectUrl": format!("/?payment=success&orderId={oid}") })))
+            Ok(Json(
+                json!({ "redirectUrl": format!("/?payment=success&orderId={oid}") }),
+            ))
         }
         "fail" => {
             cancel_unpaid_order_and_restore_stock(
@@ -474,7 +506,9 @@ pub async fn sandbox_complete(
                 "sandbox:fail",
             )
             .await?;
-            Ok(Json(json!({ "redirectUrl": format!("/?payment=failed&orderId={oid}") })))
+            Ok(Json(
+                json!({ "redirectUrl": format!("/?payment=failed&orderId={oid}") }),
+            ))
         }
         "cancel" => {
             cancel_unpaid_order_and_restore_stock(
@@ -486,7 +520,9 @@ pub async fn sandbox_complete(
                 "sandbox:cancel",
             )
             .await?;
-            Ok(Json(json!({ "redirectUrl": format!("/?payment=cancelled&orderId={oid}") })))
+            Ok(Json(
+                json!({ "redirectUrl": format!("/?payment=cancelled&orderId={oid}") }),
+            ))
         }
         _ => Err(AppError::BadRequest("Invalid sandbox action".to_string())),
     }

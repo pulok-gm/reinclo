@@ -10,7 +10,7 @@ use uuid::Uuid;
 
 use crate::{
     auth::AdminUser,
-    db::{restore_order_stock_tx, ORDER_COLS},
+    db::{fetch_order_with_items, restore_order_stock_tx, ORDER_COLS},
     error::AppError,
     models::{
         OrderItemRecord, OrderRow, OrderWithItems, Product, ProductRow, PromoCode, StockMap,
@@ -149,6 +149,86 @@ pub struct UpdateOrderRequest {
     pub payment_status: Option<String>,
     pub courier_name: Option<String>,
     pub tracking_note: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RefundOrderRequest {
+    pub reason: Option<String>,
+}
+
+pub async fn refund_order(
+    State(state): State<AppState>,
+    AdminUser(_admin): AdminUser,
+    Path(order_id): Path<String>,
+    Json(req): Json<RefundOrderRequest>,
+) -> Result<Json<OrderWithItems>, AppError> {
+    let mut tx = state.db.begin().await?;
+    let find_sql = format!("SELECT {ORDER_COLS} FROM orders WHERE UPPER(order_id) = UPPER(?)");
+    let existing = sqlx::query_as::<_, OrderRow>(&find_sql)
+        .bind(&order_id)
+        .fetch_optional(&mut *tx)
+        .await?
+        .ok_or_else(|| AppError::NotFound("Order not found".to_string()))?;
+
+    if existing.payment_status == "Refunded" {
+        tx.commit().await?;
+        return fetch_order_with_items(&state.db, &existing.order_id)
+            .await?
+            .ok_or_else(|| AppError::NotFound("Order not found".to_string()))
+            .map(Json);
+    }
+
+    if existing.payment_status != "Paid" {
+        return Err(AppError::BadRequest(
+            "Only paid orders can be refunded".to_string(),
+        ));
+    }
+
+    let items = sqlx::query_as::<_, OrderItemRecord>(
+        "SELECT id, order_id, product_id, sku, name, size, qty, price_usd FROM order_items WHERE order_id = ? ORDER BY id ASC",
+    )
+    .bind(&existing.order_id)
+    .fetch_all(&mut *tx)
+    .await?;
+
+    if existing.status != "Cancelled" {
+        let now = Utc::now().timestamp_millis();
+        restore_order_stock_tx(&mut tx, &items, now).await?;
+    }
+
+    let now = Utc::now().timestamp_millis();
+    let reason = req
+        .reason
+        .unwrap_or_else(|| "Refund requested by administrator".to_string());
+    let tracking_note = format!("Refunded: {}", reason.trim());
+
+    sqlx::query(
+        "UPDATE orders SET payment_status = 'Refunded', status = 'Cancelled', tracking_note = ?, updated_at = ? WHERE order_id = ?",
+    )
+    .bind(&tracking_note)
+    .bind(now)
+    .bind(&existing.order_id)
+    .execute(&mut *tx)
+    .await?;
+
+    sqlx::query(
+        "INSERT INTO payment_events (order_id, provider, event_type, provider_ref, amount, currency, status, raw_payload, created_at) VALUES (?, 'admin', 'refund', '', ?, ?, 'Refunded', ?, ?)",
+    )
+    .bind(&existing.order_id)
+    .bind(existing.total_usd)
+    .bind(&existing.currency)
+    .bind(&reason)
+    .bind(now)
+    .execute(&mut *tx)
+    .await?;
+
+    tx.commit().await?;
+
+    fetch_order_with_items(&state.db, &existing.order_id)
+        .await?
+        .ok_or_else(|| AppError::NotFound("Order not found".to_string()))
+        .map(Json)
 }
 
 pub async fn update_order(
@@ -324,10 +404,14 @@ pub async fn upsert_product(
     let sku = req.sku.trim().to_uppercase();
     let name = req.name.trim().to_string();
     if sku.is_empty() || name.is_empty() {
-        return Err(AppError::BadRequest("Product name and SKU are required".to_string()));
+        return Err(AppError::BadRequest(
+            "Product name and SKU are required".to_string(),
+        ));
     }
     if req.price_usd <= 0.0 {
-        return Err(AppError::BadRequest("Price must be greater than 0".to_string()));
+        return Err(AppError::BadRequest(
+            "Price must be greater than 0".to_string(),
+        ));
     }
 
     let id = req
@@ -535,7 +619,9 @@ pub async fn upload_image(
         return Ok(Json(json!({ "url": format!("/uploads/{filename}") })));
     }
 
-    Err(AppError::BadRequest("Missing 'file' upload field".to_string()))
+    Err(AppError::BadRequest(
+        "Missing 'file' upload field".to_string(),
+    ))
 }
 
 pub async fn list_promos(
@@ -567,7 +653,11 @@ pub async fn upsert_promo(
     Json(req): Json<UpsertPromoRequest>,
 ) -> Result<Json<PromoCode>, AppError> {
     let code = req.code.trim().to_uppercase();
-    if code.len() < 3 || !code.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+    if code.len() < 3
+        || !code
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+    {
         return Err(AppError::BadRequest(
             "Promo code must be at least 3 alphanumeric characters".to_string(),
         ));
@@ -749,7 +839,9 @@ pub async fn test_sheet(
         .await
         .map_err(AppError::BadRequest)?;
 
-    Ok(Json(json!({ "ok": true, "message": "Test row synced to Google Sheet" })))
+    Ok(Json(
+        json!({ "ok": true, "message": "Test row synced to Google Sheet" }),
+    ))
 }
 
 pub async fn sync_pending_sheets(

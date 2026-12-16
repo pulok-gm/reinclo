@@ -19,7 +19,11 @@ pub struct PaymentSessionResult {
     pub payment_url: String,
 }
 
-pub fn sign_sandbox_token(secret: &[u8], order_id: &str, expires_at: i64) -> Result<String, AppError> {
+pub fn sign_sandbox_token(
+    secret: &[u8],
+    order_id: &str,
+    expires_at: i64,
+) -> Result<String, AppError> {
     let mut mac = HmacSha256::new_from_slice(secret)
         .map_err(|e| AppError::Internal(format!("HMAC error: {e}")))?;
     mac.update(format!("{order_id}:{expires_at}").as_bytes());
@@ -115,8 +119,14 @@ pub async fn create_payment_session(
                 ("success_url", success_url.as_str()),
                 ("cancel_url", cancel_url.as_str()),
                 ("line_items[0][price_data][currency]", "usd"),
-                ("line_items[0][price_data][unit_amount]", amount_str.as_str()),
-                ("line_items[0][price_data][product_data][name]", item_name.as_str()),
+                (
+                    "line_items[0][price_data][unit_amount]",
+                    amount_str.as_str(),
+                ),
+                (
+                    "line_items[0][price_data][product_data][name]",
+                    item_name.as_str(),
+                ),
                 ("line_items[0][quantity]", "1"),
                 ("metadata[order_id]", o.order_id.as_str()),
             ];
@@ -139,9 +149,9 @@ pub async fn create_payment_session(
                 .json()
                 .await
                 .map_err(|e| AppError::Internal(format!("Stripe parse error: {e}")))?;
-            let url = session
-                .url
-                .ok_or_else(|| AppError::Internal("Stripe did not return checkout URL".to_string()))?;
+            let url = session.url.ok_or_else(|| {
+                AppError::Internal("Stripe did not return checkout URL".to_string())
+            })?;
 
             return Ok(PaymentSessionResult {
                 provider: "stripe".to_string(),
@@ -162,7 +172,9 @@ pub async fn create_payment_session(
             "https://securepay.sslcommerz.com/gwprocess/v4/api.php"
         };
 
-        let bdt_amount = ((o.total_usd * USD_TO_BDT).round() as i64).max(10).to_string();
+        let bdt_amount = ((o.total_usd * USD_TO_BDT).round() as i64)
+            .max(10)
+            .to_string();
         let success_url = format!("{base}/api/payments/sslcommerz/success");
         let fail_url = format!("{base}/api/payments/sslcommerz/fail");
         let cancel_url = format!("{base}/api/payments/sslcommerz/cancel");
@@ -211,8 +223,12 @@ pub async fn create_payment_session(
             .map_err(|e| AppError::Internal(format!("SSLCommerz parse error: {e}")))?;
 
         if parsed.status.as_deref() != Some("SUCCESS") {
-            let reason = parsed.failedreason.unwrap_or_else(|| "Unknown error".to_string());
-            return Err(AppError::Internal(format!("SSLCommerz init failed: {reason}")));
+            let reason = parsed
+                .failedreason
+                .unwrap_or_else(|| "Unknown error".to_string());
+            return Err(AppError::Internal(format!(
+                "SSLCommerz init failed: {reason}"
+            )));
         }
 
         let url = parsed
@@ -228,9 +244,9 @@ pub async fn create_payment_session(
     }
 
     // 3. Built-in Signed Sandbox Gateway when live keys are not configured
-    let expires_at = o
-        .payment_expires_at
-        .unwrap_or_else(|| Utc::now().timestamp_millis() + state.payments.reservation_ttl_mins * 60_000);
+    let expires_at = o.payment_expires_at.unwrap_or_else(|| {
+        Utc::now().timestamp_millis() + state.payments.reservation_ttl_mins * 60_000
+    });
     let sig = sign_sandbox_token(&state.session_secret, &o.order_id, expires_at)?;
     let url = format!(
         "/payments/sandbox?orderId={}&expires={expires_at}&sig={sig}",
@@ -355,7 +371,9 @@ pub async fn cancel_unpaid_order_and_restore_stock(
 
     if order.status != "Order Placed" || order.payment_status != "Pending Payment" {
         tx.commit().await?;
-        return fetch_order_with_items(&state.db, &order.order_id).await.map_err(AppError::from);
+        return fetch_order_with_items(&state.db, &order.order_id)
+            .await
+            .map_err(AppError::from);
     }
 
     let items = sqlx::query_as::<_, OrderItemRecord>(
