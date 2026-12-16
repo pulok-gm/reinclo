@@ -1,0 +1,6 @@
+/target
+/data
+/uploads
+/node_modules
+.env
+Cargo.lock

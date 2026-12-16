@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@source "./index.html";
+@source "./app.js";
+
+@theme {
+  --color-obsidian: #060607;
+  --color-charcoal: #111114;
+  --color-carbon: #18181C;
+  --color-steel: #26262C;
+  --color-chrome: #F4F4F6;
+  --color-concrete: #8A8A94;
+  --color-volt: #D9FF00;
+
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: #060607;
+    color: #F4F4F6;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060607;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #26262C;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8A8A94;
+  }
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(ellipse 65% 55% at 72% 45%, rgba(217, 255, 0, 0.055) 0%, rgba(244, 244, 246, 0.03) 35%, rgba(6, 6, 7, 0) 70%),
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.04) 0%, rgba(6, 6, 7, 0) 55%),
+    #060607;
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(244, 244, 246, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.stage-glow {
+  background: radial-gradient(circle at 50% 45%, #1A1A20 0%, #111114 72%);
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.jersey-float {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .jersey-float {
+    animation: none;
+  }
+}
+
+@media print {
+  body > *:not(#printInvoiceArea) {
+    display: none !important;
+  }
+  #printInvoiceArea {
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 24px !important;
+  }
+}

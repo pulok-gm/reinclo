@@ -1,0 +1,260 @@
+use axum::{
+    extract::{Path, State},
+    http::{header, HeaderMap, HeaderValue},
+    Json,
+};
+use chrono::Utc;
+use serde::Deserialize;
+use serde_json::json;
+use uuid::Uuid;
+
+use crate::{
+    auth::{
+        build_clear_cookie, build_session_cookie, create_session_token, hash_password,
+        verify_password, AuthUser,
+    },
+    db::{restore_order_stock_tx, ORDER_COLS},
+    error::AppError,
+    models::{OrderItemRecord, OrderRow, OrderWithItems, UserPublic, UserRow},
+    state::AppState,
+};
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RegisterRequest {
+    pub email: String,
+    pub password: String,
+    pub full_name: Option<String>,
+}
+
+pub async fn register(
+    State(state): State<AppState>,
+    Json(req): Json<RegisterRequest>,
+) -> Result<(HeaderMap, Json<UserPublic>), AppError> {
+    let email = req.email.trim().to_lowercase();
+    if !email.contains('@') || email.len() < 5 {
+        return Err(AppError::BadRequest("Valid email address is required".to_string()));
+    }
+    if req.password.len() < 6 {
+        return Err(AppError::BadRequest(
+            "Password must be at least 6 characters".to_string(),
+        ));
+    }
+
+    let existing: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM users WHERE LOWER(email) = ?")
+        .bind(&email)
+        .fetch_one(&state.db)
+        .await?;
+    if existing > 0 {
+        return Err(AppError::Conflict(
+            "An account with this email already exists".to_string(),
+        ));
+    }
+
+    let id = Uuid::new_v4().to_string();
+    let hash = hash_password(&req.password)?;
+    let full_name = req.full_name.unwrap_or_default().trim().to_string();
+    let now = Utc::now().timestamp_millis();
+
+    sqlx::query(
+        "INSERT INTO users (id, email, password_hash, full_name, phone, default_address, default_city, role, created_at) VALUES (?, ?, ?, ?, '', '', '', 'customer', ?)",
+    )
+    .bind(&id)
+    .bind(&email)
+    .bind(&hash)
+    .bind(&full_name)
+    .bind(now)
+    .execute(&state.db)
+    .await?;
+
+    let token = create_session_token(&state.session_secret, &id, "customer")?;
+    let cookie = build_session_cookie(&token, state.cookie_secure);
+    let mut headers = HeaderMap::new();
+    headers.insert(
+        header::SET_COOKIE,
+        HeaderValue::from_str(&cookie)
+            .map_err(|e| AppError::Internal(format!("Header error: {e}")))?,
+    );
+
+    Ok((
+        headers,
+        Json(UserPublic {
+            id,
+            email,
+            full_name,
+            phone: String::new(),
+            default_address: String::new(),
+            default_city: String::new(),
+            role: "customer".to_string(),
+        }),
+    ))
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LoginRequest {
+    pub email: String,
+    pub password: String,
+}
+
+pub async fn login(
+    State(state): State<AppState>,
+    Json(req): Json<LoginRequest>,
+) -> Result<(HeaderMap, Json<UserPublic>), AppError> {
+    let email = req.email.trim().to_lowercase();
+    let user = sqlx::query_as::<_, UserRow>(
+        "SELECT id, email, password_hash, full_name, phone, default_address, default_city, role, created_at FROM users WHERE LOWER(email) = ?",
+    )
+    .bind(&email)
+    .fetch_optional(&state.db)
+    .await?
+    .ok_or_else(|| AppError::Unauthorized("Invalid email or password".to_string()))?;
+
+    if !verify_password(&req.password, &user.password_hash) {
+        return Err(AppError::Unauthorized("Invalid email or password".to_string()));
+    }
+
+    let token = create_session_token(&state.session_secret, &user.id, &user.role)?;
+    let cookie = build_session_cookie(&token, state.cookie_secure);
+    let mut headers = HeaderMap::new();
+    headers.insert(
+        header::SET_COOKIE,
+        HeaderValue::from_str(&cookie)
+            .map_err(|e| AppError::Internal(format!("Header error: {e}")))?,
+    );
+
+    Ok((headers, Json(UserPublic::from(user))))
+}
+
+pub async fn logout(State(state): State<AppState>) -> Result<(HeaderMap, Json<serde_json::Value>), AppError> {
+    let cookie = build_clear_cookie(state.cookie_secure);
+    let mut headers = HeaderMap::new();
+    headers.insert(
+        header::SET_COOKIE,
+        HeaderValue::from_str(&cookie)
+            .map_err(|e| AppError::Internal(format!("Header error: {e}")))?,
+    );
+    Ok((headers, Json(json!({ "ok": true }))))
+}
+
+pub async fn me(AuthUser(user): AuthUser) -> Json<UserPublic> {
+    Json(UserPublic::from(user))
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateProfileRequest {
+    pub full_name: String,
+    pub phone: String,
+    pub default_address: String,
+    pub default_city: String,
+}
+
+pub async fn update_profile(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+    Json(req): Json<UpdateProfileRequest>,
+) -> Result<Json<UserPublic>, AppError> {
+    sqlx::query(
+        "UPDATE users SET full_name = ?, phone = ?, default_address = ?, default_city = ? WHERE id = ?",
+    )
+    .bind(req.full_name.trim())
+    .bind(req.phone.trim())
+    .bind(req.default_address.trim())
+    .bind(req.default_city.trim())
+    .bind(&user.id)
+    .execute(&state.db)
+    .await?;
+
+    let updated = sqlx::query_as::<_, UserRow>(
+        "SELECT id, email, password_hash, full_name, phone, default_address, default_city, role, created_at FROM users WHERE id = ?",
+    )
+    .bind(&user.id)
+    .fetch_one(&state.db)
+    .await?;
+
+    Ok(Json(UserPublic::from(updated)))
+}
+
+pub async fn my_orders(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+) -> Result<Json<Vec<OrderWithItems>>, AppError> {
+    let sql = format!(
+        "SELECT {ORDER_COLS} FROM orders WHERE user_id = ? OR LOWER(email) = LOWER(?) ORDER BY created_at DESC"
+    );
+    let orders = sqlx::query_as::<_, OrderRow>(&sql)
+        .bind(&user.id)
+        .bind(&user.email)
+        .fetch_all(&state.db)
+        .await?;
+
+    let mut result = Vec::with_capacity(orders.len());
+    for order in orders {
+        let items = sqlx::query_as::<_, OrderItemRecord>(
+            "SELECT id, order_id, product_id, sku, name, size, qty, price_usd FROM order_items WHERE order_id = ? ORDER BY id ASC",
+        )
+        .bind(&order.order_id)
+        .fetch_all(&state.db)
+        .await?;
+        result.push(OrderWithItems { order, items });
+    }
+
+    Ok(Json(result))
+}
+
+pub async fn cancel_my_order(
+    State(state): State<AppState>,
+    AuthUser(user): AuthUser,
+    Path(order_id): Path<String>,
+) -> Result<Json<OrderWithItems>, AppError> {
+    let mut tx = state.db.begin().await?;
+    let find_sql = format!("SELECT {ORDER_COLS} FROM orders WHERE UPPER(order_id) = UPPER(?)");
+    let order = sqlx::query_as::<_, OrderRow>(&find_sql)
+        .bind(&order_id)
+        .fetch_optional(&mut *tx)
+        .await?
+        .ok_or_else(|| AppError::NotFound("Order not found".to_string()))?;
+
+    let owns = order.user_id.as_deref() == Some(user.id.as_str())
+        || order.email.eq_ignore_ascii_case(&user.email);
+    if !owns && user.role != "admin" {
+        return Err(AppError::Forbidden("You do not own this order".to_string()));
+    }
+    if order.status != "Order Placed" {
+        return Err(AppError::BadRequest(
+            "Only orders in 'Order Placed' status can be cancelled online".to_string(),
+        ));
+    }
+
+    let items = sqlx::query_as::<_, OrderItemRecord>(
+        "SELECT id, order_id, product_id, sku, name, size, qty, price_usd FROM order_items WHERE order_id = ? ORDER BY id ASC",
+    )
+    .bind(&order.order_id)
+    .fetch_all(&mut *tx)
+    .await?;
+
+    let now = Utc::now().timestamp_millis();
+    restore_order_stock_tx(&mut tx, &items, now).await?;
+
+    sqlx::query(
+        "UPDATE orders SET status = 'Cancelled', payment_expires_at = NULL, tracking_note = 'Cancelled by customer; inventory restored', updated_at = ? WHERE order_id = ?",
+    )
+    .bind(now)
+    .bind(&order.order_id)
+    .execute(&mut *tx)
+    .await?;
+
+    tx.commit().await?;
+
+    let get_sql = format!("SELECT {ORDER_COLS} FROM orders WHERE order_id = ?");
+    let updated = sqlx::query_as::<_, OrderRow>(&get_sql)
+        .bind(&order.order_id)
+        .fetch_one(&state.db)
+        .await?;
+
+    Ok(Json(OrderWithItems {
+        order: updated,
+        items,
+    }))
+}

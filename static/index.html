@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REINCLO // ARCHIVE 01 — Heavyweight Streetwear Jerseys</title>
+  <meta name="description" content="Engineered from 280 GSM heavyweight jacquard mesh with dropped shoulders, boxy cropped proportions, and puff-ink club graphics." />
+  <meta property="og:title" content="REINCLO // ARCHIVE 01 — Heavyweight Streetwear Jerseys" />
+  <meta property="og:description" content="280 GSM Heavyweight Jacquard Mesh Streetwear Jerseys. Dhaka Express & Worldwide Courier." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23060607'/><text x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='20' fill='%23D9FF00'>R</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/tailwind.css" />
+</head>
+<body class="bg-obsidian text-chrome antialiased selection:bg-volt selection:text-obsidian">
+
+  <!-- 1. TOP LIVE ANNOUNCEMENT MARQUEE -->
+  <div class="bg-charcoal border-b border-steel overflow-hidden py-2 select-none">
+    <div class="marquee-track font-mono text-[11px] uppercase tracking-[0.18em] text-concrete">
+      <div id="marqueeSegment1" class="flex items-center gap-10 pr-10">
+        <span class="inline-flex items-center gap-2 text-chrome"><span class="w-1.5 h-1.5 rounded-full bg-volt"></span>ARCHIVE 01 LIVE NOW</span>
+        <span>HEAVYWEIGHT 280 GSM JACQUARD MESH JERSEYS</span>
+      </div>
+      <div id="marqueeSegment2" class="flex items-center gap-10 pr-10" aria-hidden="true">
+        <span class="inline-flex items-center gap-2 text-chrome"><span class="w-1.5 h-1.5 rounded-full bg-volt"></span>ARCHIVE 01 LIVE NOW</span>
+        <span>HEAVYWEIGHT 280 GSM JACQUARD MESH JERSEYS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY DARK GLASSMORPHIC NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-steel">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-3 items-center h-16">
+        <!-- Left Links -->
+        <div class="flex items-center gap-6">
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2 -ml-2 text-chrome hover:text-volt transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="square" d="M3 7h18M3 12h18M3 17h18" />
+            </svg>
+          </button>
+          <nav class="hidden lg:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.16em] text-concrete">
+            <a href="/#catalog" class="hover:text-chrome transition">Shop</a>
+            <a href="/#lookbook" class="hover:text-chrome transition">Lookbook</a>
+            <button type="button" onclick="openTrackModal()" class="uppercase tracking-[0.16em] hover:text-chrome transition">Track Order</button>
+          </nav>
+        </div>
+
+        <!-- Center Wordmark -->
+        <div class="flex justify-center">
+          <a href="/" class="font-display text-2xl sm:text-3xl tracking-[0.16em] text-chrome hover:text-volt transition">
+            REINCLO
+          </a>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2">
+          <select id="currencySelect" aria-label="Currency" class="bg-charcoal border border-steel rounded-sm px-2 py-1.5 font-mono text-[11px] text-chrome cursor-pointer focus:outline-none focus:border-chrome">
+            <option value="BDT">BDT ৳</option>
+            <option value="USD">USD $</option>
+            <option value="GBP">GBP £</option>
+          </select>
+
+          <button type="button" onclick="focusCatalogSearch()" aria-label="Search" title="Search Catalog" class="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-sm border border-steel bg-charcoal text-concrete hover:text-chrome hover:border-chrome transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="toggleSavedFilter()" aria-label="Saved Items" title="Saved / Wishlist" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm border border-steel bg-charcoal hover:border-volt font-mono text-[11px] text-concrete hover:text-chrome transition">
+            <span>★</span>
+            <span id="wishlistCountBadge">0</span>
+          </button>
+
+          <button type="button" onclick="openAccountModal()" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-steel bg-charcoal hover:border-chrome font-mono text-[11px] uppercase tracking-wider text-chrome transition">
+            <span id="accountDot" class="w-1.5 h-1.5 rounded-full bg-concrete"></span>
+            <span id="accountBtnLabel">Account</span>
+          </button>
+
+          <button type="button" onclick="openAdminGate()" title="Admin Studio" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-steel bg-charcoal hover:border-volt font-mono text-[11px] uppercase tracking-wider text-chrome transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-volt"></span>
+            <span class="hidden sm:inline">Admin</span>
+          </button>
+
+          <button type="button" onclick="openBag()" class="inline-flex items-center gap-2 bg-chrome text-obsidian hover:bg-white px-3 sm:px-3.5 py-1.5 rounded-sm font-mono text-[11px] font-bold uppercase tracking-wider transition">
+            <span>Bag</span>
+            <span id="bagCountBadge" class="bg-obsidian text-volt px-1.5 py-0.5 rounded-sm text-[10px] leading-none">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-steel bg-charcoal px-6 py-4 space-y-3 font-mono text-xs uppercase tracking-[0.14em]">
+      <a href="/#catalog" onclick="toggleMobileMenu(false)" class="block py-1.5 border-b border-steel/60 text-chrome">Shop The Drop</a>
+      <a href="/#lookbook" onclick="toggleMobileMenu(false)" class="block py-1.5 border-b border-steel/60 text-concrete">Lookbook &amp; Specs</a>
+      <button type="button" onclick="toggleMobileMenu(false); focusCatalogSearch();" class="block w-full text-left py-1.5 border-b border-steel/60 text-concrete uppercase">Search Catalog</button>
+      <button type="button" onclick="toggleMobileMenu(false); toggleSavedFilter();" class="block w-full text-left py-1.5 border-b border-steel/60 text-concrete uppercase">Saved Items (<span id="mobileWishlistCount">0</span>)</button>
+      <button type="button" onclick="toggleMobileMenu(false); openTrackModal();" class="block w-full text-left py-1.5 border-b border-steel/60 text-concrete uppercase">Track Order</button>
+      <button type="button" onclick="toggleMobileMenu(false); openAccountModal();" class="block w-full text-left py-1.5 border-b border-steel/60 text-concrete uppercase">Account &amp; Orders</button>
+      <button type="button" onclick="toggleMobileMenu(false); openSizeGuide();" class="block w-full text-left py-1.5 text-concrete uppercase">Size Guide</button>
+    </div>
+  </header>
+
+  <!-- 3. FULL-BLEED MOODY DARK STREETWEAR HERO -->
+  <section class="relative hero-atmosphere border-b border-steel overflow-hidden">
+    <div class="film-grain absolute inset-0 pointer-events-none opacity-45"></div>
+
+    <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-sm border border-steel bg-charcoal/90 font-mono text-[11px] uppercase tracking-[0.18em]">
+            <span class="w-1.5 h-1.5 rounded-full bg-volt animate-pulse"></span>
+            <span id="heroEditionTag" class="text-chrome">LIMITED RELEASE // HEAVYWEIGHT JERSEYS</span>
+            <span id="liveCloudPill" class="text-volt border-l border-steel pl-2.5">RUST API</span>
+          </div>
+
+          <h1 id="heroHeadline" class="font-display uppercase text-6xl sm:text-7xl lg:text-[96px] leading-[0.92] tracking-tight text-chrome">
+            REINCLO<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-chrome via-chrome to-concrete">ARCHIVE 01</span>
+          </h1>
+
+          <p id="heroSubtext" class="text-sm sm:text-base text-concrete max-w-xl leading-relaxed">
+            Engineered from 280 GSM heavyweight jacquard mesh with dropped shoulders, boxy cropped proportions, and puff-ink club graphics. Built for late-night concrete, not the sidelines.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#catalog" class="inline-flex items-center gap-3 bg-chrome text-obsidian hover:bg-white px-7 py-3.5 rounded-sm font-mono text-xs font-bold uppercase tracking-[0.16em] transition">
+              Shop The Drop <span>→</span>
+            </a>
+            <button type="button" onclick="openSizeGuide()" class="inline-flex items-center gap-2 bg-charcoal text-chrome border border-steel hover:border-chrome px-6 py-3.5 rounded-sm font-mono text-xs font-semibold uppercase tracking-[0.16em] transition">
+              Size Guide
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-8 mt-6 border-t border-steel max-w-xl font-mono">
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-concrete">Weight</div>
+              <div class="text-xs sm:text-sm font-semibold text-chrome mt-1">280 GSM Heavy Mesh</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-concrete">Silhouette</div>
+              <div class="text-xs sm:text-sm font-semibold text-chrome mt-1">Boxy Oversized Fit</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-concrete">Run</div>
+              <div id="heroActiveSkus" class="text-xs sm:text-sm font-semibold text-volt mt-1">Limited Numbered</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="stage-glow border border-steel rounded-sm p-5 sm:p-7 relative">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest">
+                <span class="w-1.5 h-1.5 rounded-full bg-volt"></span>
+                <span id="spotlightSku" class="text-chrome">RCL-001</span>
+              </div>
+              <div class="inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-[10px] uppercase">
+                <button type="button" id="spotFrontBtn" onclick="setSpotlightView('front')" class="px-2.5 py-1 bg-chrome text-obsidian font-bold rounded-sm transition">Front</button>
+                <button type="button" id="spotBackBtn" onclick="setSpotlightView('back')" class="px-2.5 py-1 text-concrete hover:text-chrome transition">Back</button>
+              </div>
+            </div>
+
+            <div id="spotlightVisual" onclick="openSpotlightProduct()" class="jersey-float my-6 w-full max-w-[310px] mx-auto aspect-square flex items-center justify-center cursor-pointer"></div>
+
+            <div class="bg-obsidian/90 border border-steel rounded-sm p-4 flex items-center justify-between gap-4">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
+                  <span id="spotlightStockBadge" class="text-volt font-semibold">● IN STOCK</span>
+                  <span class="text-steel">//</span>
+                  <span id="spotlightCategory" class="text-concrete">OVERSIZED KITS</span>
+                </div>
+                <h2 id="spotlightName" class="font-display uppercase tracking-wide text-xl text-chrome truncate mt-0.5">Loading...</h2>
+              </div>
+              <button type="button" onclick="openSpotlightProduct()" class="shrink-0 bg-chrome text-obsidian hover:bg-white px-4 py-2 rounded-sm font-mono text-[11px] font-bold uppercase tracking-wider transition">
+                Inspect
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRODUCT CATALOG GRID -->
+  <section id="catalog" class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-volt">DROP // 01 CATALOG</div>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl text-chrome tracking-wide mt-1">Heavyweight Jerseys</h2>
+      </div>
+      <p class="font-mono text-xs text-concrete max-w-md">
+        Toggle Front/Back directly on any piece, quick-add your size, bookmark favorites, or click to inspect full construction specs and live stock.
+      </p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-8 border-b border-steel">
+      <div id="categoryTabs" class="flex flex-wrap items-center gap-2">
+        <button type="button" data-category="All" class="cat-tab px-3.5 py-2 rounded-sm bg-chrome text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider transition">All</button>
+        <button type="button" data-category="Oversized Kits" class="cat-tab px-3.5 py-2 rounded-sm bg-charcoal text-concrete hover:text-chrome border border-steel font-mono text-[11px] uppercase tracking-wider transition">Oversized Kits</button>
+        <button type="button" data-category="Long Sleeve" class="cat-tab px-3.5 py-2 rounded-sm bg-charcoal text-concrete hover:text-chrome border border-steel font-mono text-[11px] uppercase tracking-wider transition">Long Sleeve</button>
+        <button type="button" data-category="Archival" class="cat-tab px-3.5 py-2 rounded-sm bg-charcoal text-concrete hover:text-chrome border border-steel font-mono text-[11px] uppercase tracking-wider transition">Archival</button>
+        <button type="button" data-category="Sleeveless" class="cat-tab px-3.5 py-2 rounded-sm bg-charcoal text-concrete hover:text-chrome border border-steel font-mono text-[11px] uppercase tracking-wider transition">Sleeveless</button>
+        <button type="button" data-category="Saved" class="cat-tab px-3.5 py-2 rounded-sm bg-charcoal text-concrete hover:text-chrome border border-steel font-mono text-[11px] uppercase tracking-wider transition">★ Saved</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <input id="searchInput" type="text" placeholder="Search SKU, kit name..." class="bg-charcoal border border-steel rounded-sm px-3.5 py-2 font-mono text-xs text-chrome placeholder:text-concrete/60 focus:outline-none focus:border-chrome sm:w-56" />
+        <select id="sortSelect" aria-label="Sort products" class="bg-charcoal border border-steel rounded-sm px-3.5 py-2 font-mono text-xs text-chrome cursor-pointer focus:outline-none focus:border-chrome">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="col-span-full py-20 text-center font-mono text-xs uppercase tracking-widest text-concrete">
+        Loading REINCLO Archive...
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LOOKBOOK / BRAND MANIFESTO STRIP -->
+  <section id="lookbook" class="bg-charcoal border-y border-steel">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-volt">CONSTRUCTION // MANIFESTO</div>
+          <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] text-chrome">
+            ENGINEERED FOR THE UNDERGROUND.
+          </h2>
+          <p class="text-sm text-concrete leading-relaxed">
+            Every REINCLO jersey is milled in small numbered batches. No thin polyester blanks—only custom-knitted heavyweight mesh, dropped-shoulder boxy blocks, and tactile tackle-twill crests built to outlast trends.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-4 font-mono text-xs">
+            <span class="px-3 py-1.5 bg-obsidian border border-steel text-chrome">LOT 01 // 2026</span>
+            <span class="text-concrete">ZERO RESTOCKS ON ARCHIVAL KITS</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <button type="button" onclick="jumpToCategory('Oversized Kits')" class="text-left bg-obsidian border border-steel hover:border-volt rounded-sm p-5 space-y-3 transition">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-volt">01 // TEXTILE</div>
+            <h3 class="font-display uppercase text-xl tracking-wide text-chrome">Heavyweight Jacquard Mesh</h3>
+            <p class="text-xs text-concrete leading-relaxed">
+              280 GSM breathable geometric mesh that holds a sharp, structured silhouette without clinging.
+            </p>
+            <div class="font-mono text-[10px] text-volt uppercase pt-1">Browse Oversized Kits →</div>
+          </button>
+          <button type="button" onclick="jumpToCategory('Long Sleeve')" class="text-left bg-obsidian border border-steel hover:border-volt rounded-sm p-5 space-y-3 transition">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-volt">02 // BLOCK</div>
+            <h3 class="font-display uppercase text-xl tracking-wide text-chrome">Dropped Shoulder Boxy Cut</h3>
+            <p class="text-xs text-concrete leading-relaxed">
+              Wide chest, slightly cropped waist, and heavyweight flat-knit ribbed collar for effortless layering.
+            </p>
+            <div class="font-mono text-[10px] text-volt uppercase pt-1">Browse Long Sleeve →</div>
+          </button>
+          <button type="button" onclick="jumpToCategory('Archival')" class="text-left bg-obsidian border border-steel hover:border-volt rounded-sm p-5 space-y-3 transition">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-volt">03 // FINISH</div>
+            <h3 class="font-display uppercase text-xl tracking-wide text-chrome">Puff &amp; Tackle-Twill</h3>
+            <p class="text-xs text-concrete leading-relaxed">
+              High-density raised puff-ink wordmarks paired with stitched woven club crests and numbered hem tags.
+            </p>
+            <div class="font-mono text-[10px] text-volt uppercase pt-1">Browse Archival →</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="bg-obsidian border-t border-steel">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-steel">
+        <div>
+          <div class="font-display text-3xl tracking-[0.14em] text-chrome">REINCLO</div>
+          <p class="text-xs text-concrete mt-3 leading-relaxed max-w-xs">
+            Dark streetwear menswear &amp; heavyweight athletic jerseys. Powered by transactional Rust inventory, verified order tracking, and Google Sheets fulfillment.
+          </p>
+        </div>
+        <div class="font-mono text-xs space-y-2.5">
+          <div class="text-[10px] uppercase tracking-widest text-volt mb-3">Navigation</div>
+          <div><a href="#catalog" class="text-concrete hover:text-chrome">Shop Archive 01</a></div>
+          <div><button type="button" onclick="openTrackModal()" class="text-concrete hover:text-chrome">Track Your Order</button></div>
+          <div><button type="button" onclick="openAccountModal()" class="text-concrete hover:text-chrome">My Account</button></div>
+          <div><button type="button" onclick="openSizeGuide()" class="text-concrete hover:text-chrome">Size Guide</button></div>
+        </div>
+        <div class="font-mono text-xs space-y-2.5">
+          <div class="text-[10px] uppercase tracking-widest text-volt mb-3">Policies &amp; Support</div>
+          <div><button type="button" onclick="openPolicyModal('shipping')" class="text-concrete hover:text-chrome">Shipping &amp; Zones</button></div>
+          <div><button type="button" onclick="openPolicyModal('returns')" class="text-concrete hover:text-chrome">Returns &amp; Exchanges</button></div>
+          <div><button type="button" onclick="openPolicyModal('privacy')" class="text-concrete hover:text-chrome">Privacy &amp; Terms</button></div>
+          <div><button type="button" onclick="openAdminGate()" class="text-chrome hover:text-volt transition">Admin Studio →</button></div>
+        </div>
+        <div class="font-mono text-xs space-y-2.5">
+          <div class="text-[10px] uppercase tracking-widest text-volt mb-3">Payments &amp; Dispatch</div>
+          <div class="text-concrete">COD • bKash / Nagad • Card</div>
+          <div class="text-concrete">Dhaka Express &amp; Global Courier</div>
+          <div class="text-concrete/80">support@reinclo.com</div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-concrete/70">
+        <span>© 2026 REINCLO. ALL RIGHTS RESERVED.</span>
+        <span>ARCHIVE 01 // RUST-BACKED COMMERCE ENGINE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. PRODUCT DETAIL MODAL -->
+  <div id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-4xl w-full my-auto shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-6 stage-glow p-6 sm:p-8 border-b md:border-b-0 md:border-r border-steel flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span id="modalSku" class="font-mono text-[11px] text-chrome bg-obsidian border border-steel px-2.5 py-1 rounded-sm"></span>
+            <div class="inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-[10px] uppercase">
+              <button type="button" id="modalFrontBtn" onclick="setModalView('front')" class="px-2.5 py-1 bg-chrome text-obsidian font-bold rounded-sm">Front</button>
+              <button type="button" id="modalBackBtn" onclick="setModalView('back')" class="px-2.5 py-1 text-concrete hover:text-chrome">Back</button>
+            </div>
+          </div>
+
+          <div onclick="toggleModalZoom()" title="Click to toggle zoom" class="my-6 w-full max-w-[300px] mx-auto aspect-square flex items-center justify-center overflow-hidden cursor-zoom-in">
+            <div id="modalVisual" class="w-full h-full flex items-center justify-center transition-transform duration-300"></div>
+          </div>
+
+          <div id="modalGalleryThumbs" class="hidden flex items-center justify-center gap-2 mb-3 flex-wrap"></div>
+
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-concrete">
+            <span>REINCLO // GARMENT VIEW</span>
+            <button type="button" onclick="copyProductLink()" class="text-volt hover:underline">Share Link</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between relative">
+          <button type="button" onclick="closeProductModal()" aria-label="Close product modal" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-chrome text-xs transition">✕</button>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="modalCategory" class="font-mono text-[11px] uppercase tracking-wider text-concrete"></span>
+              <span id="modalBadge" class="hidden font-mono text-[10px] uppercase px-2 py-0.5 rounded-sm bg-volt text-obsidian font-bold"></span>
+            </div>
+            <h3 id="modalTitle" class="font-display uppercase text-3xl text-chrome tracking-wide mt-1 pr-8 leading-tight"></h3>
+            <div class="flex items-center justify-between mt-2">
+              <div id="modalPrice" class="font-mono text-xl font-bold text-chrome"></div>
+              <button type="button" id="modalWishlistBtn" onclick="toggleModalWishlist()" class="font-mono text-xs border border-steel bg-obsidian hover:border-volt px-3 py-1 rounded-sm transition">
+                ☆ Save
+              </button>
+            </div>
+
+            <p id="modalDesc" class="text-sm text-concrete leading-relaxed mt-4"></p>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-5">
+              <div class="bg-obsidian border border-steel rounded-sm p-3">
+                <div class="font-mono text-[10px] uppercase text-concrete">Fabric Spec</div>
+                <div id="modalFabric" class="font-mono text-xs font-semibold text-chrome mt-0.5"></div>
+              </div>
+              <div class="bg-obsidian border border-steel rounded-sm p-3">
+                <div class="font-mono text-[10px] uppercase text-concrete">Fit Block</div>
+                <div class="font-mono text-xs font-semibold text-chrome mt-0.5">Boxy Oversized</div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex items-center justify-between mb-2 font-mono text-[11px]">
+                <span class="uppercase tracking-wider text-chrome font-semibold">Select Size</span>
+                <button type="button" onclick="openSizeGuide()" class="underline text-concrete hover:text-volt">Size Guide</button>
+              </div>
+              <div id="modalSizeGrid" class="grid grid-cols-5 gap-2"></div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-steel">
+            <button type="button" id="modalAddBtn" class="w-full bg-chrome text-obsidian hover:bg-white py-3.5 rounded-sm font-mono text-xs font-bold uppercase tracking-[0.16em] transition disabled:opacity-35 disabled:cursor-not-allowed">
+              Add To Bag
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. SIZE GUIDE MODAL -->
+  <div id="sizeGuideModal" role="dialog" aria-modal="true" aria-label="Size Guide" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-xl w-full p-6 sm:p-8 relative shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeSizeGuide()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+
+      <div class="font-mono text-[11px] uppercase tracking-widest text-volt">Garment Specs</div>
+      <h3 class="font-display uppercase text-3xl text-chrome tracking-wide mt-1">Boxy Oversized Size Guide</h3>
+
+      <div class="mt-4 flex items-center justify-between">
+        <span class="font-mono text-[11px] text-concrete">Laid flat tolerance ±0.5</span>
+        <div class="inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-xs">
+          <button type="button" id="unitInBtn" onclick="setSizeUnit('in')" class="px-3 py-1 bg-chrome text-obsidian font-bold rounded-sm">IN</button>
+          <button type="button" id="unitCmBtn" onclick="setSizeUnit('cm')" class="px-3 py-1 text-concrete hover:text-chrome">CM</button>
+        </div>
+      </div>
+
+      <div class="mt-4 border border-steel rounded-sm bg-obsidian overflow-x-auto">
+        <table class="w-full text-left font-mono text-xs">
+          <thead class="bg-carbon border-b border-steel text-concrete uppercase">
+            <tr>
+              <th class="py-3 px-3.5">Size</th>
+              <th class="py-3 px-3.5">Chest</th>
+              <th class="py-3 px-3.5">Length</th>
+              <th class="py-3 px-3.5">Shoulder</th>
+            </tr>
+          </thead>
+          <tbody id="sizeTableBody" class="divide-y divide-steel text-chrome"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. POLICY MODAL -->
+  <div id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-xl w-full p-6 sm:p-8 relative shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closePolicyModal()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+      <div class="font-mono text-[11px] uppercase tracking-widest text-volt">REINCLO // POLICIES</div>
+      <h3 id="policyTitle" class="font-display uppercase text-3xl text-chrome tracking-wide mt-1"></h3>
+      <div id="policyBody" class="mt-4 space-y-3 text-xs sm:text-sm text-concrete leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- 10. SLIDE-OUT SHOPPING BAG DRAWER -->
+  <div id="bagBackdrop" onclick="closeBag()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs"></div>
+  <aside id="bagDrawer" role="dialog" aria-modal="true" aria-label="Shopping Bag" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-charcoal border-l border-steel transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="px-6 py-5 border-b border-steel flex items-center justify-between bg-obsidian">
+      <div>
+        <h3 class="font-display uppercase text-2xl text-chrome tracking-wide leading-none">Your Bag</h3>
+        <p id="bagSubtitle" class="font-mono text-[11px] text-concrete mt-1">0 ITEMS</p>
+      </div>
+      <button type="button" onclick="closeBag()" aria-label="Close bag" class="w-8 h-8 rounded-sm border border-steel bg-charcoal hover:border-chrome text-xs transition">✕</button>
+    </div>
+
+    <div id="bagItemsList" class="flex-1 overflow-y-auto p-6 space-y-3.5"></div>
+
+    <div class="border-t border-steel bg-obsidian p-6 space-y-4">
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="Promo code (REINCLO10)" class="flex-1 bg-charcoal border border-steel rounded-sm px-3 py-2 font-mono text-xs text-chrome uppercase focus:outline-none focus:border-chrome" />
+        <button type="button" onclick="applyPromoCode()" class="bg-carbon border border-steel hover:border-chrome text-chrome px-4 py-2 rounded-sm font-mono text-xs font-bold uppercase transition">Apply</button>
+      </div>
+      <div id="promoMsg" class="hidden font-mono text-[11px] flex items-center justify-between gap-2"></div>
+
+      <div class="space-y-1.5 font-mono text-xs">
+        <div class="flex justify-between">
+          <span class="text-concrete">SUBTOTAL</span>
+          <span id="bagSubtotal" class="font-semibold text-chrome"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-concrete">EST. SHIPPING</span>
+          <span id="bagShippingHint" class="text-concrete">Calculated at checkout</span>
+        </div>
+        <div id="bagDiscountRow" class="hidden flex justify-between text-volt font-semibold">
+          <span id="bagDiscountLabel">PROMO</span>
+          <span id="bagDiscount"></span>
+        </div>
+        <div class="flex justify-between text-sm font-bold text-chrome pt-2.5 border-t border-steel">
+          <span>ESTIMATED TOTAL</span>
+          <span id="bagTotal"></span>
+        </div>
+      </div>
+
+      <button type="button" id="checkoutTriggerBtn" onclick="openCheckoutModal()" class="w-full bg-chrome text-obsidian hover:bg-white py-3.5 rounded-sm font-mono text-xs font-bold uppercase tracking-[0.16em] transition disabled:opacity-35 disabled:cursor-not-allowed">
+        Proceed To Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- 11. CHECKOUT MODAL -->
+  <div id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-2xl w-full p-6 sm:p-8 relative my-auto shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeCheckoutModal()" aria-label="Close checkout" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+
+      <div id="checkoutFormView">
+        <div class="font-mono text-[11px] uppercase tracking-widest text-volt">REINCLO Express Dispatch</div>
+        <h3 class="font-display uppercase text-3xl text-chrome tracking-wide mt-1">Shipping &amp; Payment</h3>
+
+        <form id="checkoutForm" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Full Name *</label>
+              <input id="coName" type="text" required placeholder="Rafi Ahmed" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Email *</label>
+              <input id="coEmail" type="email" required placeholder="rafi@example.com" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Phone Number *</label>
+              <input id="coPhone" type="tel" required placeholder="+880 17XX-XXXXXX" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">City *</label>
+              <input id="coCity" type="text" required placeholder="Dhaka" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Shipping Address *</label>
+            <input id="coAddress" type="text" required placeholder="House 14, Road 9, Dhanmondi" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Shipping Zone *</label>
+              <select id="coShippingZone" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome"></select>
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Payment Method *</label>
+              <select id="coPayment" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome">
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="bKash / Nagad">bKash / Nagad (Gateway)</option>
+                <option value="Card">Card (Gateway)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="coPaymentRefWrap" class="hidden space-y-2 bg-obsidian border border-steel rounded-sm p-3">
+            <div id="coGatewayHint" class="font-mono text-[11px] text-volt"></div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Manual TrxID Override (Leave blank to pay via gateway)</label>
+              <input id="coPaymentRef" type="text" placeholder="Optional manual TrxID — leave empty for gateway checkout" class="w-full bg-charcoal border border-steel rounded-sm px-3 py-2 font-mono text-xs text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+          </div>
+
+          <div class="bg-obsidian border border-steel rounded-sm p-4 font-mono text-xs space-y-1.5">
+            <div class="uppercase text-concrete pb-1.5 border-b border-steel">Order Manifest</div>
+            <div id="coSummaryItems" class="space-y-1 max-h-28 overflow-y-auto text-chrome"></div>
+            <div class="flex justify-between text-concrete pt-2 border-t border-steel/60">
+              <span>SUBTOTAL</span>
+              <span id="coSubtotalDue"></span>
+            </div>
+            <div id="coDiscountRow" class="hidden flex justify-between text-volt">
+              <span>DISCOUNT</span>
+              <span id="coDiscountDue"></span>
+            </div>
+            <div class="flex justify-between text-concrete">
+              <span>SHIPPING</span>
+              <span id="coShippingDue"></span>
+            </div>
+            <div class="flex justify-between font-bold text-sm text-volt pt-2 border-t border-steel">
+              <span>TOTAL DUE</span>
+              <span id="coTotalDue"></span>
+            </div>
+          </div>
+
+          <div id="coErrorMsg" class="hidden font-mono text-xs text-red-400"></div>
+
+          <button id="placeOrderBtn" type="submit" class="w-full bg-chrome text-obsidian hover:bg-white py-3.5 rounded-sm font-mono text-xs font-bold uppercase tracking-[0.16em] transition">
+            Confirm &amp; Place Order
+          </button>
+        </form>
+      </div>
+
+      <div id="checkoutSuccessView" class="hidden text-center py-6 space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-sm bg-volt text-obsidian flex items-center justify-center font-mono font-bold text-xl">✓</div>
+        <div class="font-mono text-xs uppercase tracking-widest text-volt">Order Confirmed</div>
+        <h3 class="font-display uppercase text-4xl text-chrome tracking-wide">Drop Secured</h3>
+
+        <div class="inline-flex items-center gap-3 bg-obsidian border border-steel rounded-sm px-4 py-2.5 font-mono text-sm">
+          <span class="text-concrete">ORDER ID: <strong id="confirmedOrderId" class="text-chrome"></strong></span>
+          <button type="button" onclick="copyOrderId()" class="bg-chrome text-obsidian px-2.5 py-1 rounded-sm text-[10px] uppercase font-bold hover:bg-white transition">Copy</button>
+        </div>
+
+        <div id="confirmedSheetStatus" class="font-mono text-[11px] px-3 py-1.5 rounded-sm inline-block bg-obsidian border border-steel text-concrete"></div>
+
+        <p class="text-xs text-concrete max-w-md mx-auto">
+          Use your Order ID and email/phone anytime in <strong class="text-chrome">Track Order</strong> to check live 5-step dispatch progress.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" onclick="printConfirmedReceipt()" class="border border-steel px-4 py-2.5 rounded-sm font-mono text-xs uppercase tracking-wider text-volt hover:border-volt transition">
+            Print Receipt
+          </button>
+          <button type="button" onclick="trackConfirmedOrder()" class="bg-chrome text-obsidian px-5 py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider hover:bg-white transition">
+            Track This Order
+          </button>
+          <button type="button" onclick="closeCheckoutModal()" class="border border-steel px-5 py-2.5 rounded-sm font-mono text-xs uppercase tracking-wider text-chrome hover:border-chrome transition">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. PUBLIC TRACK ORDER MODAL -->
+  <div id="trackModal" role="dialog" aria-modal="true" aria-label="Track Order" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-2xl w-full p-6 sm:p-8 relative my-auto shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeTrackModal()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+
+      <div class="font-mono text-[11px] uppercase tracking-widest text-volt">Live Dispatch Telemetry</div>
+      <h3 class="font-display uppercase text-3xl text-chrome tracking-wide mt-1">Track Your Order</h3>
+
+      <form id="trackForm" class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
+        <input id="trackOrderInput" type="text" required placeholder="Order ID (e.g. RC-A1B2C3)" class="sm:col-span-5 bg-obsidian border border-steel rounded-sm px-3.5 py-2.5 font-mono text-xs text-chrome uppercase focus:outline-none focus:border-chrome" />
+        <input id="trackContactInput" type="text" placeholder="Checkout email or phone" class="sm:col-span-5 bg-obsidian border border-steel rounded-sm px-3.5 py-2.5 font-mono text-xs text-chrome focus:outline-none focus:border-chrome" />
+        <button type="submit" class="sm:col-span-2 bg-chrome text-obsidian hover:bg-white px-4 py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">Track</button>
+      </form>
+
+      <div id="trackResult" class="mt-6">
+        <div class="bg-obsidian border border-steel rounded-sm p-6 font-mono text-xs text-concrete text-center">
+          Enter your REINCLO Order ID and checkout email or phone number to inspect live dispatch progress.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. CUSTOMER ACCOUNT & ORDER HISTORY MODAL -->
+  <div id="accountModal" role="dialog" aria-modal="true" aria-label="Customer Account" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-3xl w-full p-6 sm:p-8 relative my-auto shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeAccountModal()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+
+      <div id="accountAuthView">
+        <div class="font-mono text-[11px] uppercase tracking-widest text-volt">Member Access</div>
+        <h3 class="font-display uppercase text-3xl text-chrome tracking-wide mt-1">Sign In // Order History</h3>
+        <p class="text-xs text-concrete mt-1">Sign in with your verified account to manage saved shipping details and order history.</p>
+
+        <div class="mt-5 inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-xs">
+          <button type="button" id="authTabSignIn" onclick="setAuthMode('signin')" class="px-4 py-1.5 bg-chrome text-obsidian font-bold rounded-sm">Sign In</button>
+          <button type="button" id="authTabSignUp" onclick="setAuthMode('signup')" class="px-4 py-1.5 text-concrete hover:text-chrome">Sign Up</button>
+        </div>
+
+        <form id="customerAuthForm" class="mt-5 space-y-3.5 max-w-md">
+          <div id="authNameWrap" class="hidden">
+            <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Full Name</label>
+            <input id="authFullName" type="text" placeholder="Rafi Ahmed" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Email Address</label>
+            <input id="authEmail" type="email" required placeholder="member@reinclo.com" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Password</label>
+            <input id="authPassword" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+          </div>
+          <div id="authErrorMsg" class="hidden font-mono text-xs text-red-400"></div>
+          <button id="authSubmitBtn" type="submit" class="w-full bg-chrome text-obsidian hover:bg-white py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">
+            Sign In
+          </button>
+          <p class="font-mono text-[10px] text-concrete">
+            Demo customer: <span class="text-chrome">member@reinclo.com</span> / <span class="text-chrome">ReincloMember!2026</span>
+          </p>
+        </form>
+      </div>
+
+      <div id="accountProfileView" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-steel pr-8">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-volt">Authenticated Session</div>
+            <h3 id="profileEmailHeading" class="font-mono text-lg text-chrome mt-0.5"></h3>
+          </div>
+          <button type="button" onclick="customerSignOut()" class="w-fit border border-steel bg-obsidian hover:border-chrome px-4 py-2 rounded-sm font-mono text-xs uppercase tracking-wider text-chrome transition">
+            Sign Out
+          </button>
+        </div>
+
+        <form id="accountProfileForm" class="bg-obsidian border border-steel rounded-sm p-4 space-y-3">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-volt">Default Shipping Profile</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <input id="profName" type="text" placeholder="Full Name" class="bg-charcoal border border-steel rounded-sm px-3 py-2 text-chrome" />
+            <input id="profPhone" type="tel" placeholder="Phone Number" class="bg-charcoal border border-steel rounded-sm px-3 py-2 text-chrome" />
+            <input id="profAddress" type="text" placeholder="Shipping Address" class="bg-charcoal border border-steel rounded-sm px-3 py-2 text-chrome" />
+            <input id="profCity" type="text" placeholder="City" class="bg-charcoal border border-steel rounded-sm px-3 py-2 text-chrome" />
+          </div>
+          <button type="submit" class="bg-charcoal border border-steel hover:border-chrome text-chrome px-4 py-1.5 rounded-sm font-mono text-[11px] uppercase">Save Profile</button>
+        </form>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-concrete mb-3">Your Order History</h4>
+          <div id="customerOrderHistoryList" class="space-y-4 max-h-[42vh] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14. ADMIN STUDIO AUTH MODAL (SERVER-VERIFIED) -->
+  <div id="adminGateModal" role="dialog" aria-modal="true" aria-label="Admin Authentication" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-sm w-full p-6 relative shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeAdminGate()" aria-label="Close" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+      <div class="font-mono text-[10px] uppercase tracking-widest text-volt">REINCLO // OPS</div>
+      <h3 class="font-display uppercase text-3xl text-chrome tracking-wide mt-1">Admin Sign In</h3>
+      <p class="font-mono text-xs text-concrete mt-1">Server-verified operator credentials required.</p>
+
+      <form id="adminLoginForm" class="mt-4 space-y-3">
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Admin Email</label>
+          <input id="adminLoginEmail" type="email" required value="admin@reinclo.com" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono text-xs text-chrome focus:outline-none focus:border-chrome" />
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Password</label>
+          <input id="adminLoginPassword" type="password" required placeholder="••••••••" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono text-xs text-chrome focus:outline-none focus:border-chrome" />
+        </div>
+        <div id="adminAuthError" class="hidden font-mono text-xs text-red-400"></div>
+        <button type="submit" class="w-full bg-chrome text-obsidian hover:bg-white py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">Authenticate &amp; Open Studio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 15. FULL-SCREEN ADMIN STUDIO (6 TABS) -->
+  <div id="adminStudioOverlay" role="dialog" aria-modal="true" aria-label="Admin Studio" class="fixed inset-0 z-50 hidden bg-obsidian flex-col overflow-hidden">
+    <div class="bg-charcoal border-b border-steel px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-display uppercase text-2xl tracking-[0.12em] text-chrome">REINCLO <span class="text-volt">// STUDIO</span></span>
+        <span class="hidden sm:inline-block font-mono text-[10px] bg-obsidian border border-steel text-concrete px-2.5 py-0.5 rounded-sm uppercase">Rust Ops Center</span>
+      </div>
+      <button type="button" onclick="closeAdminStudio()" class="border border-steel bg-obsidian hover:border-chrome text-chrome px-4 py-1.5 rounded-sm font-mono text-xs uppercase transition">
+        Exit Studio ✕
+      </button>
+    </div>
+
+    <div class="bg-obsidian border-b border-steel px-4 sm:px-6 flex overflow-x-auto font-mono text-xs uppercase tracking-wider">
+      <button type="button" onclick="switchAdminTab('dashboard')" data-admin-tab="dashboard" class="admin-tab px-4 py-3.5 border-b-2 border-volt text-chrome font-bold whitespace-nowrap">01. Dashboard</button>
+      <button type="button" onclick="switchAdminTab('orders')" data-admin-tab="orders" class="admin-tab px-4 py-3.5 border-b-2 border-transparent text-concrete hover:text-chrome whitespace-nowrap">02. Orders</button>
+      <button type="button" onclick="switchAdminTab('products')" data-admin-tab="products" class="admin-tab px-4 py-3.5 border-b-2 border-transparent text-concrete hover:text-chrome whitespace-nowrap">03. Products (+ Add)</button>
+      <button type="button" onclick="switchAdminTab('promos')" data-admin-tab="promos" class="admin-tab px-4 py-3.5 border-b-2 border-transparent text-concrete hover:text-chrome whitespace-nowrap">04. Promo Codes</button>
+      <button type="button" onclick="switchAdminTab('sheets')" data-admin-tab="sheets" class="admin-tab px-4 py-3.5 border-b-2 border-transparent text-concrete hover:text-chrome whitespace-nowrap">05. Google Sheets</button>
+      <button type="button" onclick="switchAdminTab('cms')" data-admin-tab="cms" class="admin-tab px-4 py-3.5 border-b-2 border-transparent text-concrete hover:text-chrome whitespace-nowrap">06. Storefront CMS</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
+
+      <!-- TAB 1: DASHBOARD -->
+      <div id="adminTab-dashboard" class="admin-panel space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-charcoal border border-steel rounded-sm p-5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-concrete">Active Revenue (Paid)</div>
+            <div id="kpiRevenue" class="font-display text-4xl text-chrome mt-1">$0</div>
+            <div id="kpiPaidRevenue" class="font-mono text-[10px] text-volt mt-1">Paid: $0</div>
+          </div>
+          <div class="bg-charcoal border border-steel rounded-sm p-5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-concrete">Total Orders</div>
+            <div id="kpiOrders" class="font-display text-4xl text-chrome mt-1">0</div>
+            <div id="kpiPendingPayments" class="font-mono text-[10px] text-concrete mt-1">Pending payment: 0</div>
+          </div>
+          <div class="bg-charcoal border border-steel rounded-sm p-5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-concrete">Active Products</div>
+            <div id="kpiSkus" class="font-display text-4xl text-chrome mt-1">0</div>
+          </div>
+          <div class="bg-charcoal border border-steel rounded-sm p-5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-volt">Low Stock Alerts (≤2)</div>
+            <div id="kpiLowStock" class="font-display text-4xl text-volt mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border border-steel rounded-sm p-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+          <div id="adminGatewayStatus" class="text-concrete">Gateways: Checking...</div>
+          <button type="button" onclick="expireStaleReservationsNow()" class="border border-steel bg-obsidian hover:border-volt text-volt px-3.5 py-1.5 rounded-sm uppercase text-[11px] transition">
+            Release Expired Reservations
+          </button>
+        </div>
+
+        <div class="bg-charcoal border border-steel rounded-sm p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-steel pb-3">
+            <h4 class="font-display uppercase text-2xl text-chrome tracking-wide">Recent Orders Feed</h4>
+            <button type="button" onclick="switchAdminTab('orders')" class="font-mono text-xs text-volt hover:underline uppercase">Manage All Orders →</button>
+          </div>
+          <div id="dashboardRecentOrders" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ORDERS -->
+      <div id="adminTab-orders" class="admin-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="font-display uppercase text-3xl text-chrome tracking-wide">Order Fulfillment</h4>
+            <p class="font-mono text-xs text-concrete">Update status, payment verification, courier, and tracking notes. Cancelling restores stock automatically.</p>
+          </div>
+          <select id="adminOrderFilter" onchange="renderAdminOrders()" class="bg-charcoal border border-steel rounded-sm px-3 py-2 font-mono text-xs text-chrome">
+            <option value="All">Status: All</option>
+            <option value="Order Placed">Order Placed</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Packed">Packed</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div id="adminOrdersList" class="space-y-3.5"></div>
+      </div>
+
+      <!-- TAB 3: PRODUCTS -->
+      <div id="adminTab-products" class="admin-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="font-display uppercase text-3xl text-chrome tracking-wide">Product Catalog &amp; Stock</h4>
+            <p class="font-mono text-xs text-concrete">Upload real image files, link external URLs, or configure the Live SVG Designer.</p>
+          </div>
+          <button type="button" onclick="openNewProductCreator()" class="bg-chrome text-obsidian hover:bg-white px-5 py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">
+            + Add New Product
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div id="productEditorCard" class="lg:col-span-5 bg-charcoal border border-steel rounded-sm p-5 space-y-4 h-fit">
+            <div class="flex items-center justify-between border-b border-steel pb-3">
+              <h5 id="prodFormHeading" class="font-display uppercase text-2xl text-chrome tracking-wide">Add New Product</h5>
+              <button type="button" id="cancelEditProdBtn" onclick="resetProductForm()" class="hidden font-mono text-[11px] uppercase text-volt hover:underline">Reset</button>
+            </div>
+
+            <div class="stage-glow border border-steel rounded-sm p-4 flex flex-col items-center">
+              <div class="w-full flex justify-end mb-2">
+                <div class="inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-[10px] uppercase">
+                  <button type="button" id="apPrevFrontBtn" onclick="setAdminPreviewSide('front')" class="px-2 py-0.5 bg-chrome text-obsidian font-bold rounded-sm">Front</button>
+                  <button type="button" id="apPrevBackBtn" onclick="setAdminPreviewSide('back')" class="px-2 py-0.5 text-concrete hover:text-chrome">Back</button>
+                </div>
+              </div>
+              <div id="adminProductPreview" class="w-40 h-40 flex items-center justify-center"></div>
+            </div>
+
+            <form id="adminProductForm" class="space-y-3 text-xs">
+              <input type="hidden" id="apId" />
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Title *</label>
+                  <input id="apName" type="text" required placeholder="Vortex Mesh Kit 07" class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 text-chrome" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">SKU *</label>
+                  <input id="apSku" type="text" required placeholder="RCL-007" class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 font-mono uppercase text-chrome" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Category</label>
+                  <select id="apCategory" class="w-full bg-obsidian border border-steel rounded-sm px-2 py-1.5 text-chrome">
+                    <option value="Oversized Kits">Oversized Kits</option>
+                    <option value="Long Sleeve">Long Sleeve</option>
+                    <option value="Archival">Archival</option>
+                    <option value="Sleeveless">Sleeveless</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Price (USD $)</label>
+                  <input id="apPriceUSD" type="number" step="0.01" min="1" required value="58" oninput="updatePriceConversionHint()" class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 font-mono text-chrome" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Badge</label>
+                  <select id="apBadge" class="w-full bg-obsidian border border-steel rounded-sm px-2 py-1.5 text-chrome">
+                    <option value="Drop 01">Drop 01</option>
+                    <option value="Limited">Limited</option>
+                    <option value="New">New</option>
+                    <option value="None">None</option>
+                  </select>
+                </div>
+              </div>
+              <div id="priceConversionHint" class="font-mono text-[10px] text-volt bg-obsidian border border-steel px-2.5 py-1 rounded-sm"></div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Fabric Spec</label>
+                  <input id="apFabric" type="text" value="280 GSM Heavy Jacquard Mesh" class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 text-chrome" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Visual Mode</label>
+                  <select id="apImageMode" onchange="switchImageMode()" class="w-full bg-obsidian border border-steel rounded-sm px-2 py-1.5 text-volt font-mono">
+                    <option value="svg">Live SVG Designer</option>
+                    <option value="upload">Upload Photo</option>
+                    <option value="url">External URL</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Description *</label>
+                <textarea id="apDesc" rows="2" required class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 text-chrome">Heavyweight 280 GSM jacquard mesh jersey with dropped shoulders and puff-ink REINCLO graphics.</textarea>
+              </div>
+
+              <div id="imgMode-upload" class="hidden bg-obsidian border border-steel rounded-sm p-3 space-y-2">
+                <label class="block font-mono text-[10px] uppercase text-volt">Upload Photo To Server (/uploads)</label>
+                <input id="apFileUpload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="handleProductImageUpload(event)" class="w-full text-xs text-concrete file:mr-3 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:bg-chrome file:text-obsidian file:font-mono file:font-bold file:text-[10px] file:uppercase cursor-pointer" />
+                <div id="apUploadedPath" class="font-mono text-[10px] text-concrete truncate"></div>
+              </div>
+
+              <div id="imgMode-url" class="hidden bg-obsidian border border-steel rounded-sm p-3 space-y-2">
+                <label class="block font-mono text-[10px] uppercase text-volt">External Image URL</label>
+                <input id="apImageUrl" type="url" placeholder="https://..." oninput="updateAdminPreview()" class="w-full bg-charcoal border border-steel rounded-sm px-2.5 py-1.5 font-mono text-xs text-chrome" />
+              </div>
+
+              <div id="imgMode-svg" class="bg-obsidian border border-steel rounded-sm p-3 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase text-volt">Live SVG Jersey Designer</div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Base</label>
+                    <input id="apColor1" type="color" value="#121216" oninput="updateAdminPreview()" class="w-full h-7 bg-charcoal border border-steel rounded-sm cursor-pointer" />
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Accent</label>
+                    <input id="apColor2" type="color" value="#D9FF00" oninput="updateAdminPreview()" class="w-full h-7 bg-charcoal border border-steel rounded-sm cursor-pointer" />
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Trim</label>
+                    <input id="apColor3" type="color" value="#F4F4F6" oninput="updateAdminPreview()" class="w-full h-7 bg-charcoal border border-steel rounded-sm cursor-pointer" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Pattern</label>
+                    <select id="apPattern" onchange="updateAdminPreview()" class="w-full bg-charcoal border border-steel rounded-sm px-2 py-1.5 font-mono text-[11px] text-chrome">
+                      <option value="solid">Solid</option>
+                      <option value="stripes">Stripes</option>
+                      <option value="chevron">Chevron</option>
+                      <option value="sash">Sash</option>
+                      <option value="grid">Grid</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Front Wordmark</label>
+                    <input id="apFrontMark" type="text" maxlength="12" value="REINCLO" oninput="updateAdminPreview()" class="w-full bg-charcoal border border-steel rounded-sm px-2 py-1.5 font-mono uppercase text-chrome" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Back Name</label>
+                    <input id="apBackText" type="text" maxlength="12" value="ARCHIVE" oninput="updateAdminPreview()" class="w-full bg-charcoal border border-steel rounded-sm px-2 py-1.5 font-mono uppercase text-chrome" />
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Back Number</label>
+                    <input id="apNumber" type="text" maxlength="2" value="01" oninput="updateAdminPreview()" class="w-full bg-charcoal border border-steel rounded-sm px-2 py-1.5 font-mono text-chrome" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-obsidian border border-steel rounded-sm p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] uppercase text-volt">Gallery Photos (Multi-Angle)</span>
+                  <span id="apGalleryCount" class="font-mono text-[10px] text-concrete">0 added</span>
+                </div>
+                <input id="apGalleryUpload" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif" onchange="handleGalleryUpload(event)" class="w-full text-xs text-concrete file:mr-3 file:py-1 file:px-2.5 file:rounded-sm file:border-0 file:bg-charcoal file:text-chrome file:border file:border-steel file:font-mono file:text-[10px] file:uppercase cursor-pointer" />
+                <div class="flex gap-1.5">
+                  <input id="apGalleryUrlInput" type="url" placeholder="Or paste gallery image URL..." class="flex-1 bg-charcoal border border-steel rounded-sm px-2.5 py-1 font-mono text-[11px] text-chrome" />
+                  <button type="button" onclick="addGalleryUrlFromInput()" class="bg-charcoal border border-steel hover:border-chrome text-chrome px-2.5 py-1 rounded-sm font-mono text-[10px] uppercase">+ Add</button>
+                </div>
+                <div id="apGalleryList" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="border-t border-steel pt-3">
+                <div class="font-mono text-[10px] uppercase text-concrete mb-1.5">Stock Quantity Per Size</div>
+                <div class="grid grid-cols-5 gap-1.5 font-mono">
+                  <div><label class="block text-[10px] text-center text-concrete">S</label><input id="apStockS" type="number" min="0" value="6" class="w-full bg-obsidian border border-steel rounded-sm px-1 py-1 text-center text-chrome" /></div>
+                  <div><label class="block text-[10px] text-center text-concrete">M</label><input id="apStockM" type="number" min="0" value="10" class="w-full bg-obsidian border border-steel rounded-sm px-1 py-1 text-center text-chrome" /></div>
+                  <div><label class="block text-[10px] text-center text-concrete">L</label><input id="apStockL" type="number" min="0" value="8" class="w-full bg-obsidian border border-steel rounded-sm px-1 py-1 text-center text-chrome" /></div>
+                  <div><label class="block text-[10px] text-center text-concrete">XL</label><input id="apStockXL" type="number" min="0" value="5" class="w-full bg-obsidian border border-steel rounded-sm px-1 py-1 text-center text-chrome" /></div>
+                  <div><label class="block text-[10px] text-center text-concrete">XXL</label><input id="apStockXXL" type="number" min="0" value="3" class="w-full bg-obsidian border border-steel rounded-sm px-1 py-1 text-center text-chrome" /></div>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-chrome text-obsidian hover:bg-white py-3 rounded-sm font-mono font-bold uppercase tracking-wider transition">
+                Save Product To Live Store
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-wider text-concrete">Live Storefront Products (Quick Stock + Edit/Delete)</div>
+            <div id="adminProductsList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PROMO CODES -->
+      <div id="adminTab-promos" class="admin-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-charcoal border border-steel rounded-sm p-5 space-y-4 h-fit">
+            <div class="border-b border-steel pb-3">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-volt">Discount Engine</div>
+              <h4 class="font-display uppercase text-2xl text-chrome tracking-wide">Create / Update Promo</h4>
+            </div>
+            <form id="adminPromoForm" class="space-y-3 text-xs">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Promo Code *</label>
+                <input id="prCode" type="text" required placeholder="DROP15" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono uppercase text-chrome" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Discount Type</label>
+                  <select id="prType" class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-2 text-chrome">
+                    <option value="percent">Percent (%)</option>
+                    <option value="fixed">Fixed (USD $)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Value *</label>
+                  <input id="prValue" type="number" step="0.5" min="1" required value="15" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono text-chrome" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Min Order (USD)</label>
+                  <input id="prMinOrder" type="number" min="0" value="0" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono text-chrome" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Max Uses (Blank = ∞)</label>
+                  <input id="prMaxUses" type="number" min="1" placeholder="Unlimited" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono text-chrome" />
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-2 font-mono text-xs text-chrome cursor-pointer">
+                <input id="prActive" type="checkbox" checked class="accent-volt w-4 h-4" />
+                Active
+              </label>
+              <button type="submit" class="w-full bg-chrome text-obsidian hover:bg-white py-3 rounded-sm font-mono font-bold uppercase tracking-wider transition">
+                Save Promo Code
+              </button>
+            </form>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-wider text-concrete">Active &amp; Archived Promo Codes</div>
+            <div id="adminPromosList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: GOOGLE SHEETS SYNC -->
+      <div id="adminTab-sheets" class="admin-panel hidden space-y-6">
+        <div class="bg-charcoal border border-steel rounded-sm p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-steel pb-4">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-volt">Server-Side Fulfillment</div>
+              <h4 class="font-display uppercase text-3xl text-chrome tracking-wide">Google Sheets Direct Sync</h4>
+            </div>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer bg-obsidian border border-steel px-3.5 py-2 rounded-sm">
+              <input id="sheetAutoSyncToggle" type="checkbox" checked class="accent-volt w-4 h-4" />
+              <span class="font-mono text-xs text-chrome">Auto-Sync New Orders</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+            <div class="lg:col-span-7">
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Google Apps Script Web App URL (Private on Server)</label>
+              <input id="sheetWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full bg-obsidian border border-steel rounded-sm px-3.5 py-2.5 font-mono text-xs text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+            <div class="lg:col-span-5 flex flex-wrap gap-2">
+              <button type="button" onclick="saveSheetConfig()" class="flex-1 bg-chrome text-obsidian hover:bg-white px-4 py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">
+                Save URL
+              </button>
+              <button type="button" onclick="sendTestSheetRow()" class="bg-obsidian border border-steel hover:border-volt text-volt px-4 py-2.5 rounded-sm font-mono text-xs uppercase tracking-wider transition">
+                Send Test Row
+              </button>
+            </div>
+          </div>
+
+          <details class="bg-obsidian border border-steel rounded-sm p-4">
+            <summary class="cursor-pointer font-mono text-xs text-chrome flex items-center justify-between">
+              <span>📋 4-Step Google Apps Script Setup (Click to expand &amp; copy)</span>
+              <span class="text-[10px] text-volt uppercase">doPost(e) ready</span>
+            </summary>
+            <div class="mt-4 space-y-3 text-xs text-concrete">
+              <ol class="list-decimal list-inside space-y-1.5 font-mono text-[11px]">
+                <li>Open a new <strong class="text-chrome">Google Sheet</strong> → <strong class="text-chrome">Extensions → Apps Script</strong>.</li>
+                <li>Paste the code below and click <strong class="text-chrome">Save</strong>.</li>
+                <li>Click <strong class="text-chrome">Deploy → New deployment → Web app</strong> (Execute as: Me, Access: Anyone).</li>
+                <li>Paste the Web App URL above and click <strong class="text-chrome">Save URL</strong>.</li>
+              </ol>
+
+              <div class="relative">
+                <button type="button" onclick="copyAppsScriptCode()" class="absolute top-2.5 right-2.5 bg-chrome text-obsidian hover:bg-white px-3 py-1 rounded-sm text-[10px] font-mono uppercase font-bold transition">
+                  Copy Code
+                </button>
+                <pre id="appsScriptCodeBlock" class="bg-charcoal border border-steel text-chrome p-4 rounded-sm font-mono text-[11px] overflow-x-auto leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "Order ID", "Date", "Customer", "Email", "Phone",
+      "Address", "Items", "Total", "Currency", "Payment", "Status"
+    ]);
+  }
+
+  sheet.appendRow([
+    data.orderId, data.date, data.customer, data.email, data.phone,
+    data.address, data.items, data.total, data.currency, data.payment, data.status
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="bg-charcoal border border-steel rounded-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-steel flex flex-wrap items-center justify-between gap-3 bg-obsidian">
+            <div>
+              <h5 class="font-display uppercase text-2xl text-chrome tracking-wide">Live Spreadsheet Mirror</h5>
+              <p class="font-mono text-xs text-concrete">Server-synced order rows with real HTTP status tracking.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="syncAllPendingToSheet()" class="bg-chrome text-obsidian hover:bg-white px-4 py-2 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">
+                Sync Pending Orders
+              </button>
+              <a href="/api/admin/orders/export.csv" class="bg-charcoal border border-steel hover:border-chrome text-chrome px-4 py-2 rounded-sm font-mono text-xs uppercase tracking-wider transition">
+                Export CSV
+              </a>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left font-mono text-[11px] border-collapse">
+              <thead>
+                <tr class="bg-carbon border-b border-steel text-concrete">
+                  <th class="p-2.5 border-r border-steel text-center w-8">#</th>
+                  <th class="p-2.5 border-r border-steel">Order ID</th>
+                  <th class="p-2.5 border-r border-steel">Date</th>
+                  <th class="p-2.5 border-r border-steel">Customer</th>
+                  <th class="p-2.5 border-r border-steel">Phone</th>
+                  <th class="p-2.5 border-r border-steel">Items</th>
+                  <th class="p-2.5 border-r border-steel">Total</th>
+                  <th class="p-2.5 border-r border-steel">Payment</th>
+                  <th class="p-2.5 border-r border-steel">Status</th>
+                  <th class="p-2.5">Sheet Sync</th>
+                </tr>
+              </thead>
+              <tbody id="sheetMirrorBody" class="divide-y divide-steel text-chrome"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: STOREFRONT CMS -->
+      <div id="adminTab-cms" class="admin-panel hidden max-w-2xl">
+        <div class="bg-charcoal border border-steel rounded-sm p-6 space-y-4">
+          <div class="border-b border-steel pb-3">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-volt">Live Editorial CMS</div>
+            <h4 class="font-display uppercase text-3xl text-chrome tracking-wide">Storefront Content</h4>
+          </div>
+
+          <form id="adminCmsForm" class="space-y-4 text-xs">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Announcement Marquee Text</label>
+              <input id="cmsAnnouncement" type="text" required class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-chrome" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Hero Edition Badge</label>
+              <input id="cmsEditionTag" type="text" required class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono uppercase text-chrome" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Hero Headline (Line 2 gets Chrome Gradient)</label>
+              <textarea id="cmsHeroHeadline" rows="2" required class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-chrome"></textarea>
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Hero Subheadline</label>
+              <textarea id="cmsHeroSubtext" rows="3" required class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-chrome"></textarea>
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Featured Promo Code</label>
+              <input id="cmsPromoCode" type="text" required class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono uppercase text-volt" />
+            </div>
+            <button type="submit" class="bg-chrome text-obsidian hover:bg-white px-6 py-3 rounded-sm font-mono font-bold uppercase tracking-wider transition">
+              Publish Storefront Updates
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Receipt Area -->
+  <div id="printInvoiceArea" class="hidden font-mono text-xs"></div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-charcoal text-chrome border border-volt px-5 py-3 rounded-sm font-mono text-xs tracking-wide shadow-2xl"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

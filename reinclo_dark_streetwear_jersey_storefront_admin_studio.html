@@ -1,0 +1,2953 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REINCLO // ARCHIVE 01 — Heavyweight Streetwear Jerseys</title>
+
+  <!-- Google Fonts: Anton (Aggressive Streetwear Display), Inter (Crisp UI), JetBrains Mono (Telemetry/SKUs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060607',
+            charcoal: '#111114',
+            carbon: '#18181C',
+            steel: '#26262C',
+            chrome: '#F4F4F6',
+            concrete: '#8A8A94',
+            volt: '#D9FF00',
+          },
+          fontFamily: {
+            display: ['"Anton"', 'Impact', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #060607;
+      color: #F4F4F6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Dark steel scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060607;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #26262C;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8A8A94;
+    }
+
+    /* Subtle film grain & atmospheric hero glow */
+    .hero-atmosphere {
+      background:
+        radial-gradient(ellipse 65% 55% at 72% 45%, rgba(217, 255, 0, 0.055) 0%, rgba(244, 244, 246, 0.03) 35%, rgba(6, 6, 7, 0) 70%),
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.04) 0%, rgba(6, 6, 7, 0) 55%),
+        #060607;
+    }
+
+    .film-grain {
+      background-image: radial-gradient(rgba(244, 244, 246, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .stage-glow {
+      background: radial-gradient(circle at 50% 45%, #1A1A20 0%, #111114 72%);
+    }
+
+    /* Smooth continuous announcement marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Subtle floating jersey animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .jersey-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-chrome antialiased selection:bg-volt selection:text-obsidian">
+
+  <!-- =========================================================================
+       1. TOP LIVE ANNOUNCEMENT MARQUEE
+       ========================================================================= -->
+  <div class="bg-charcoal border-b border-steel overflow-hidden py-2 select-none">
+    <div class="marquee-track font-mono text-[11px] uppercase tracking-[0.18em] text-concrete">
+      <div id="marqueeSegment1" class="flex items-center gap-10 pr-10">
+        <span class="inline-flex items-center gap-2 text-chrome"><span class="w-1.5 h-1.5 rounded-full bg-volt"></span>ARCHIVE 01 LIVE NOW</span>
+        <span>HEAVYWEIGHT 280 GSM JACQUARD MESH JERSEYS</span>
+        <span class="text-volt">USE CODE REINCLO10 FOR 10% OFF</span>
+        <span>WORLDWIDE COURIER // DHAKA EXPRESS DISPATCH</span>
+      </div>
+      <div id="marqueeSegment2" class="flex items-center gap-10 pr-10" aria-hidden="true">
+        <span class="inline-flex items-center gap-2 text-chrome"><span class="w-1.5 h-1.5 rounded-full bg-volt"></span>ARCHIVE 01 LIVE NOW</span>
+        <span>HEAVYWEIGHT 280 GSM JACQUARD MESH JERSEYS</span>
+        <span class="text-volt">USE CODE REINCLO10 FOR 10% OFF</span>
+        <span>WORLDWIDE COURIER // DHAKA EXPRESS DISPATCH</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. STICKY DARK GLASSMORPHIC NAVIGATION
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-steel">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-3 items-center h-16">
+        <!-- Left Links -->
+        <div class="flex items-center gap-6">
+          <button id="mobileMenuBtn" aria-label="Menu" class="lg:hidden p-2 -ml-2 text-chrome hover:text-volt transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="square" d="M3 7h18M3 12h18M3 17h18" />
+            </svg>
+          </button>
+          <nav class="hidden lg:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.16em] text-concrete">
+            <a href="#catalog" class="hover:text-chrome transition">Shop</a>
+            <a href="#lookbook" class="hover:text-chrome transition">Lookbook</a>
+            <button onclick="openTrackModal()" class="uppercase tracking-[0.16em] hover:text-chrome transition">Track Order</button>
+          </nav>
+        </div>
+
+        <!-- Center Bold Wordmark -->
+        <div class="flex justify-center">
+          <a href="#" class="font-display text-2xl sm:text-3xl tracking-[0.16em] text-chrome hover:text-volt transition">
+            REINCLO
+          </a>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2">
+          <!-- Currency Switcher -->
+          <select id="currencySelect" aria-label="Currency" class="bg-charcoal border border-steel rounded-sm px-2 py-1.5 font-mono text-[11px] text-chrome cursor-pointer focus:outline-none focus:border-chrome">
+            <option value="BDT">BDT ৳</option>
+            <option value="USD">USD $</option>
+            <option value="GBP">GBP £</option>
+          </select>
+
+          <!-- Search Icon -->
+          <button onclick="focusCatalogSearch()" aria-label="Search" title="Search Catalog" class="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-sm border border-steel bg-charcoal text-concrete hover:text-chrome hover:border-chrome transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </button>
+
+          <!-- Account / Orders -->
+          <button onclick="openAccountModal()" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-steel bg-charcoal hover:border-chrome font-mono text-[11px] uppercase tracking-wider text-chrome transition">
+            <span id="accountDot" class="w-1.5 h-1.5 rounded-full bg-concrete"></span>
+            <span id="accountBtnLabel">Account</span>
+          </button>
+
+          <!-- Admin Studio Icon -->
+          <button onclick="openAdminGate()" title="Admin Studio" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-steel bg-charcoal hover:border-volt font-mono text-[11px] uppercase tracking-wider text-chrome transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-volt"></span>
+            <span class="hidden sm:inline">Admin</span>
+          </button>
+
+          <!-- Shopping Bag -->
+          <button onclick="openBag()" class="inline-flex items-center gap-2 bg-chrome text-obsidian hover:bg-white px-3 sm:px-3.5 py-1.5 rounded-sm font-mono text-[11px] font-bold uppercase tracking-wider transition">
+            <span>Bag</span>
+            <span id="bagCountBadge" class="bg-obsidian text-volt px-1.5 py-0.5 rounded-sm text-[10px] leading-none">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-steel bg-charcoal px-6 py-4 space-y-3 font-mono text-xs uppercase tracking-[0.14em]">
+      <a href="#catalog" onclick="toggleMobileMenu(false)" class="block py-1.5 border-b border-steel/60 text-chrome">Shop The Drop</a>
+      <a href="#lookbook" onclick="toggleMobileMenu(false)" class="block py-1.5 border-b border-steel/60 text-concrete">Lookbook &amp; Specs</a>
+      <button onclick="toggleMobileMenu(false); openTrackModal();" class="block w-full text-left py-1.5 border-b border-steel/60 text-concrete uppercase">Track Order</button>
+      <button onclick="toggleMobileMenu(false); openAccountModal();" class="block w-full text-left py-1.5 border-b border-steel/60 text-concrete uppercase">Account &amp; Orders</button>
+      <button onclick="toggleMobileMenu(false); openSizeGuide();" class="block w-full text-left py-1.5 text-concrete uppercase">Size Guide</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       3. FULL-BLEED MOODY DARK STREETWEAR HERO
+       ========================================================================= -->
+  <section class="relative hero-atmosphere border-b border-steel overflow-hidden">
+    <div class="film-grain absolute inset-0 pointer-events-none opacity-45"></div>
+
+    <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Stacked Typography (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-sm border border-steel bg-charcoal/90 font-mono text-[11px] uppercase tracking-[0.18em]">
+            <span class="w-1.5 h-1.5 rounded-full bg-volt animate-pulse"></span>
+            <span id="heroEditionTag" class="text-chrome">LIMITED RELEASE // HEAVYWEIGHT JERSEYS</span>
+            <span id="liveCloudPill" class="text-concrete border-l border-steel pl-2.5">SYNCING</span>
+          </div>
+
+          <h1 id="heroHeadline" class="font-display uppercase text-6xl sm:text-7xl lg:text-[96px] leading-[0.92] tracking-tight text-chrome">
+            REINCLO<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-chrome via-chrome to-concrete">ARCHIVE 01</span>
+          </h1>
+
+          <p id="heroSubtext" class="text-sm sm:text-base text-concrete max-w-xl leading-relaxed">
+            Engineered from 280 GSM heavyweight jacquard mesh with dropped shoulders, boxy cropped proportions, and puff-ink club graphics. Built for late-night concrete, not the sidelines.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#catalog" class="inline-flex items-center gap-3 bg-chrome text-obsidian hover:bg-white px-7 py-3.5 rounded-sm font-mono text-xs font-bold uppercase tracking-[0.16em] transition">
+              Shop The Drop
+              <span>→</span>
+            </a>
+            <button onclick="openSizeGuide()" class="inline-flex items-center gap-2 bg-charcoal text-chrome border border-steel hover:border-chrome px-6 py-3.5 rounded-sm font-mono text-xs font-semibold uppercase tracking-[0.16em] transition">
+              Size Guide
+            </button>
+          </div>
+
+          <!-- Quick Drop Telemetry Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-8 mt-6 border-t border-steel max-w-xl font-mono">
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-concrete">Weight</div>
+              <div class="text-xs sm:text-sm font-semibold text-chrome mt-1">280 GSM Heavy Mesh</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-concrete">Silhouette</div>
+              <div class="text-xs sm:text-sm font-semibold text-chrome mt-1">Boxy Oversized Fit</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-concrete">Run</div>
+              <div id="heroActiveSkus" class="text-xs sm:text-sm font-semibold text-volt mt-1">Limited Numbered</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Dramatic Dark-Lit Featured Jersey Showcase (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="stage-glow border border-steel rounded-sm p-5 sm:p-7 relative">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest">
+                <span class="w-1.5 h-1.5 rounded-full bg-volt"></span>
+                <span id="spotlightSku" class="text-chrome">RCL-001</span>
+              </div>
+              <div class="inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-[10px] uppercase">
+                <button id="spotFrontBtn" onclick="setSpotlightView('front')" class="px-2.5 py-1 bg-chrome text-obsidian font-bold rounded-sm transition">Front</button>
+                <button id="spotBackBtn" onclick="setSpotlightView('back')" class="px-2.5 py-1 text-concrete hover:text-chrome transition">Back</button>
+              </div>
+            </div>
+
+            <!-- Floating Jersey Stage -->
+            <div id="spotlightVisual" onclick="openSpotlightProduct()" class="jersey-float my-6 w-full max-w-[310px] mx-auto aspect-square flex items-center justify-center cursor-pointer">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <div class="bg-obsidian/90 border border-steel rounded-sm p-4 flex items-center justify-between gap-4">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
+                  <span id="spotlightStockBadge" class="text-volt font-semibold">● IN STOCK</span>
+                  <span class="text-steel">//</span>
+                  <span id="spotlightCategory" class="text-concrete">OVERSIZED KITS</span>
+                </div>
+                <h2 id="spotlightName" class="font-display uppercase tracking-wide text-xl text-chrome truncate mt-0.5">Loading...</h2>
+              </div>
+              <button onclick="openSpotlightProduct()" class="shrink-0 bg-chrome text-obsidian hover:bg-white px-4 py-2 rounded-sm font-mono text-[11px] font-bold uppercase tracking-wider transition">
+                Inspect
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. PRODUCT CATALOG GRID
+       ========================================================================= -->
+  <section id="catalog" class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-volt">DROP // 01 CATALOG</div>
+        <h2 class="font-display uppercase text-4xl sm:text-5xl text-chrome tracking-wide mt-1">Heavyweight Jerseys</h2>
+      </div>
+      <p class="font-mono text-xs text-concrete max-w-md">
+        Toggle Front/Back directly on any piece, hover to quick-add your size, or click to inspect full construction specs and live stock.
+      </p>
+    </div>
+
+    <!-- Category Pills, Search & Sort -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-8 border-b border-steel">
+      <div id="categoryTabs" class="flex flex-wrap items-center gap-2">
+        <button data-category="All" class="cat-tab px-3.5 py-2 rounded-sm bg-chrome text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider transition">All</button>
+        <button data-category="Oversized Kits" class="cat-tab px-3.5 py-2 rounded-sm bg-charcoal text-concrete hover:text-chrome border border-steel font-mono text-[11px] uppercase tracking-wider transition">Oversized Kits</button>
+        <button data-category="Long Sleeve" class="cat-tab px-3.5 py-2 rounded-sm bg-charcoal text-concrete hover:text-chrome border border-steel font-mono text-[11px] uppercase tracking-wider transition">Long Sleeve</button>
+        <button data-category="Archival" class="cat-tab px-3.5 py-2 rounded-sm bg-charcoal text-concrete hover:text-chrome border border-steel font-mono text-[11px] uppercase tracking-wider transition">Archival</button>
+        <button data-category="Sleeveless" class="cat-tab px-3.5 py-2 rounded-sm bg-charcoal text-concrete hover:text-chrome border border-steel font-mono text-[11px] uppercase tracking-wider transition">Sleeveless</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <input id="searchInput" type="text" placeholder="Search SKU, kit name..." class="bg-charcoal border border-steel rounded-sm px-3.5 py-2 font-mono text-xs text-chrome placeholder:text-concrete/60 focus:outline-none focus:border-chrome sm:w-56" />
+        <select id="sortSelect" aria-label="Sort" class="bg-charcoal border border-steel rounded-sm px-3.5 py-2 font-mono text-xs text-chrome cursor-pointer focus:outline-none focus:border-chrome">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 3-Col Desktop / 2-Col Tablet / 1-Col Mobile Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="col-span-full py-20 text-center font-mono text-xs uppercase tracking-widest text-concrete">
+        Loading REINCLO Archive...
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. LOOKBOOK / BRAND MANIFESTO STRIP (2-COLUMN EDITORIAL BAND)
+       ========================================================================= -->
+  <section id="lookbook" class="bg-charcoal border-y border-steel">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Manifesto -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-volt">CONSTRUCTION // MANIFESTO</div>
+          <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] text-chrome">
+            ENGINEERED FOR THE UNDERGROUND.
+          </h2>
+          <p class="text-sm text-concrete leading-relaxed">
+            Every REINCLO jersey is milled in small numbered batches. No thin polyester blanks—only custom-knitted heavyweight mesh, dropped-shoulder boxy blocks, and tactile tackle-twill crests built to outlast trends.
+          </p>
+          <div class="pt-2 flex items-center gap-4 font-mono text-xs">
+            <span class="px-3 py-1.5 bg-obsidian border border-steel text-chrome">LOT 01 // 2026</span>
+            <span class="text-concrete">ZERO RESTOCKS ON ARCHIVAL KITS</span>
+          </div>
+        </div>
+
+        <!-- Right 3 Construction Spec Cards -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-obsidian border border-steel rounded-sm p-5 space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-volt">01 // TEXTILE</div>
+            <h3 class="font-display uppercase text-xl tracking-wide text-chrome">Heavyweight Jacquard Mesh</h3>
+            <p class="text-xs text-concrete leading-relaxed">
+              280 GSM breathable geometric mesh that holds a sharp, structured silhouette without clinging.
+            </p>
+          </div>
+          <div class="bg-obsidian border border-steel rounded-sm p-5 space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-volt">02 // BLOCK</div>
+            <h3 class="font-display uppercase text-xl tracking-wide text-chrome">Dropped Shoulder Boxy Cut</h3>
+            <p class="text-xs text-concrete leading-relaxed">
+              Wide chest, slightly cropped waist, and heavyweight flat-knit ribbed collar for effortless layering.
+            </p>
+          </div>
+          <div class="bg-obsidian border border-steel rounded-sm p-5 space-y-3">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-volt">03 // FINISH</div>
+            <h3 class="font-display uppercase text-xl tracking-wide text-chrome">Puff &amp; Tackle-Twill</h3>
+            <p class="text-xs text-concrete leading-relaxed">
+              High-density raised puff-ink wordmarks paired with stitched woven club crests and numbered hem tags.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. FOOTER
+       ========================================================================= -->
+  <footer class="bg-obsidian border-t border-steel">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-steel">
+        <div>
+          <div class="font-display text-3xl tracking-[0.14em] text-chrome">REINCLO</div>
+          <p class="text-xs text-concrete mt-3 leading-relaxed max-w-xs">
+            Dark streetwear menswear &amp; heavyweight athletic jerseys. Direct cloud inventory, live order tracking, and automated Google Sheets fulfillment.
+          </p>
+        </div>
+        <div class="font-mono text-xs space-y-2.5">
+          <div class="text-[10px] uppercase tracking-widest text-volt mb-3">Navigation</div>
+          <div><a href="#catalog" class="text-concrete hover:text-chrome">Shop Archive 01</a></div>
+          <div><button onclick="openTrackModal()" class="text-concrete hover:text-chrome">Track Your Order</button></div>
+          <div><button onclick="openAccountModal()" class="text-concrete hover:text-chrome">My Account</button></div>
+          <div><button onclick="openSizeGuide()" class="text-concrete hover:text-chrome">Size Guide</button></div>
+        </div>
+        <div class="font-mono text-xs space-y-2.5">
+          <div class="text-[10px] uppercase tracking-widest text-volt mb-3">Operations</div>
+          <div><button onclick="openAdminGate()" class="text-chrome hover:text-volt transition">Open Admin Studio →</button></div>
+          <div class="text-[11px] text-concrete">Demo PIN: 1234</div>
+        </div>
+        <div class="font-mono text-xs space-y-2.5">
+          <div class="text-[10px] uppercase tracking-widest text-volt mb-3">Payments &amp; Dispatch</div>
+          <div class="text-concrete">COD • bKash / Nagad • Card</div>
+          <div class="text-concrete">Dhaka Express &amp; Global Courier</div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-concrete/70">
+        <span>© 2026 REINCLO. ALL RIGHTS RESERVED.</span>
+        <span>ARCHIVE 01 // DARK STREETWEAR EDITION</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       7. PRODUCT DETAIL MODAL
+       ========================================================================= -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-4xl w-full my-auto shadow-2xl overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Left Dark Stage -->
+        <div class="md:col-span-6 stage-glow p-6 sm:p-8 border-b md:border-b-0 md:border-r border-steel flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span id="modalSku" class="font-mono text-[11px] text-chrome bg-obsidian border border-steel px-2.5 py-1 rounded-sm"></span>
+            <div class="inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-[10px] uppercase">
+              <button id="modalFrontBtn" onclick="setModalView('front')" class="px-2.5 py-1 bg-chrome text-obsidian font-bold rounded-sm">Front</button>
+              <button id="modalBackBtn" onclick="setModalView('back')" class="px-2.5 py-1 text-concrete hover:text-chrome">Back</button>
+            </div>
+          </div>
+
+          <div id="modalVisual" class="my-6 w-full max-w-[300px] mx-auto aspect-square flex items-center justify-center"></div>
+
+          <div class="font-mono text-[10px] uppercase tracking-widest text-center text-concrete">
+            REINCLO // GARMENT TELEMETRY VIEW
+          </div>
+        </div>
+
+        <!-- Right Details -->
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between relative">
+          <button onclick="closeProductModal()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-chrome text-xs transition">✕</button>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="modalCategory" class="font-mono text-[11px] uppercase tracking-wider text-concrete"></span>
+              <span id="modalBadge" class="hidden font-mono text-[10px] uppercase px-2 py-0.5 rounded-sm bg-volt text-obsidian font-bold"></span>
+            </div>
+            <h3 id="modalTitle" class="font-display uppercase text-3xl text-chrome tracking-wide mt-1 pr-8 leading-tight"></h3>
+            <div id="modalPrice" class="font-mono text-xl font-bold text-chrome mt-2"></div>
+
+            <p id="modalDesc" class="text-sm text-concrete leading-relaxed mt-4"></p>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-5">
+              <div class="bg-obsidian border border-steel rounded-sm p-3">
+                <div class="font-mono text-[10px] uppercase text-concrete">Fabric Spec</div>
+                <div id="modalFabric" class="font-mono text-xs font-semibold text-chrome mt-0.5"></div>
+              </div>
+              <div class="bg-obsidian border border-steel rounded-sm p-3">
+                <div class="font-mono text-[10px] uppercase text-concrete">Fit Block</div>
+                <div class="font-mono text-xs font-semibold text-chrome mt-0.5">Boxy Oversized</div>
+              </div>
+            </div>
+
+            <!-- Live Stock Size Selector -->
+            <div class="mt-6">
+              <div class="flex items-center justify-between mb-2 font-mono text-[11px]">
+                <span class="uppercase tracking-wider text-chrome font-semibold">Select Size</span>
+                <button onclick="openSizeGuide()" class="underline text-concrete hover:text-volt">Size Guide</button>
+              </div>
+              <div id="modalSizeGrid" class="grid grid-cols-5 gap-2"></div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-steel">
+            <button id="modalAddBtn" class="w-full bg-chrome text-obsidian hover:bg-white py-3.5 rounded-sm font-mono text-xs font-bold uppercase tracking-[0.16em] transition disabled:opacity-35 disabled:cursor-not-allowed">
+              Add To Bag
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       8. SIZE GUIDE MODAL (IN / CM TOGGLE)
+       ========================================================================= -->
+  <div id="sizeGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-xl w-full p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeSizeGuide()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+
+      <div class="font-mono text-[11px] uppercase tracking-widest text-volt">Garment Specs</div>
+      <h3 class="font-display uppercase text-3xl text-chrome tracking-wide mt-1">Boxy Oversized Size Guide</h3>
+
+      <div class="mt-4 flex items-center justify-between">
+        <span class="font-mono text-[11px] text-concrete">Laid flat tolerance ±0.5</span>
+        <div class="inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-xs">
+          <button id="unitInBtn" onclick="setSizeUnit('in')" class="px-3 py-1 bg-chrome text-obsidian font-bold rounded-sm">IN</button>
+          <button id="unitCmBtn" onclick="setSizeUnit('cm')" class="px-3 py-1 text-concrete hover:text-chrome">CM</button>
+        </div>
+      </div>
+
+      <div class="mt-4 border border-steel rounded-sm bg-obsidian overflow-x-auto">
+        <table class="w-full text-left font-mono text-xs">
+          <thead class="bg-carbon border-b border-steel text-concrete uppercase">
+            <tr>
+              <th class="py-3 px-3.5">Size</th>
+              <th class="py-3 px-3.5">Chest</th>
+              <th class="py-3 px-3.5">Length</th>
+              <th class="py-3 px-3.5">Shoulder</th>
+            </tr>
+          </thead>
+          <tbody id="sizeTableBody" class="divide-y divide-steel text-chrome"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       9. SLIDE-OUT SHOPPING BAG DRAWER
+       ========================================================================= -->
+  <div id="bagBackdrop" onclick="closeBag()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs"></div>
+  <aside id="bagDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-charcoal border-l border-steel transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="px-6 py-5 border-b border-steel flex items-center justify-between bg-obsidian">
+      <div>
+        <h3 class="font-display uppercase text-2xl text-chrome tracking-wide leading-none">Your Bag</h3>
+        <p id="bagSubtitle" class="font-mono text-[11px] text-concrete mt-1">0 ITEMS</p>
+      </div>
+      <button onclick="closeBag()" class="w-8 h-8 rounded-sm border border-steel bg-charcoal hover:border-chrome text-xs transition">✕</button>
+    </div>
+
+    <div id="bagItemsList" class="flex-1 overflow-y-auto p-6 space-y-3.5"></div>
+
+    <div class="border-t border-steel bg-obsidian p-6 space-y-4">
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="Promo code (REINCLO10)" class="flex-1 bg-charcoal border border-steel rounded-sm px-3 py-2 font-mono text-xs text-chrome uppercase focus:outline-none focus:border-chrome" />
+        <button onclick="applyPromoCode()" class="bg-carbon border border-steel hover:border-chrome text-chrome px-4 py-2 rounded-sm font-mono text-xs font-bold uppercase transition">Apply</button>
+      </div>
+      <div id="promoMsg" class="hidden font-mono text-[11px]"></div>
+
+      <div class="space-y-1.5 font-mono text-xs">
+        <div class="flex justify-between">
+          <span class="text-concrete">SUBTOTAL</span>
+          <span id="bagSubtotal" class="font-semibold text-chrome"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-concrete">SHIPPING</span>
+          <span class="text-volt">COMPLIMENTARY</span>
+        </div>
+        <div id="bagDiscountRow" class="hidden flex justify-between text-volt font-semibold">
+          <span>PROMO (10%)</span>
+          <span id="bagDiscount"></span>
+        </div>
+        <div class="flex justify-between text-sm font-bold text-chrome pt-2.5 border-t border-steel">
+          <span>TOTAL</span>
+          <span id="bagTotal"></span>
+        </div>
+      </div>
+
+      <button id="checkoutTriggerBtn" onclick="openCheckoutModal()" class="w-full bg-chrome text-obsidian hover:bg-white py-3.5 rounded-sm font-mono text-xs font-bold uppercase tracking-[0.16em] transition disabled:opacity-35 disabled:cursor-not-allowed">
+        Proceed To Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       10. CHECKOUT MODAL
+       ========================================================================= -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-2xl w-full p-6 sm:p-8 relative my-auto shadow-2xl">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+
+      <!-- Checkout Form -->
+      <div id="checkoutFormView">
+        <div class="font-mono text-[11px] uppercase tracking-widest text-volt">REINCLO Express Dispatch</div>
+        <h3 class="font-display uppercase text-3xl text-chrome tracking-wide mt-1">Shipping &amp; Payment</h3>
+
+        <form id="checkoutForm" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Full Name *</label>
+              <input id="coName" type="text" required placeholder="Rafi Ahmed" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Email *</label>
+              <input id="coEmail" type="email" required placeholder="rafi@example.com" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Phone Number *</label>
+              <input id="coPhone" type="tel" required placeholder="+880 17XX-XXXXXX" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">City *</label>
+              <input id="coCity" type="text" required placeholder="Dhaka" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Shipping Address *</label>
+              <input id="coAddress" type="text" required placeholder="House 14, Road 9, Dhanmondi" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Payment Method *</label>
+              <select id="coPayment" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome">
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="bKash / Nagad">bKash / Nagad</option>
+                <option value="Card">Card</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-obsidian border border-steel rounded-sm p-4 font-mono text-xs space-y-1.5">
+            <div class="uppercase text-concrete pb-1.5 border-b border-steel">Order Manifest</div>
+            <div id="coSummaryItems" class="space-y-1 max-h-28 overflow-y-auto text-chrome"></div>
+            <div class="flex justify-between font-bold text-sm text-volt pt-2 border-t border-steel">
+              <span>TOTAL DUE</span>
+              <span id="coTotalDue"></span>
+            </div>
+          </div>
+
+          <button id="placeOrderBtn" type="submit" class="w-full bg-chrome text-obsidian hover:bg-white py-3.5 rounded-sm font-mono text-xs font-bold uppercase tracking-[0.16em] transition">
+            Confirm &amp; Place Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="checkoutSuccessView" class="hidden text-center py-6 space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-sm bg-volt text-obsidian flex items-center justify-center font-mono font-bold text-xl">✓</div>
+        <div class="font-mono text-xs uppercase tracking-widest text-volt">Order Confirmed</div>
+        <h3 class="font-display uppercase text-4xl text-chrome tracking-wide">Drop Secured</h3>
+
+        <div class="inline-flex items-center gap-3 bg-obsidian border border-steel rounded-sm px-4 py-2.5 font-mono text-sm">
+          <span class="text-concrete">ORDER ID: <strong id="confirmedOrderId" class="text-chrome"></strong></span>
+          <button onclick="copyOrderId()" class="bg-chrome text-obsidian px-2.5 py-1 rounded-sm text-[10px] uppercase font-bold hover:bg-white transition">Copy</button>
+        </div>
+
+        <div id="confirmedSheetStatus" class="font-mono text-[11px] px-3 py-1.5 rounded-sm inline-block bg-obsidian border border-steel text-concrete"></div>
+
+        <p class="text-xs text-concrete max-w-md mx-auto">
+          Use your Order ID anytime in <strong class="text-chrome">Track Order</strong> to check live 5-step dispatch progress.
+        </p>
+
+        <div class="flex justify-center gap-3 pt-2">
+          <button onclick="closeCheckoutModal(); openTrackModal(document.getElementById('confirmedOrderId').textContent);" class="bg-chrome text-obsidian px-5 py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider hover:bg-white transition">
+            Track This Order
+          </button>
+          <button onclick="closeCheckoutModal()" class="border border-steel px-5 py-2.5 rounded-sm font-mono text-xs uppercase tracking-wider text-chrome hover:border-chrome transition">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       11. PUBLIC TRACK ORDER MODAL
+       ========================================================================= -->
+  <div id="trackModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-2xl w-full p-6 sm:p-8 relative my-auto shadow-2xl">
+      <button onclick="closeTrackModal()" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+
+      <div class="font-mono text-[11px] uppercase tracking-widest text-volt">Live Dispatch Telemetry</div>
+      <h3 class="font-display uppercase text-3xl text-chrome tracking-wide mt-1">Track Your Order</h3>
+
+      <form id="trackForm" class="mt-4 flex gap-2">
+        <input id="trackOrderInput" type="text" required placeholder="Enter Order ID (e.g. RC-4821)" class="flex-1 bg-obsidian border border-steel rounded-sm px-3.5 py-2.5 font-mono text-xs text-chrome uppercase focus:outline-none focus:border-chrome" />
+        <button type="submit" class="bg-chrome text-obsidian hover:bg-white px-5 py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">Track</button>
+      </form>
+
+      <div id="trackResult" class="mt-6">
+        <div class="bg-obsidian border border-steel rounded-sm p-6 font-mono text-xs text-concrete text-center">
+          Enter your REINCLO Order ID above to inspect live 5-step progress and courier notes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       12. CUSTOMER ACCOUNT & ORDER HISTORY MODAL
+       ========================================================================= -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-3xl w-full p-6 sm:p-8 relative my-auto shadow-2xl">
+      <button onclick="closeAccountModal()" class="absolute top-4 right-4 w-8 h-8 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+
+      <!-- Auth View -->
+      <div id="accountAuthView">
+        <div class="font-mono text-[11px] uppercase tracking-widest text-volt">Member Access</div>
+        <h3 class="font-display uppercase text-3xl text-chrome tracking-wide mt-1">Sign In // Order History</h3>
+        <p class="text-xs text-concrete mt-1">Access your personal order archive and one-click delivery tracking.</p>
+
+        <div class="mt-5 inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-xs">
+          <button id="authTabSignIn" onclick="setAuthMode('signin')" class="px-4 py-1.5 bg-chrome text-obsidian font-bold rounded-sm">Sign In</button>
+          <button id="authTabSignUp" onclick="setAuthMode('signup')" class="px-4 py-1.5 text-concrete hover:text-chrome">Sign Up</button>
+        </div>
+
+        <form id="customerAuthForm" class="mt-5 space-y-3.5 max-w-md">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Email Address</label>
+            <input id="authEmail" type="email" required placeholder="member@reinclo.com" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Password</label>
+            <input id="authPassword" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-sm text-chrome focus:outline-none focus:border-chrome" />
+          </div>
+          <div id="authErrorMsg" class="hidden font-mono text-xs text-red-400"></div>
+          <div class="flex gap-2">
+            <button id="authSubmitBtn" type="submit" class="flex-1 bg-chrome text-obsidian hover:bg-white py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">
+              Sign In
+            </button>
+            <button type="button" onclick="quickDemoCustomerSignIn()" class="bg-obsidian border border-steel hover:border-volt text-volt px-4 py-2.5 rounded-sm font-mono text-xs uppercase tracking-wider transition">
+              Demo Sign-In
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Profile View -->
+      <div id="accountProfileView" class="hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-steel pr-8">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-volt">Authenticated</div>
+            <h3 id="profileEmailHeading" class="font-mono text-lg text-chrome mt-0.5"></h3>
+          </div>
+          <button onclick="customerSignOut()" class="w-fit border border-steel bg-obsidian hover:border-chrome px-4 py-2 rounded-sm font-mono text-xs uppercase tracking-wider text-chrome transition">
+            Sign Out
+          </button>
+        </div>
+
+        <div class="mt-5">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-concrete mb-3">Your Order History</h4>
+          <div id="customerOrderHistoryList" class="space-y-4 max-h-[55vh] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       13. ADMIN STUDIO PIN GATE MODAL
+       ========================================================================= -->
+  <div id="adminGateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-charcoal border border-steel rounded-sm max-w-sm w-full p-6 relative shadow-2xl">
+      <button onclick="closeAdminGate()" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-sm border border-steel bg-obsidian hover:border-chrome text-xs transition">✕</button>
+      <div class="font-mono text-[10px] uppercase tracking-widest text-volt">REINCLO // OPS</div>
+      <h3 class="font-display uppercase text-3xl text-chrome tracking-wide mt-1">Admin Studio</h3>
+      <p class="font-mono text-xs text-concrete mt-1">Enter PIN <strong class="text-chrome">1234</strong> or use Quick Unlock.</p>
+
+      <form id="adminPinForm" class="mt-4 space-y-3">
+        <input id="adminPinInput" type="password" placeholder="PIN (1234)" class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono text-sm tracking-widest text-chrome focus:outline-none focus:border-chrome" />
+        <div class="grid grid-cols-2 gap-2">
+          <button type="submit" class="bg-obsidian border border-steel hover:border-chrome py-2.5 rounded-sm font-mono text-xs uppercase tracking-wider text-chrome transition">Unlock</button>
+          <button type="button" onclick="unlockAdminStudio()" class="bg-chrome text-obsidian hover:bg-white py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">Quick Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       14. FULL-SCREEN DARK STREETWEAR ADMIN STUDIO (5 TABS)
+       ========================================================================= -->
+  <div id="adminStudioOverlay" class="fixed inset-0 z-50 hidden bg-obsidian flex-col overflow-hidden">
+    <!-- Admin Header -->
+    <div class="bg-charcoal border-b border-steel px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-display uppercase text-2xl tracking-[0.12em] text-chrome">REINCLO <span class="text-volt">// STUDIO</span></span>
+        <span class="hidden sm:inline-block font-mono text-[10px] bg-obsidian border border-steel text-concrete px-2.5 py-0.5 rounded-sm uppercase">Command Center</span>
+      </div>
+      <button onclick="closeAdminStudio()" class="border border-steel bg-obsidian hover:border-chrome text-chrome px-4 py-1.5 rounded-sm font-mono text-xs uppercase transition">
+        Exit Studio ✕
+      </button>
+    </div>
+
+    <!-- 5 Admin Tabs -->
+    <div class="bg-obsidian border-b border-steel px-4 sm:px-6 flex overflow-x-auto font-mono text-xs uppercase tracking-wider">
+      <button onclick="switchAdminTab('dashboard')" data-admin-tab="dashboard" class="admin-tab px-4 py-3.5 border-b-2 border-volt text-chrome font-bold whitespace-nowrap">01. Dashboard</button>
+      <button onclick="switchAdminTab('orders')" data-admin-tab="orders" class="admin-tab px-4 py-3.5 border-b-2 border-transparent text-concrete hover:text-chrome whitespace-nowrap">02. Orders</button>
+      <button onclick="switchAdminTab('products')" data-admin-tab="products" class="admin-tab px-4 py-3.5 border-b-2 border-transparent text-concrete hover:text-chrome whitespace-nowrap">03. Products (+ Add)</button>
+      <button onclick="switchAdminTab('sheets')" data-admin-tab="sheets" class="admin-tab px-4 py-3.5 border-b-2 border-transparent text-concrete hover:text-chrome whitespace-nowrap">04. Google Sheets</button>
+      <button onclick="switchAdminTab('cms')" data-admin-tab="cms" class="admin-tab px-4 py-3.5 border-b-2 border-transparent text-concrete hover:text-chrome whitespace-nowrap">05. Storefront CMS</button>
+    </div>
+
+    <!-- Admin Body -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
+
+      <!-- =========================================================
+           TAB 1: DASHBOARD (LIVE KPIs + RECENT ORDERS FEED)
+           ========================================================= -->
+      <div id="adminTab-dashboard" class="admin-panel space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-charcoal border border-steel rounded-sm p-5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-concrete">Total Revenue</div>
+            <div id="kpiRevenue" class="font-display text-4xl text-chrome mt-1">$0</div>
+          </div>
+          <div class="bg-charcoal border border-steel rounded-sm p-5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-concrete">Total Orders</div>
+            <div id="kpiOrders" class="font-display text-4xl text-chrome mt-1">0</div>
+          </div>
+          <div class="bg-charcoal border border-steel rounded-sm p-5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-concrete">Active Products</div>
+            <div id="kpiSkus" class="font-display text-4xl text-chrome mt-1">0</div>
+          </div>
+          <div class="bg-charcoal border border-steel rounded-sm p-5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-volt">Low Stock Alerts (≤2)</div>
+            <div id="kpiLowStock" class="font-display text-4xl text-volt mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border border-steel rounded-sm p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-steel pb-3">
+            <h4 class="font-display uppercase text-2xl text-chrome tracking-wide">Recent Orders Feed</h4>
+            <button onclick="switchAdminTab('orders')" class="font-mono text-xs text-volt hover:underline uppercase">Manage All Orders →</button>
+          </div>
+          <div id="dashboardRecentOrders" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           TAB 2: ORDERS (FULL FULFILLMENT & TRACKING)
+           ========================================================= -->
+      <div id="adminTab-orders" class="admin-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="font-display uppercase text-3xl text-chrome tracking-wide">Order Fulfillment</h4>
+            <p class="font-mono text-xs text-concrete">Update dispatch status and courier tracking notes in real time.</p>
+          </div>
+          <select id="adminOrderFilter" onchange="renderAdminOrders()" class="bg-charcoal border border-steel rounded-sm px-3 py-2 font-mono text-xs text-chrome">
+            <option value="All">Status: All</option>
+            <option value="Order Placed">Order Placed</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Packed">Packed</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+        <div id="adminOrdersList" class="space-y-3.5"></div>
+      </div>
+
+      <!-- =========================================================
+           TAB 3: PRODUCTS (+ ADD UNLIMITED PRODUCTS)
+           ========================================================= -->
+      <div id="adminTab-products" class="admin-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="font-display uppercase text-3xl text-chrome tracking-wide">Product Catalog &amp; Stock</h4>
+            <p class="font-mono text-xs text-concrete">Add unlimited jerseys via Device Upload, External URL, or the Live SVG Designer.</p>
+          </div>
+          <button onclick="openNewProductCreator()" class="bg-chrome text-obsidian hover:bg-white px-5 py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">
+            + Add New Product
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Product Creator Form (5 cols) -->
+          <div id="productEditorCard" class="lg:col-span-5 bg-charcoal border border-steel rounded-sm p-5 space-y-4 h-fit">
+            <div class="flex items-center justify-between border-b border-steel pb-3">
+              <h5 id="prodFormHeading" class="font-display uppercase text-2xl text-chrome tracking-wide">Add New Product</h5>
+              <button id="cancelEditProdBtn" onclick="resetProductForm()" class="hidden font-mono text-[11px] uppercase text-volt hover:underline">Reset</button>
+            </div>
+
+            <!-- Live Front/Back Preview -->
+            <div class="stage-glow border border-steel rounded-sm p-4 flex flex-col items-center">
+              <div class="w-full flex justify-end mb-2">
+                <div class="inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-[10px] uppercase">
+                  <button type="button" id="apPrevFrontBtn" onclick="setAdminPreviewSide('front')" class="px-2 py-0.5 bg-chrome text-obsidian font-bold rounded-sm">Front</button>
+                  <button type="button" id="apPrevBackBtn" onclick="setAdminPreviewSide('back')" class="px-2 py-0.5 text-concrete hover:text-chrome">Back</button>
+                </div>
+              </div>
+              <div id="adminProductPreview" class="w-40 h-40 flex items-center justify-center"></div>
+            </div>
+
+            <form id="adminProductForm" class="space-y-3 text-xs">
+              <input type="hidden" id="apId" />
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Title *</label>
+                  <input id="apName" type="text" required placeholder="Vortex Mesh Kit 07" class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 text-chrome focus:outline-none focus:border-chrome" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">SKU *</label>
+                  <input id="apSku" type="text" required placeholder="RCL-007" class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 font-mono uppercase text-chrome focus:outline-none focus:border-chrome" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Category</label>
+                  <select id="apCategory" class="w-full bg-obsidian border border-steel rounded-sm px-2 py-1.5 text-chrome">
+                    <option value="Oversized Kits">Oversized Kits</option>
+                    <option value="Long Sleeve">Long Sleeve</option>
+                    <option value="Archival">Archival</option>
+                    <option value="Sleeveless">Sleeveless</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Price (USD $)</label>
+                  <input id="apPriceUSD" type="number" min="1" required value="58" oninput="updatePriceConversionHint()" class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 font-mono text-chrome" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Badge</label>
+                  <select id="apBadge" class="w-full bg-obsidian border border-steel rounded-sm px-2 py-1.5 text-chrome">
+                    <option value="Drop 01">Drop 01</option>
+                    <option value="Limited">Limited</option>
+                    <option value="New">New</option>
+                    <option value="None">None</option>
+                  </select>
+                </div>
+              </div>
+              <div id="priceConversionHint" class="font-mono text-[10px] text-volt bg-obsidian border border-steel px-2.5 py-1 rounded-sm">
+                Auto-converts to: ৳6,960 BDT • £46 GBP
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Fabric Spec</label>
+                  <input id="apFabric" type="text" value="280 GSM Heavy Jacquard Mesh" class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 text-chrome" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Visual Mode</label>
+                  <select id="apImageMode" onchange="switchImageMode()" class="w-full bg-obsidian border border-steel rounded-sm px-2 py-1.5 text-volt font-mono">
+                    <option value="svg">Live SVG Designer</option>
+                    <option value="upload">Upload Photo</option>
+                    <option value="url">External URL</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Description *</label>
+                <textarea id="apDesc" rows="2" required class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 text-chrome">Heavyweight 280 GSM jacquard mesh jersey with dropped shoulders and puff-ink REINCLO graphics.</textarea>
+              </div>
+
+              <!-- MODE A: DEVICE UPLOAD -->
+              <div id="imgMode-upload" class="hidden bg-obsidian border border-steel rounded-sm p-3 space-y-2">
+                <label class="block font-mono text-[10px] uppercase text-volt">Upload Photo From Device</label>
+                <input id="apFileUpload" type="file" accept="image/*" onchange="handleProductImageUpload(event)" class="w-full text-xs text-concrete file:mr-3 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:bg-chrome file:text-obsidian file:font-mono file:font-bold file:text-[10px] file:uppercase cursor-pointer" />
+                <p class="font-mono text-[10px] text-concrete">Auto-compressed client-side for instant Firestore sync.</p>
+              </div>
+
+              <!-- MODE B: EXTERNAL URL -->
+              <div id="imgMode-url" class="hidden bg-obsidian border border-steel rounded-sm p-3 space-y-2">
+                <label class="block font-mono text-[10px] uppercase text-volt">External Image URL</label>
+                <input id="apImageUrl" type="url" placeholder="https://..." oninput="updateAdminPreview()" class="w-full bg-charcoal border border-steel rounded-sm px-2.5 py-1.5 font-mono text-xs text-chrome" />
+              </div>
+
+              <!-- MODE C: LIVE SVG JERSEY DESIGNER -->
+              <div id="imgMode-svg" class="bg-obsidian border border-steel rounded-sm p-3 space-y-2.5">
+                <div class="font-mono text-[10px] uppercase text-volt">Live SVG Jersey Designer</div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Base</label>
+                    <input id="apColor1" type="color" value="#121216" oninput="updateAdminPreview()" class="w-full h-7 bg-charcoal border border-steel rounded-sm cursor-pointer" />
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Accent</label>
+                    <input id="apColor2" type="color" value="#D9FF00" oninput="updateAdminPreview()" class="w-full h-7 bg-charcoal border border-steel rounded-sm cursor-pointer" />
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Trim</label>
+                    <input id="apColor3" type="color" value="#F4F4F6" oninput="updateAdminPreview()" class="w-full h-7 bg-charcoal border border-steel rounded-sm cursor-pointer" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Pattern</label>
+                    <select id="apPattern" onchange="updateAdminPreview()" class="w-full bg-charcoal border border-steel rounded-sm px-2 py-1.5 font-mono text-[11px] text-chrome">
+                      <option value="solid">Solid</option>
+                      <option value="stripes">Stripes</option>
+                      <option value="chevron">Chevron</option>
+                      <option value="sash">Sash</option>
+                      <option value="grid">Grid</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Front Wordmark</label>
+                    <input id="apFrontMark" type="text" maxlength="12" value="REINCLO" oninput="updateAdminPreview()" class="w-full bg-charcoal border border-steel rounded-sm px-2 py-1.5 font-mono uppercase text-chrome" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Back Name</label>
+                    <input id="apBackText" type="text" maxlength="12" value="ARCHIVE" oninput="updateAdminPreview()" class="w-full bg-charcoal border border-steel rounded-sm px-2 py-1.5 font-mono uppercase text-chrome" />
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-concrete mb-1">Back Number</label>
+                    <input id="apNumber" type="text" maxlength="2" value="01" oninput="updateAdminPreview()" class="w-full bg-charcoal border border-steel rounded-sm px-2 py-1.5 font-mono text-chrome" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Per-Size Stock -->
+              <div class="border-t border-steel pt-3">
+                <div class="font-mono text-[10px] uppercase text-concrete mb-1.5">Stock Quantity Per Size</div>
+                <div class="grid grid-cols-5 gap-1.5 font-mono">
+                  <div><label class="block text-[10px] text-center text-concrete">S</label><input id="apStockS" type="number" min="0" value="6" class="w-full bg-obsidian border border-steel rounded-sm px-1 py-1 text-center text-chrome" /></div>
+                  <div><label class="block text-[10px] text-center text-concrete">M</label><input id="apStockM" type="number" min="0" value="10" class="w-full bg-obsidian border border-steel rounded-sm px-1 py-1 text-center text-chrome" /></div>
+                  <div><label class="block text-[10px] text-center text-concrete">L</label><input id="apStockL" type="number" min="0" value="8" class="w-full bg-obsidian border border-steel rounded-sm px-1 py-1 text-center text-chrome" /></div>
+                  <div><label class="block text-[10px] text-center text-concrete">XL</label><input id="apStockXL" type="number" min="0" value="5" class="w-full bg-obsidian border border-steel rounded-sm px-1 py-1 text-center text-chrome" /></div>
+                  <div><label class="block text-[10px] text-center text-concrete">XXL</label><input id="apStockXXL" type="number" min="0" value="3" class="w-full bg-obsidian border border-steel rounded-sm px-1 py-1 text-center text-chrome" /></div>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-chrome text-obsidian hover:bg-white py-3 rounded-sm font-mono font-bold uppercase tracking-wider transition">
+                Save Product To Live Store
+              </button>
+            </form>
+          </div>
+
+          <!-- Product List with Quick Stock Adjust (7 cols) -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-wider text-concrete">Live Storefront Products (Quick Stock + Edit/Delete)</div>
+            <div id="adminProductsList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           TAB 4: GOOGLE SHEETS SYNC
+           ========================================================= -->
+      <div id="adminTab-sheets" class="admin-panel hidden space-y-6">
+        <div class="bg-charcoal border border-steel rounded-sm p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-steel pb-4">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-volt">Automated Fulfillment</div>
+              <h4 class="font-display uppercase text-3xl text-chrome tracking-wide">Google Sheets Direct Sync</h4>
+            </div>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer bg-obsidian border border-steel px-3.5 py-2 rounded-sm">
+              <input id="sheetAutoSyncToggle" type="checkbox" checked class="accent-volt w-4 h-4" />
+              <span class="font-mono text-xs text-chrome">Auto-Sync New Orders</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+            <div class="lg:col-span-7">
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Google Apps Script Web App URL</label>
+              <input id="sheetWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full bg-obsidian border border-steel rounded-sm px-3.5 py-2.5 font-mono text-xs text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+            <div class="lg:col-span-5 flex flex-wrap gap-2">
+              <button onclick="saveSheetConfig()" class="flex-1 bg-chrome text-obsidian hover:bg-white px-4 py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">
+                Save URL
+              </button>
+              <button onclick="sendTestSheetRow()" class="bg-obsidian border border-steel hover:border-volt text-volt px-4 py-2.5 rounded-sm font-mono text-xs uppercase tracking-wider transition">
+                Send Test Row
+              </button>
+            </div>
+          </div>
+
+          <details class="bg-obsidian border border-steel rounded-sm p-4">
+            <summary class="cursor-pointer font-mono text-xs text-chrome flex items-center justify-between">
+              <span>📋 4-Step Google Apps Script Setup (Click to expand &amp; copy code)</span>
+              <span class="text-[10px] text-volt uppercase">doPost(e) ready</span>
+            </summary>
+            <div class="mt-4 space-y-3 text-xs text-concrete">
+              <ol class="list-decimal list-inside space-y-1.5 font-mono text-[11px]">
+                <li>Open a new <strong class="text-chrome">Google Sheet</strong> → <strong class="text-chrome">Extensions → Apps Script</strong>.</li>
+                <li>Paste the code below and click <strong class="text-chrome">Save</strong>.</li>
+                <li>Click <strong class="text-chrome">Deploy → New deployment → Web app</strong> (Execute as: Me, Access: Anyone).</li>
+                <li>Paste the Web App URL above and click <strong class="text-chrome">Save URL</strong>.</li>
+              </ol>
+
+              <div class="relative">
+                <button onclick="copyAppsScriptCode()" class="absolute top-2.5 right-2.5 bg-chrome text-obsidian hover:bg-white px-3 py-1 rounded-sm text-[10px] font-mono uppercase font-bold transition">
+                  Copy Code
+                </button>
+                <pre id="appsScriptCodeBlock" class="bg-charcoal border border-steel text-chrome p-4 rounded-sm font-mono text-[11px] overflow-x-auto leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "Order ID", "Date", "Customer", "Email", "Phone",
+      "Address", "Items", "Total", "Currency", "Payment", "Status"
+    ]);
+  }
+
+  sheet.appendRow([
+    data.orderId,
+    data.date,
+    data.customer,
+    data.email,
+    data.phone,
+    data.address,
+    data.items,
+    data.total,
+    data.currency,
+    data.payment,
+    data.status
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Live Spreadsheet Mirror -->
+        <div class="bg-charcoal border border-steel rounded-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-steel flex flex-wrap items-center justify-between gap-3 bg-obsidian">
+            <div>
+              <h5 class="font-display uppercase text-2xl text-chrome tracking-wide">Live Spreadsheet Mirror</h5>
+              <p class="font-mono text-xs text-concrete">Exact rows synced to your Google Sheet on every checkout.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="syncAllPendingToSheet()" class="bg-chrome text-obsidian hover:bg-white px-4 py-2 rounded-sm font-mono text-xs font-bold uppercase tracking-wider transition">
+                Sync Pending Orders
+              </button>
+              <button onclick="exportOrdersCsv()" class="bg-charcoal border border-steel hover:border-chrome text-chrome px-4 py-2 rounded-sm font-mono text-xs uppercase tracking-wider transition">
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left font-mono text-[11px] border-collapse">
+              <thead>
+                <tr class="bg-carbon border-b border-steel text-concrete">
+                  <th class="p-2.5 border-r border-steel text-center w-8">#</th>
+                  <th class="p-2.5 border-r border-steel">Order ID</th>
+                  <th class="p-2.5 border-r border-steel">Date</th>
+                  <th class="p-2.5 border-r border-steel">Customer</th>
+                  <th class="p-2.5 border-r border-steel">Phone</th>
+                  <th class="p-2.5 border-r border-steel">Items</th>
+                  <th class="p-2.5 border-r border-steel">Total</th>
+                  <th class="p-2.5 border-r border-steel">Payment</th>
+                  <th class="p-2.5 border-r border-steel">Status</th>
+                  <th class="p-2.5">Sheet Sync</th>
+                </tr>
+              </thead>
+              <tbody id="sheetMirrorBody" class="divide-y divide-steel text-chrome"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           TAB 5: STOREFRONT CMS
+           ========================================================= -->
+      <div id="adminTab-cms" class="admin-panel hidden max-w-2xl">
+        <div class="bg-charcoal border border-steel rounded-sm p-6 space-y-4">
+          <div class="border-b border-steel pb-3">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-volt">Live Editorial CMS</div>
+            <h4 class="font-display uppercase text-3xl text-chrome tracking-wide">Storefront Content</h4>
+          </div>
+
+          <form id="adminCmsForm" class="space-y-4 text-xs">
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Announcement Marquee Text</label>
+              <input id="cmsAnnouncement" type="text" required class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Hero Edition Badge</label>
+              <input id="cmsEditionTag" type="text" required class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono uppercase text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Hero Headline</label>
+              <input id="cmsHeroHeadline" type="text" required class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-chrome focus:outline-none focus:border-chrome" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Hero Subheadline</label>
+              <textarea id="cmsHeroSubtext" rows="3" required class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 text-chrome focus:outline-none focus:border-chrome"></textarea>
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-concrete mb-1">Active Promo Code (10% Off)</label>
+              <input id="cmsPromoCode" type="text" required class="w-full bg-obsidian border border-steel rounded-sm px-3 py-2 font-mono uppercase text-volt focus:outline-none focus:border-chrome" />
+            </div>
+            <button type="submit" class="bg-chrome text-obsidian hover:bg-white px-6 py-3 rounded-sm font-mono font-bold uppercase tracking-wider transition">
+              Publish Storefront Updates
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       15. TOAST NOTIFICATION
+       ========================================================================= -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-charcoal text-chrome border border-volt px-5 py-3 rounded-sm font-mono text-xs tracking-wide shadow-2xl"></div>
+
+  <!-- =========================================================================
+       FIREBASE & APPLICATION LOGIC
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      onSnapshot,
+      getDocs,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* -----------------------------------------------------------------------
+       1. FIREBASE INITIALIZATION & STRICT PATHS
+       ----------------------------------------------------------------------- */
+    const appId = typeof __app_id !== "undefined" ? __app_id : "reinclo-dark-v1";
+    const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
+
+    let app = null;
+    let db = null;
+    let auth = null;
+    let firestoreReady = false;
+
+    if (firebaseConfig) {
+      app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      auth = getAuth(app);
+    }
+
+    const productsCol = () => collection(db, "artifacts", appId, "public", "data", "products");
+    const productDoc = (id) => doc(db, "artifacts", appId, "public", "data", "products", id);
+    const ordersCol = () => collection(db, "artifacts", appId, "public", "data", "orders");
+    const orderDoc = (id) => doc(db, "artifacts", appId, "public", "data", "orders", id);
+    const settingsDoc = () => doc(db, "artifacts", appId, "public", "data", "settings", "storefront");
+
+    /* -----------------------------------------------------------------------
+       2. CURRENCY CONVERSION (USD BASE)
+       ----------------------------------------------------------------------- */
+    const USD_TO_BDT = 120;
+    const USD_TO_GBP = 0.79;
+
+    function formatPriceFromUSD(usdAmount, currency = currentCurrency) {
+      const usd = Number(usdAmount || 0);
+      if (currency === "BDT") return `৳${Math.round(usd * USD_TO_BDT).toLocaleString()}`;
+      if (currency === "GBP") return `£${Math.round(usd * USD_TO_GBP).toLocaleString()}`;
+      return `$${Math.round(usd).toLocaleString()}`;
+    }
+
+    /* -----------------------------------------------------------------------
+       3. SEED 6 DARK STREETWEAR REINCLO JERSEYS & DEFAULT SETTINGS
+       ----------------------------------------------------------------------- */
+    const SEED_PRODUCTS = [
+      {
+        id: "rcl-001",
+        sku: "RCL-001",
+        name: "Obsidian Pitch Jersey",
+        category: "Oversized Kits",
+        priceUSD: 62,
+        badge: "Drop 01",
+        fabric: "280 GSM Heavy Jacquard Mesh",
+        description: "Matte obsidian black oversized match jersey with tonal chrome pinstripes, puff-ink REINCLO chest wordmark, and ribbed V-collar.",
+        imageMode: "svg",
+        imageUrl: "",
+        svgConfig: { baseColor: "#0E0E11", accentColor: "#D4D4DC", trimColor: "#F4F4F6", pattern: "stripes", frontMark: "REINCLO", backText: "ARCHIVE", number: "01" },
+        stock: { S: 5, M: 9, L: 8, XL: 4, XXL: 2 },
+      },
+      {
+        id: "rcl-002",
+        sku: "RCL-002",
+        name: "Phantom Chrome Kit",
+        category: "Oversized Kits",
+        priceUSD: 65,
+        badge: "Limited",
+        fabric: "280 GSM Heavy Jacquard Mesh",
+        description: "Deep charcoal body sliced with a raw bone-white chevron and metallic silver club crest. Dropped-shoulder boxy fit.",
+        imageMode: "svg",
+        imageUrl: "",
+        svgConfig: { baseColor: "#1A1A20", accentColor: "#E8E4DA", trimColor: "#9CA3AF", pattern: "chevron", frontMark: "REINCLO", backText: "PHANTOM", number: "07" },
+        stock: { S: 3, M: 6, L: 5, XL: 2, XXL: 1 },
+      },
+      {
+        id: "rcl-003",
+        sku: "RCL-003",
+        name: "Concrete 99 Long-Sleeve",
+        category: "Long Sleeve",
+        priceUSD: 72,
+        badge: "New",
+        fabric: "290 GSM Heavy Eyelet Mesh",
+        description: "Asphalt concrete long-sleeve streetwear kit with architectural technical grid weave and high-density silver back numbering.",
+        imageMode: "svg",
+        imageUrl: "",
+        svgConfig: { baseColor: "#24252A", accentColor: "#A1A1AA", trimColor: "#F4F4F6", pattern: "grid", frontMark: "REINCLO", backText: "CONCRETE", number: "99" },
+        stock: { S: 4, M: 7, L: 6, XL: 3, XXL: 2 },
+      },
+      {
+        id: "rcl-004",
+        sku: "RCL-004",
+        name: "Carbon Syndicate Jersey",
+        category: "Archival",
+        priceUSD: 68,
+        badge: "Limited",
+        fabric: "280 GSM Heavy Jacquard Mesh",
+        description: "Pitch-black onyx silhouette cut by a bold crimson diagonal sash and tackle-twill syndicate emblem on the left chest.",
+        imageMode: "svg",
+        imageUrl: "",
+        svgConfig: { baseColor: "#0B0B0D", accentColor: "#B91C1C", trimColor: "#F4F4F6", pattern: "sash", frontMark: "SYNDICATE", backText: "REINCLO", number: "10" },
+        stock: { S: 2, M: 5, L: 4, XL: 2, XXL: 0 },
+      },
+      {
+        id: "rcl-005",
+        sku: "RCL-005",
+        name: "Eclipse Striker Mesh",
+        category: "Sleeveless",
+        priceUSD: 54,
+        badge: "Drop 01",
+        fabric: "260 GSM Open Mesh",
+        description: "Slate carbon training jersey accented with acid-volt telemetry piping and minimal solid paneling for layered street styling.",
+        imageMode: "svg",
+        imageUrl: "",
+        svgConfig: { baseColor: "#1C1E24", accentColor: "#D9FF00", trimColor: "#D9FF00", pattern: "solid", frontMark: "REINCLO", backText: "ECLIPSE", number: "04" },
+        stock: { S: 6, M: 8, L: 7, XL: 5, XXL: 3 },
+      },
+      {
+        id: "rcl-006",
+        sku: "RCL-006",
+        name: "Nocturne Archive Kit",
+        category: "Archival",
+        priceUSD: 66,
+        badge: "None",
+        fabric: "285 GSM Interlock Mesh",
+        description: "Obsidian and bone minimalist archival jersey engineered with micro-grid texture, flat-knit collar, and numbered hem jock-tag.",
+        imageMode: "svg",
+        imageUrl: "",
+        svgConfig: { baseColor: "#111114", accentColor: "#E5E2D9", trimColor: "#E5E2D9", pattern: "stripes", frontMark: "REINCLO", backText: "NOCTURNE", number: "26" },
+        stock: { S: 4, M: 7, L: 6, XL: 3, XXL: 1 },
+      },
+    ];
+
+    const DEFAULT_SETTINGS = {
+      announcementText: "ARCHIVE 01 LIVE NOW // HEAVYWEIGHT 280 GSM JACQUARD MESH JERSEYS // USE CODE REINCLO10 FOR 10% OFF",
+      editionTag: "LIMITED RELEASE // HEAVYWEIGHT JERSEYS",
+      heroHeadline: "REINCLO ARCHIVE 01",
+      heroSubtext: "Engineered from 280 GSM heavyweight jacquard mesh with dropped shoulders, boxy cropped proportions, and puff-ink club graphics. Built for late-night concrete, not the sidelines.",
+      promoCode: "REINCLO10",
+      sheetWebhookUrl: "",
+      sheetAutoSync: true,
+    };
+
+    /* -----------------------------------------------------------------------
+       4. APPLICATION STATE
+       ----------------------------------------------------------------------- */
+    let products = [];
+    let orders = [];
+    let storeSettings = { ...DEFAULT_SETTINGS };
+    let currentCurrency = "BDT";
+    let activeCategory = "All";
+    let activeSort = "featured";
+    let searchQuery = "";
+    let cart = [];
+    let promoApplied = false;
+
+    let spotlightView = "front";
+    let cardViewMap = {}; // per-card Front/Back toggle state
+    let activeModalProductId = null;
+    let activeModalView = "front";
+    let activeModalSize = null;
+    let sizeUnit = "in";
+    let authMode = "signin";
+    let currentCustomer = null;
+    let uploadedImageDataUrl = "";
+    let adminPreviewSide = "front";
+
+    const SIZES = ["S", "M", "L", "XL", "XXL"];
+    const ORDER_STEPS = ["Order Placed", "Confirmed", "Packed", "Shipped", "Delivered"];
+
+    /* -----------------------------------------------------------------------
+       5. HIGH-DETAIL STREETWEAR SVG JERSEY RENDERER (FRONT & BACK)
+       ----------------------------------------------------------------------- */
+    function isColorDark(hex) {
+      const c = (hex || "#111114").replace("#", "");
+      if (c.length !== 6) return true;
+      const r = parseInt(c.substr(0, 2), 16);
+      const g = parseInt(c.substr(2, 2), 16);
+      const b = parseInt(c.substr(4, 2), 16);
+      return (r * 299 + g * 587 + b * 114) / 1000 < 145;
+    }
+
+    function renderProductVisual(product, view = "front") {
+      if (product.imageMode !== "svg" && product.imageUrl && product.imageUrl.trim() !== "") {
+        return `<img src="${product.imageUrl}" alt="${product.name}" class="w-full h-full object-contain" onerror="this.outerHTML = window._fallbackSvg('${product.id}', '${view}')" />`;
+      }
+      return generateJerseySVG(product.svgConfig || SEED_PRODUCTS[0].svgConfig, view, product.category);
+    }
+
+    window._fallbackSvg = (id, view) => {
+      const p = products.find((x) => x.id === id) || SEED_PRODUCTS[0];
+      return generateJerseySVG(p.svgConfig || SEED_PRODUCTS[0].svgConfig, view, p.category);
+    };
+
+    function generateJerseySVG(cfg, view = "front", category = "Oversized Kits") {
+      const base = cfg.baseColor || "#111114";
+      const accent = cfg.accentColor || "#D9FF00";
+      const trim = cfg.trimColor || "#F4F4F6";
+      const pattern = cfg.pattern || "stripes";
+      const frontMark = (cfg.frontMark || "REINCLO").toUpperCase();
+      const backText = (cfg.backText || "ARCHIVE").toUpperCase();
+      const num = cfg.number || "01";
+      const uid = `j-${Math.random().toString(36).slice(2, 9)}`;
+      const ink = isColorDark(base) ? "#F4F4F6" : "#060607";
+
+      let patternMarkup = "";
+      if (pattern === "stripes") {
+        patternMarkup = `
+          <g clip-path="url(#clip-${uid})" opacity="0.22">
+            <rect x="92" y="45" width="12" height="225" fill="${accent}" />
+            <rect x="122" y="45" width="12" height="225" fill="${accent}" />
+            <rect x="152" y="45" width="12" height="225" fill="${accent}" />
+            <rect x="182" y="45" width="12" height="225" fill="${accent}" />
+          </g>`;
+      } else if (pattern === "chevron") {
+        patternMarkup = `
+          <g clip-path="url(#clip-${uid})" opacity="0.88">
+            <polygon points="75,105 150,152 225,105 225,134 150,181 75,134" fill="${accent}" />
+          </g>`;
+      } else if (pattern === "sash") {
+        patternMarkup = `
+          <g clip-path="url(#clip-${uid})" opacity="0.9">
+            <polygon points="75,65 112,48 228,236 192,265" fill="${accent}" />
+          </g>`;
+      } else if (pattern === "grid") {
+        patternMarkup = `
+          <g clip-path="url(#clip-${uid})" opacity="0.18" stroke="${accent}" stroke-width="1">
+            <line x1="100" y1="45" x2="100" y2="265" /><line x1="125" y1="45" x2="125" y2="265" />
+            <line x1="150" y1="45" x2="150" y2="265" /><line x1="175" y1="45" x2="175" y2="265" />
+            <line x1="200" y1="45" x2="200" y2="265" />
+            <line x1="75" y1="90" x2="225" y2="90" /><line x1="75" y1="125" x2="225" y2="125" />
+            <line x1="75" y1="160" x2="225" y2="160" /><line x1="75" y1="195" x2="225" y2="195" />
+            <line x1="75" y1="230" x2="225" y2="230" />
+          </g>`;
+      }
+
+      // Sleeves vary slightly for Long Sleeve / Sleeveless
+      let sleevesMarkup = `
+        <path d="M82 58 L24 108 L54 146 L84 120 Z M218 58 L276 108 L246 146 L216 120 Z" fill="${base}" stroke="#3F3F46" stroke-width="1.2" />
+        <polygon points="24,108 32,118 60,140 54,146" fill="${trim}" />
+        <polygon points="276,108 268,118 240,140 246,146" fill="${trim}" />
+      `;
+      if (category === "Long Sleeve") {
+        sleevesMarkup = `
+          <path d="M82 58 L14 148 L36 168 L84 120 Z M218 58 L286 148 L264 168 L216 120 Z" fill="${base}" stroke="#3F3F46" stroke-width="1.2" />
+          <polygon points="14,148 21,156 42,163 36,168" fill="${trim}" />
+          <polygon points="286,148 279,156 258,163 264,168" fill="${trim}" />
+        `;
+      } else if (category === "Sleeveless") {
+        sleevesMarkup = `
+          <path d="M82 58 Q74 92 84 120" fill="none" stroke="${trim}" stroke-width="3" />
+          <path d="M218 58 Q226 92 216 120" fill="none" stroke="${trim}" stroke-width="3" />
+        `;
+      }
+
+      const frontDetails = `
+        <!-- Metallic Shield Crest -->
+        <g transform="translate(174, 92)">
+          <path d="M0 0 L18 0 L18 14 C18 20 9 24 9 24 C9 24 0 20 0 14 Z" fill="${trim}" stroke="#060607" stroke-width="1" />
+          <text x="9" y="15" text-anchor="middle" fill="#060607" font-family="Anton, sans-serif" font-size="11">R</text>
+        </g>
+        <!-- Telemetry Mark -->
+        <text x="112" y="106" text-anchor="middle" fill="${ink}" opacity="0.7" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.2">LOT.01</text>
+        <!-- Bold Puff-Ink Wordmark -->
+        <text x="150" y="152" text-anchor="middle" fill="${ink}" font-family="Anton, sans-serif" font-size="22" letter-spacing="2.8">${frontMark}</text>
+        <line x1="114" y1="159" x2="186" y2="159" stroke="${accent}" stroke-width="1.4" />
+        <!-- Numbered Hem Tag -->
+        <rect x="92" y="242" width="24" height="7" fill="${accent}" />
+      `;
+
+      const backDetails = `
+        <text x="150" y="102" text-anchor="middle" fill="${ink}" font-family="Anton, sans-serif" font-size="17" letter-spacing="3">${backText}</text>
+        <text x="150" y="198" text-anchor="middle" fill="${trim}" stroke="#060607" stroke-width="2" paint-order="stroke" font-family="Anton, sans-serif" font-size="78">${num}</text>
+      `;
+
+      return `
+        <svg viewBox="0 0 300 280" class="w-full h-full select-none drop-shadow-[0_18px_28px_rgba(0,0,0,0.75)]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="clip-${uid}">
+              <path d="M82 58 L118 48 Q150 60 182 48 L218 58 L216 120 L218 260 Q150 266 82 260 L84 120 Z" />
+            </clipPath>
+            <linearGradient id="sheen-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09" />
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.0" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.25" />
+            </linearGradient>
+          </defs>
+          ${sleevesMarkup}
+          <!-- Torso -->
+          <path d="M82 58 L118 48 Q150 60 182 48 L218 58 L216 120 L218 260 Q150 266 82 260 L84 120 Z" fill="${base}" stroke="#3F3F46" stroke-width="1.2" />
+          ${patternMarkup}
+          <!-- Subtle Mesh Sheen -->
+          <path d="M82 58 L118 48 Q150 60 182 48 L218 58 L216 120 L218 260 Q150 266 82 260 L84 120 Z" fill="url(#sheen-${uid})" />
+          <!-- Ribbed Streetwear V-Collar -->
+          <path d="M118 48 L150 78 L182 48 L172 48 L150 68 L128 48 Z" fill="${trim}" />
+          ${view === "front" ? frontDetails : backDetails}
+        </svg>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       6. FIREBASE BOOTSTRAP & REAL-TIME LISTENERS
+       ----------------------------------------------------------------------- */
+    async function initApp() {
+      try {
+        if (!auth || !db) {
+          products = [...SEED_PRODUCTS];
+          applyStoreSettingsUI();
+          renderAllStorefront();
+          document.getElementById("liveCloudPill").textContent = "LOCAL MODE";
+          return;
+        }
+
+        // Auth BEFORE any Firestore query
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+
+        firestoreReady = true;
+        document.getElementById("liveCloudPill").textContent = "LIVE DB";
+
+        onAuthStateChanged(auth, (user) => {
+          if (user && !user.isAnonymous && user.email) {
+            currentCustomer = { uid: user.uid, email: user.email };
+            document.getElementById("accountDot").className = "w-1.5 h-1.5 rounded-full bg-volt";
+            document.getElementById("accountBtnLabel").textContent = "My Orders";
+          } else if (!currentCustomer) {
+            document.getElementById("accountDot").className = "w-1.5 h-1.5 rounded-full bg-concrete";
+            document.getElementById("accountBtnLabel").textContent = "Account";
+          }
+          renderAccountModal();
+        });
+
+        // Seed products if empty
+        const existingProds = await getDocs(productsCol());
+        if (existingProds.empty) {
+          for (const item of SEED_PRODUCTS) {
+            await setDoc(productDoc(item.id), item);
+          }
+        }
+
+        // Seed settings if missing
+        const existingSettings = await getDoc(settingsDoc());
+        if (!existingSettings.exists()) {
+          await setDoc(settingsDoc(), DEFAULT_SETTINGS);
+        }
+
+        // Real-time Products listener
+        onSnapshot(
+          productsCol(),
+          (snap) => {
+            products = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            products.sort((a, b) => (a.sku || "").localeCompare(b.sku || ""));
+            renderAllStorefront();
+            renderAdminProducts();
+            renderAdminDashboard();
+          },
+          (err) => console.error("Products snapshot error:", err)
+        );
+
+        // Real-time Orders listener
+        onSnapshot(
+          ordersCol(),
+          (snap) => {
+            orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            orders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            renderAdminDashboard();
+            renderAdminOrders();
+            renderSheetMirror();
+            renderAccountModal();
+            const trackVal = document.getElementById("trackOrderInput").value.trim();
+            if (trackVal && !document.getElementById("trackModal").classList.contains("hidden")) {
+              lookupOrder(trackVal);
+            }
+          },
+          (err) => console.error("Orders snapshot error:", err)
+        );
+
+        // Real-time Settings listener
+        onSnapshot(
+          settingsDoc(),
+          (snap) => {
+            if (snap.exists()) {
+              storeSettings = { ...DEFAULT_SETTINGS, ...snap.data() };
+              applyStoreSettingsUI();
+              populateAdminCmsForm();
+              populateSheetConfigUI();
+            }
+          },
+          (err) => console.error("Settings snapshot error:", err)
+        );
+      } catch (err) {
+        console.error("Init error:", err);
+        products = [...SEED_PRODUCTS];
+        applyStoreSettingsUI();
+        renderAllStorefront();
+      }
+    }
+
+    function applyStoreSettingsUI() {
+      const txt = storeSettings.announcementText || DEFAULT_SETTINGS.announcementText;
+      const segHTML = `<span class="inline-flex items-center gap-2 text-chrome"><span class="w-1.5 h-1.5 rounded-full bg-volt"></span>${txt}</span><span>${txt}</span>`;
+      document.getElementById("marqueeSegment1").innerHTML = segHTML;
+      document.getElementById("marqueeSegment2").innerHTML = segHTML;
+      document.getElementById("heroEditionTag").textContent = storeSettings.editionTag || DEFAULT_SETTINGS.editionTag;
+      document.getElementById("heroHeadline").textContent = storeSettings.heroHeadline || DEFAULT_SETTINGS.heroHeadline;
+      document.getElementById("heroSubtext").textContent = storeSettings.heroSubtext || DEFAULT_SETTINGS.heroSubtext;
+      document.getElementById("promoInput").placeholder = `Promo code (${storeSettings.promoCode || "REINCLO10"})`;
+    }
+
+    /* -----------------------------------------------------------------------
+       7. STOREFRONT RENDERING (SPOTLIGHT & CATALOG)
+       ----------------------------------------------------------------------- */
+    function getTotalStock(p) {
+      if (!p || !p.stock) return 0;
+      return Object.values(p.stock).reduce((a, b) => a + Number(b || 0), 0);
+    }
+
+    function renderAllStorefront() {
+      document.getElementById("heroActiveSkus").textContent = `${String(products.length).padStart(2, "0")} Numbered Kits`;
+      renderSpotlight();
+      renderCatalog();
+      renderBag();
+    }
+
+    function renderSpotlight() {
+      const p = products[0];
+      if (!p) return;
+      const total = getTotalStock(p);
+      document.getElementById("spotlightSku").textContent = p.sku;
+      document.getElementById("spotlightName").textContent = p.name;
+      document.getElementById("spotlightCategory").textContent = p.category;
+      document.getElementById("spotlightStockBadge").textContent = total > 0 ? `● ${total} IN STOCK` : "● SOLD OUT";
+      document.getElementById("spotlightVisual").innerHTML = renderProductVisual(p, spotlightView);
+    }
+
+    window.setSpotlightView = (v) => {
+      spotlightView = v;
+      document.getElementById("spotFrontBtn").className = v === "front" ? "px-2.5 py-1 bg-chrome text-obsidian font-bold rounded-sm transition" : "px-2.5 py-1 text-concrete hover:text-chrome transition";
+      document.getElementById("spotBackBtn").className = v === "back" ? "px-2.5 py-1 bg-chrome text-obsidian font-bold rounded-sm transition" : "px-2.5 py-1 text-concrete hover:text-chrome transition";
+      renderSpotlight();
+    };
+
+    window.openSpotlightProduct = () => {
+      if (products[0]) openProductModal(products[0].id);
+    };
+
+    window.toggleCardView = (id, view) => {
+      cardViewMap[id] = view;
+      renderCatalog();
+    };
+
+    function renderCatalog() {
+      const grid = document.getElementById("productGrid");
+      let list = products.filter((p) => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchQ = !q || p.name.toLowerCase().includes(q) || (p.sku || "").toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (activeSort === "price-asc") list.sort((a, b) => a.priceUSD - b.priceUSD);
+      if (activeSort === "price-desc") list.sort((a, b) => b.priceUSD - a.priceUSD);
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-16 text-center font-mono text-xs uppercase text-concrete">No kits match your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((p) => {
+          const total = getTotalStock(p);
+          const side = cardViewMap[p.id] || "front";
+          const badgeHtml =
+            p.badge && p.badge !== "None"
+              ? `<span class="bg-volt text-obsidian font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-sm">${p.badge}</span>`
+              : "";
+
+          const quickSizesHtml = SIZES.map((sz) => {
+            const qty = Number(p.stock?.[sz] || 0);
+            if (qty <= 0) {
+              return `<span class="px-2 py-1 rounded-sm text-[10px] font-mono text-concrete/35 line-through">${sz}</span>`;
+            }
+            return `<button onclick="event.stopPropagation(); quickAddSize('${p.id}', '${sz}')" class="px-2 py-1 rounded-sm text-[10px] font-mono font-bold bg-obsidian hover:bg-chrome hover:text-obsidian border border-steel text-chrome transition">${sz}</button>`;
+          }).join("");
+
+          return `
+            <article onclick="openProductModal('${p.id}')" class="group cursor-pointer bg-charcoal border border-steel hover:border-concrete rounded-sm overflow-hidden transition-all duration-300 flex flex-col justify-between">
+              <div class="stage-glow p-5 relative">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-[10px] text-concrete">${p.sku}</span>
+                    ${badgeHtml}
+                  </div>
+                  <!-- Front / Back Quick-Toggle Pill -->
+                  <div onclick="event.stopPropagation()" class="inline-flex border border-steel bg-obsidian p-0.5 rounded-sm font-mono text-[9px] uppercase">
+                    <button onclick="toggleCardView('${p.id}', 'front')" class="px-1.5 py-0.5 rounded-sm ${side === "front" ? "bg-chrome text-obsidian font-bold" : "text-concrete hover:text-chrome"}">F</button>
+                    <button onclick="toggleCardView('${p.id}', 'back')" class="px-1.5 py-0.5 rounded-sm ${side === "back" ? "bg-chrome text-obsidian font-bold" : "text-concrete hover:text-chrome"}">B</button>
+                  </div>
+                </div>
+
+                <div class="w-full aspect-square max-w-[240px] mx-auto transition-transform duration-500 group-hover:scale-105">
+                  ${renderProductVisual(p, side)}
+                </div>
+
+                <!-- Hover Quick-Add Size Bar -->
+                <div class="mt-4 pt-3 border-t border-steel/80 flex items-center justify-between gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
+                  <span class="font-mono text-[9px] uppercase text-concrete">Quick Add:</span>
+                  <div class="flex items-center gap-1">${quickSizesHtml}</div>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-5 bg-charcoal border-t border-steel flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 font-mono text-[10px] uppercase">
+                    <span class="text-concrete">${p.category}</span>
+                    <span class="text-steel">//</span>
+                    <span class="${total === 0 ? "text-red-400" : total <= 5 ? "text-volt" : "text-concrete"}">${total === 0 ? "SOLD OUT" : `${total} LEFT`}</span>
+                  </div>
+                  <h3 class="font-display uppercase tracking-wide text-xl text-chrome truncate mt-0.5">${p.name}</h3>
+                </div>
+                <div class="font-mono font-bold text-sm text-chrome shrink-0">${formatPriceFromUSD(p.priceUSD)}</div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.quickAddSize = (id, size) => addToBag(id, size);
+    window.focusCatalogSearch = () => {
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("searchInput").focus(), 350);
+    };
+
+    /* -----------------------------------------------------------------------
+       8. PRODUCT DETAIL MODAL & SIZE GUIDE
+       ----------------------------------------------------------------------- */
+    window.openProductModal = (id) => {
+      const p = products.find((x) => x.id === id);
+      if (!p) return;
+      activeModalProductId = id;
+      activeModalView = "front";
+      activeModalSize = SIZES.find((sz) => (p.stock?.[sz] || 0) > 0) || null;
+
+      document.getElementById("modalSku").textContent = p.sku;
+      document.getElementById("modalCategory").textContent = p.category;
+      const badgeEl = document.getElementById("modalBadge");
+      if (p.badge && p.badge !== "None") {
+        badgeEl.textContent = p.badge;
+        badgeEl.classList.remove("hidden");
+      } else {
+        badgeEl.classList.add("hidden");
+      }
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrice").textContent = formatPriceFromUSD(p.priceUSD);
+      document.getElementById("modalDesc").textContent = p.description;
+      document.getElementById("modalFabric").textContent = p.fabric;
+
+      setModalView("front");
+      renderModalSizes();
+
+      const modal = document.getElementById("productModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeProductModal = () => {
+      document.getElementById("productModal").classList.add("hidden");
+      document.getElementById("productModal").classList.remove("flex");
+    };
+
+    window.setModalView = (v) => {
+      activeModalView = v;
+      document.getElementById("modalFrontBtn").className = v === "front" ? "px-2.5 py-1 bg-chrome text-obsidian font-bold rounded-sm" : "px-2.5 py-1 text-concrete hover:text-chrome";
+      document.getElementById("modalBackBtn").className = v === "back" ? "px-2.5 py-1 bg-chrome text-obsidian font-bold rounded-sm" : "px-2.5 py-1 text-concrete hover:text-chrome";
+      const p = products.find((x) => x.id === activeModalProductId);
+      if (p) document.getElementById("modalVisual").innerHTML = renderProductVisual(p, v);
+    };
+
+    function renderModalSizes() {
+      const p = products.find((x) => x.id === activeModalProductId);
+      if (!p) return;
+      document.getElementById("modalSizeGrid").innerHTML = SIZES.map((sz) => {
+        const qty = Number(p.stock?.[sz] || 0);
+        const soldOut = qty <= 0;
+        const selected = activeModalSize === sz && !soldOut;
+        return `
+          <button
+            ${soldOut ? "disabled" : `onclick="selectModalSize('${sz}')"`}
+            class="rounded-sm border py-2 px-1 font-mono text-center transition ${
+              soldOut
+                ? "border-steel bg-obsidian text-concrete/30 cursor-not-allowed line-through"
+                : selected
+                ? "border-chrome bg-chrome text-obsidian font-bold"
+                : "border-steel bg-obsidian text-chrome hover:border-chrome"
+            }"
+          >
+            <div class="text-xs">${sz}</div>
+            <div class="text-[9px] mt-0.5 ${selected ? "text-obsidian/80" : qty <= 2 && !soldOut ? "text-volt" : "text-concrete"}">${soldOut ? "OUT" : `${qty} left`}</div>
+          </button>
+        `;
+      }).join("");
+
+      const addBtn = document.getElementById("modalAddBtn");
+      addBtn.disabled = !activeModalSize;
+      addBtn.textContent = activeModalSize ? `Add Size ${activeModalSize} To Bag` : "Sold Out";
+      addBtn.onclick = () => {
+        if (!activeModalSize) return;
+        addToBag(p.id, activeModalSize);
+        closeProductModal();
+      };
+    }
+
+    window.selectModalSize = (sz) => {
+      activeModalSize = sz;
+      renderModalSizes();
+    };
+
+    const SIZE_CHART = [
+      { size: "S", chest: 22.0, length: 27.0, shoulder: 20.0 },
+      { size: "M", chest: 23.2, length: 28.0, shoulder: 21.0 },
+      { size: "L", chest: 24.5, length: 29.0, shoulder: 22.0 },
+      { size: "XL", chest: 25.8, length: 30.2, shoulder: 23.0 },
+      { size: "XXL", chest: 27.0, length: 31.2, shoulder: 24.0 },
+    ];
+
+    window.openSizeGuide = () => {
+      renderSizeTable();
+      document.getElementById("sizeGuideModal").classList.remove("hidden");
+      document.getElementById("sizeGuideModal").classList.add("flex");
+    };
+    window.closeSizeGuide = () => {
+      document.getElementById("sizeGuideModal").classList.add("hidden");
+      document.getElementById("sizeGuideModal").classList.remove("flex");
+    };
+    window.setSizeUnit = (u) => {
+      sizeUnit = u;
+      document.getElementById("unitInBtn").className = u === "in" ? "px-3 py-1 bg-chrome text-obsidian font-bold rounded-sm" : "px-3 py-1 text-concrete hover:text-chrome";
+      document.getElementById("unitCmBtn").className = u === "cm" ? "px-3 py-1 bg-chrome text-obsidian font-bold rounded-sm" : "px-3 py-1 text-concrete hover:text-chrome";
+      renderSizeTable();
+    };
+    function renderSizeTable() {
+      const m = sizeUnit === "cm" ? 2.54 : 1;
+      const suf = sizeUnit === "cm" ? " cm" : '"';
+      document.getElementById("sizeTableBody").innerHTML = SIZE_CHART.map(
+        (r) => `<tr><td class="py-2.5 px-3.5 font-bold text-volt">${r.size}</td><td class="py-2.5 px-3.5">${(r.chest * m).toFixed(1)}${suf}</td><td class="py-2.5 px-3.5">${(r.length * m).toFixed(1)}${suf}</td><td class="py-2.5 px-3.5">${(r.shoulder * m).toFixed(1)}${suf}</td></tr>`
+      ).join("");
+    }
+
+    /* -----------------------------------------------------------------------
+       9. SHOPPING BAG, CHECKOUT & GOOGLE SHEETS SYNC
+       ----------------------------------------------------------------------- */
+    function addToBag(productId, size) {
+      const p = products.find((x) => x.id === productId);
+      if (!p) return;
+      const maxStock = Number(p.stock?.[size] || 0);
+      const existing = cart.find((c) => c.productId === productId && c.size === size);
+      if (existing) {
+        if (existing.qty >= maxStock) {
+          showToast(`Max available stock (${maxStock}) reached for Size ${size}`);
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        if (maxStock <= 0) return;
+        cart.push({ productId, size, qty: 1 });
+      }
+      renderBag();
+      openBag();
+      showToast(`Added ${p.name} (${size})`);
+    }
+
+    window.updateBagQty = (idx, delta) => {
+      const item = cart[idx];
+      const p = products.find((x) => x.id === item.productId);
+      const maxStock = Number(p?.stock?.[item.size] || 0);
+      const next = item.qty + delta;
+      if (next <= 0) cart.splice(idx, 1);
+      else if (next > maxStock) {
+        showToast(`Only ${maxStock} left in Size ${item.size}`);
+        return;
+      } else item.qty = next;
+      renderBag();
+    };
+
+    window.removeBagItem = (idx) => {
+      cart.splice(idx, 1);
+      renderBag();
+    };
+
+    function getBagTotalsUSD() {
+      const subtotalUSD = cart.reduce((sum, item) => {
+        const p = products.find((x) => x.id === item.productId);
+        return sum + (p ? Number(p.priceUSD) * item.qty : 0);
+      }, 0);
+      const discountUSD = promoApplied ? subtotalUSD * 0.1 : 0;
+      const totalUSD = subtotalUSD - discountUSD;
+      return { subtotalUSD, discountUSD, totalUSD };
+    }
+
+    function renderBag() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("bagCountBadge").textContent = count;
+      document.getElementById("bagSubtitle").textContent = `${count} ${count === 1 ? "ITEM" : "ITEMS"}`;
+
+      const listEl = document.getElementById("bagItemsList");
+      if (cart.length === 0) {
+        listEl.innerHTML = `<div class="py-16 text-center font-mono text-xs uppercase text-concrete">Your bag is empty.</div>`;
+      } else {
+        listEl.innerHTML = cart
+          .map((item, idx) => {
+            const p = products.find((x) => x.id === item.productId);
+            if (!p) return "";
+            return `
+              <div class="bg-obsidian border border-steel rounded-sm p-3 flex gap-3">
+                <div class="w-16 h-16 stage-glow border border-steel rounded-sm p-1 shrink-0">${renderProductVisual(p, "front")}</div>
+                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="truncate">
+                      <div class="font-display uppercase tracking-wide text-base text-chrome truncate">${p.name}</div>
+                      <div class="font-mono text-[10px] text-concrete">SIZE ${item.size} // ${p.sku}</div>
+                    </div>
+                    <button onclick="removeBagItem(${idx})" class="text-xs text-concrete hover:text-chrome">✕</button>
+                  </div>
+                  <div class="flex items-center justify-between mt-2 font-mono text-xs">
+                    <div class="inline-flex border border-steel rounded-sm">
+                      <button onclick="updateBagQty(${idx}, -1)" class="px-2 py-0.5 hover:bg-carbon">−</button>
+                      <span class="px-2.5 py-0.5 font-bold">${item.qty}</span>
+                      <button onclick="updateBagQty(${idx}, 1)" class="px-2 py-0.5 hover:bg-carbon">+</button>
+                    </div>
+                    <span class="font-bold text-chrome">${formatPriceFromUSD(p.priceUSD * item.qty)}</span>
+                  </div>
+                </div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      const { subtotalUSD, discountUSD, totalUSD } = getBagTotalsUSD();
+      document.getElementById("bagSubtotal").textContent = formatPriceFromUSD(subtotalUSD);
+      const discRow = document.getElementById("bagDiscountRow");
+      if (promoApplied && subtotalUSD > 0) {
+        discRow.classList.remove("hidden");
+        document.getElementById("bagDiscount").textContent = `-${formatPriceFromUSD(discountUSD)}`;
+      } else {
+        discRow.classList.add("hidden");
+      }
+      document.getElementById("bagTotal").textContent = formatPriceFromUSD(totalUSD);
+      document.getElementById("checkoutTriggerBtn").disabled = cart.length === 0;
+    }
+
+    window.applyPromoCode = () => {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const activePromo = (storeSettings.promoCode || "REINCLO10").toUpperCase();
+      const msg = document.getElementById("promoMsg");
+      msg.classList.remove("hidden");
+      if (code === activePromo) {
+        promoApplied = true;
+        msg.className = "font-mono text-[11px] text-volt";
+        msg.textContent = `✓ ${activePromo} applied (10% off)`;
+      } else {
+        promoApplied = false;
+        msg.className = "font-mono text-[11px] text-red-400";
+        msg.textContent = `Invalid code. Try ${activePromo}`;
+      }
+      renderBag();
+    };
+
+    window.openBag = () => {
+      document.getElementById("bagBackdrop").classList.remove("hidden");
+      document.getElementById("bagDrawer").classList.remove("translate-x-full");
+    };
+    window.closeBag = () => {
+      document.getElementById("bagBackdrop").classList.add("hidden");
+      document.getElementById("bagDrawer").classList.add("translate-x-full");
+    };
+
+    window.openCheckoutModal = () => {
+      closeBag();
+      if (currentCustomer?.email) document.getElementById("coEmail").value = currentCustomer.email;
+      const { totalUSD } = getBagTotalsUSD();
+      document.getElementById("coSummaryItems").innerHTML = cart
+        .map((i) => {
+          const p = products.find((x) => x.id === i.productId);
+          return `<div class="flex justify-between"><span>${i.qty}× ${p.name} (${i.size})</span><span class="font-semibold">${formatPriceFromUSD(p.priceUSD * i.qty)}</span></div>`;
+        })
+        .join("");
+      document.getElementById("coTotalDue").textContent = formatPriceFromUSD(totalUSD);
+      document.getElementById("checkoutFormView").classList.remove("hidden");
+      document.getElementById("checkoutSuccessView").classList.add("hidden");
+      document.getElementById("checkoutModal").classList.remove("hidden");
+      document.getElementById("checkoutModal").classList.add("flex");
+    };
+
+    window.closeCheckoutModal = () => {
+      document.getElementById("checkoutModal").classList.add("hidden");
+      document.getElementById("checkoutModal").classList.remove("flex");
+    };
+
+    async function pushOrderToGoogleSheet(order) {
+      const url = (storeSettings.sheetWebhookUrl || "").trim();
+      if (!url) return "Pending";
+
+      const payload = {
+        orderId: order.orderId,
+        date: new Date(order.createdAt).toLocaleString(),
+        customer: order.customerName,
+        email: order.email,
+        phone: order.phone,
+        address: `${order.address}, ${order.city}`,
+        items: (order.items || []).map((i) => `${i.qty}x ${i.name} (${i.size})`).join("; "),
+        total: formatPriceFromUSD(order.totalUSD, order.currency),
+        currency: order.currency,
+        payment: order.paymentMethod,
+        status: order.status,
+      };
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        return "Synced";
+      } catch (err) {
+        console.error("Google Sheet webhook error:", err);
+        return "Pending";
+      }
+    }
+
+    document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("placeOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "DISPATCHING ORDER...";
+
+      try {
+        const { subtotalUSD, discountUSD, totalUSD } = getBagTotalsUSD();
+        const orderId = `RC-${Math.floor(1000 + Math.random() * 9000)}`;
+        const orderItems = cart.map((i) => {
+          const p = products.find((x) => x.id === i.productId);
+          return { productId: p.id, sku: p.sku, name: p.name, size: i.size, qty: i.qty, priceUSD: p.priceUSD };
+        });
+
+        const newOrder = {
+          orderId,
+          userId: currentCustomer?.uid || "guest",
+          customerName: document.getElementById("coName").value.trim(),
+          email: document.getElementById("coEmail").value.trim().toLowerCase(),
+          phone: document.getElementById("coPhone").value.trim(),
+          address: document.getElementById("coAddress").value.trim(),
+          city: document.getElementById("coCity").value.trim(),
+          paymentMethod: document.getElementById("coPayment").value,
+          items: orderItems,
+          subtotalUSD,
+          discountUSD,
+          totalUSD,
+          currency: currentCurrency,
+          status: "Order Placed",
+          trackingNote: "Order logged at REINCLO Warehouse",
+          sheetSyncStatus: "Pending",
+          createdAt: Date.now(),
+        };
+
+        if (storeSettings.sheetAutoSync && storeSettings.sheetWebhookUrl) {
+          newOrder.sheetSyncStatus = await pushOrderToGoogleSheet(newOrder);
+        }
+
+        if (firestoreReady && auth.currentUser) {
+          await setDoc(orderDoc(orderId), newOrder);
+          for (const item of orderItems) {
+            const p = products.find((x) => x.id === item.productId);
+            if (p) {
+              const updatedStock = { ...p.stock };
+              updatedStock[item.size] = Math.max(0, Number(updatedStock[item.size] || 0) - item.qty);
+              await updateDoc(productDoc(p.id), { stock: updatedStock });
+            }
+          }
+        } else {
+          orders.unshift({ id: orderId, ...newOrder });
+          for (const item of orderItems) {
+            const p = products.find((x) => x.id === item.productId);
+            if (p && p.stock) p.stock[item.size] = Math.max(0, Number(p.stock[item.size] || 0) - item.qty);
+          }
+          renderAllStorefront();
+          renderAdminDashboard();
+          renderAdminOrders();
+          renderSheetMirror();
+        }
+
+        document.getElementById("confirmedOrderId").textContent = orderId;
+        document.getElementById("confirmedSheetStatus").textContent =
+          newOrder.sheetSyncStatus === "Synced"
+            ? "✓ Synced directly to Google Sheet"
+            : "● Logged to Mirror (Set Google Sheet URL in Admin to auto-push)";
+
+        document.getElementById("checkoutFormView").classList.add("hidden");
+        document.getElementById("checkoutSuccessView").classList.remove("hidden");
+        cart = [];
+        promoApplied = false;
+        document.getElementById("promoInput").value = "";
+        document.getElementById("promoMsg").classList.add("hidden");
+        renderBag();
+      } catch (err) {
+        console.error(err);
+        showToast("Error placing order.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirm & Place Order";
+      }
+    });
+
+    function copyTextFallback(text, label = "Copied") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(label);
+    }
+
+    window.copyOrderId = () => {
+      const id = document.getElementById("confirmedOrderId").textContent;
+      copyTextFallback(id, `Copied ${id}`);
+    };
+
+    /* -----------------------------------------------------------------------
+       10. TRACK ORDER & CUSTOMER ACCOUNT
+       ----------------------------------------------------------------------- */
+    function renderOrderCardHTML(order, showTrackBtn = false) {
+      const stepIdx = Math.max(0, ORDER_STEPS.indexOf(order.status));
+      const dateStr = new Date(order.createdAt || Date.now()).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+      return `
+        <div class="bg-obsidian border border-steel rounded-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-steel font-mono text-xs">
+            <div>
+              <span class="font-bold text-chrome">${order.orderId}</span>
+              <span class="text-concrete ml-2">${dateStr}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="bg-charcoal border border-steel text-volt px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase">${order.status}</span>
+              ${showTrackBtn ? `<button onclick="closeAccountModal(); openTrackModal('${order.orderId}')" class="text-[10px] underline text-chrome hover:text-volt uppercase">Track</button>` : ""}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-5 gap-1.5">
+            ${ORDER_STEPS.map((st, idx) => {
+              const done = idx <= stepIdx;
+              return `
+                <div>
+                  <div class="h-1.5 rounded-sm ${done ? "bg-volt" : "bg-steel"}"></div>
+                  <div class="font-mono text-[9px] uppercase mt-1 ${done ? "text-chrome font-semibold" : "text-concrete/50"}">${st}</div>
+                </div>`;
+            }).join("")}
+          </div>
+
+          <div class="bg-charcoal border border-steel rounded-sm p-2.5 font-mono text-[11px] flex flex-wrap justify-between gap-2">
+            <div><span class="text-concrete uppercase">Courier: </span><span class="text-chrome">${order.trackingNote || "Processing"}</span></div>
+            <div class="text-concrete">${order.address}, ${order.city || ""}</div>
+          </div>
+
+          <div class="space-y-1 font-mono text-xs">
+            ${(order.items || []).map((i) => `<div class="flex justify-between text-chrome"><span>${i.qty}× ${i.name} (${i.size})</span><span>${formatPriceFromUSD(i.priceUSD * i.qty, order.currency)}</span></div>`).join("")}
+            <div class="flex justify-between font-bold text-volt pt-2 border-t border-steel">
+              <span>TOTAL (${order.paymentMethod})</span>
+              <span>${formatPriceFromUSD(order.totalUSD, order.currency)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.openTrackModal = (prefillId = "") => {
+      document.getElementById("trackModal").classList.remove("hidden");
+      document.getElementById("trackModal").classList.add("flex");
+      if (prefillId) {
+        document.getElementById("trackOrderInput").value = prefillId;
+        lookupOrder(prefillId);
+      }
+    };
+    window.closeTrackModal = () => {
+      document.getElementById("trackModal").classList.add("hidden");
+      document.getElementById("trackModal").classList.remove("flex");
+    };
+
+    function lookupOrder(rawId) {
+      const id = rawId.trim().toUpperCase();
+      const found = orders.find((o) => (o.orderId || o.id || "").toUpperCase() === id);
+      const container = document.getElementById("trackResult");
+      if (!found) {
+        container.innerHTML = `<div class="bg-obsidian border border-steel rounded-sm p-4 font-mono text-xs text-red-400 text-center">No order found with ID "${id}".</div>`;
+        return;
+      }
+      container.innerHTML = renderOrderCardHTML(found, false);
+    }
+
+    document.getElementById("trackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      lookupOrder(document.getElementById("trackOrderInput").value);
+    });
+
+    window.openAccountModal = () => {
+      renderAccountModal();
+      document.getElementById("accountModal").classList.remove("hidden");
+      document.getElementById("accountModal").classList.add("flex");
+    };
+    window.closeAccountModal = () => {
+      document.getElementById("accountModal").classList.add("hidden");
+      document.getElementById("accountModal").classList.remove("flex");
+    };
+
+    window.setAuthMode = (mode) => {
+      authMode = mode;
+      document.getElementById("authTabSignIn").className = mode === "signin" ? "px-4 py-1.5 bg-chrome text-obsidian font-bold rounded-sm" : "px-4 py-1.5 text-concrete hover:text-chrome";
+      document.getElementById("authTabSignUp").className = mode === "signup" ? "px-4 py-1.5 bg-chrome text-obsidian font-bold rounded-sm" : "px-4 py-1.5 text-concrete hover:text-chrome";
+      document.getElementById("authSubmitBtn").textContent = mode === "signin" ? "Sign In" : "Create Account";
+      document.getElementById("authErrorMsg").classList.add("hidden");
+    };
+
+    window.quickDemoCustomerSignIn = () => {
+      currentCustomer = { uid: "demo-member", email: "member@reinclo.com" };
+      document.getElementById("accountDot").className = "w-1.5 h-1.5 rounded-full bg-volt";
+      document.getElementById("accountBtnLabel").textContent = "My Orders";
+      renderAccountModal();
+      showToast("Signed in as Demo Member");
+    };
+
+    document.getElementById("customerAuthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPassword").value;
+      const errEl = document.getElementById("authErrorMsg");
+      errEl.classList.add("hidden");
+
+      try {
+        if (auth) {
+          if (authMode === "signup") await createUserWithEmailAndPassword(auth, email, pass);
+          else await signInWithEmailAndPassword(auth, email, pass);
+          showToast("Authenticated");
+        } else {
+          currentCustomer = { uid: "local-" + email, email };
+          renderAccountModal();
+        }
+      } catch (err) {
+        if (err.code === "auth/operation-not-allowed") {
+          currentCustomer = { uid: "email-" + email, email };
+          document.getElementById("accountDot").className = "w-1.5 h-1.5 rounded-full bg-volt";
+          document.getElementById("accountBtnLabel").textContent = "My Orders";
+          renderAccountModal();
+          showToast("Signed in (Member Session)");
+        } else {
+          errEl.textContent = err.message.replace("Firebase:", "").trim();
+          errEl.classList.remove("hidden");
+        }
+      }
+    });
+
+    window.customerSignOut = async () => {
+      currentCustomer = null;
+      document.getElementById("accountDot").className = "w-1.5 h-1.5 rounded-full bg-concrete";
+      document.getElementById("accountBtnLabel").textContent = "Account";
+      if (auth) {
+        await signOut(auth);
+        await signInAnonymously(auth);
+      }
+      renderAccountModal();
+      showToast("Signed out");
+    };
+
+    function renderAccountModal() {
+      const authView = document.getElementById("accountAuthView");
+      const profView = document.getElementById("accountProfileView");
+      if (!currentCustomer) {
+        authView.classList.remove("hidden");
+        profView.classList.add("hidden");
+        return;
+      }
+      authView.classList.add("hidden");
+      profView.classList.remove("hidden");
+      document.getElementById("profileEmailHeading").textContent = currentCustomer.email;
+
+      const myOrders = orders.filter(
+        (o) => o.userId === currentCustomer.uid || (o.email || "").toLowerCase() === currentCustomer.email.toLowerCase()
+      );
+      const list = document.getElementById("customerOrderHistoryList");
+      list.innerHTML =
+        myOrders.length === 0
+          ? `<div class="bg-obsidian border border-steel rounded-sm p-6 font-mono text-xs text-center text-concrete">No orders placed under ${currentCustomer.email} yet.</div>`
+          : myOrders.map((o) => renderOrderCardHTML(o, true)).join("");
+    }
+
+    /* -----------------------------------------------------------------------
+       11. ADMIN STUDIO (5 TABS)
+       ----------------------------------------------------------------------- */
+    window.openAdminGate = () => {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminGateModal").classList.remove("hidden");
+      document.getElementById("adminGateModal").classList.add("flex");
+    };
+    window.closeAdminGate = () => {
+      document.getElementById("adminGateModal").classList.add("hidden");
+      document.getElementById("adminGateModal").classList.remove("flex");
+    };
+
+    document.getElementById("adminPinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("adminPinInput").value.trim() === "1234") unlockAdminStudio();
+      else showToast("Incorrect PIN (Use 1234)");
+    });
+
+    window.unlockAdminStudio = () => {
+      closeAdminGate();
+      const overlay = document.getElementById("adminStudioOverlay");
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+      updateAdminPreview();
+      updatePriceConversionHint();
+      renderAdminDashboard();
+      renderAdminOrders();
+      renderAdminProducts();
+      renderSheetMirror();
+      populateSheetConfigUI();
+      populateAdminCmsForm();
+    };
+
+    window.closeAdminStudio = () => {
+      document.getElementById("adminStudioOverlay").classList.add("hidden");
+      document.getElementById("adminStudioOverlay").classList.remove("flex");
+    };
+
+    window.switchAdminTab = (tab) => {
+      document.querySelectorAll(".admin-panel").forEach((p) => p.classList.add("hidden"));
+      document.getElementById(`adminTab-${tab}`).classList.remove("hidden");
+      document.querySelectorAll(".admin-tab").forEach((b) => {
+        const act = b.dataset.adminTab === tab;
+        b.classList.toggle("border-volt", act);
+        b.classList.toggle("text-chrome", act);
+        b.classList.toggle("font-bold", act);
+        b.classList.toggle("border-transparent", !act);
+        b.classList.toggle("text-concrete", !act);
+      });
+    };
+
+    function renderAdminDashboard() {
+      const revUSD = orders.reduce((s, o) => s + Number(o.totalUSD || 0), 0);
+      let lowStock = 0;
+      products.forEach((p) => {
+        Object.values(p.stock || {}).forEach((q) => {
+          if (Number(q) <= 2) lowStock++;
+        });
+      });
+      document.getElementById("kpiRevenue").textContent = formatPriceFromUSD(revUSD);
+      document.getElementById("kpiOrders").textContent = orders.length;
+      document.getElementById("kpiSkus").textContent = products.length;
+      document.getElementById("kpiLowStock").textContent = lowStock;
+
+      const feed = document.getElementById("dashboardRecentOrders");
+      if (orders.length === 0) {
+        feed.innerHTML = `<div class="font-mono text-xs text-concrete py-6 text-center">No orders yet. Place a test order from the storefront.</div>`;
+        return;
+      }
+      feed.innerHTML = orders
+        .slice(0, 5)
+        .map(
+          (o) => `
+          <div class="bg-obsidian border border-steel rounded-sm p-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+            <div>
+              <span class="text-chrome font-bold">${o.orderId}</span>
+              <span class="text-concrete ml-2">${o.customerName} (${o.city || "-"})</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-volt">${o.status}</span>
+              <span class="text-chrome font-bold">${formatPriceFromUSD(o.totalUSD, o.currency)}</span>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    window.renderAdminOrders = () => {
+      const filter = document.getElementById("adminOrderFilter").value;
+      const list = orders.filter((o) => filter === "All" || o.status === filter);
+      const container = document.getElementById("adminOrdersList");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-charcoal border border-steel rounded-sm p-6 font-mono text-xs text-concrete text-center">No orders match this status.</div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((o) => {
+          const syncClass = o.sheetSyncStatus === "Synced" ? "text-volt border-volt/40" : "text-concrete border-steel";
+          return `
+            <div class="bg-charcoal border border-steel rounded-sm p-4 space-y-3 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-steel font-mono">
+                <div>
+                  <span class="font-bold text-chrome">${o.orderId}</span>
+                  <span class="text-chrome ml-2">${o.customerName}</span>
+                  <span class="text-concrete ml-2">${o.phone} // ${o.city || "-"}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] px-2 py-0.5 rounded-sm border ${syncClass}">Sheet: ${o.sheetSyncStatus || "Pending"}</span>
+                  <span class="font-bold text-volt">${formatPriceFromUSD(o.totalUSD, o.currency)}</span>
+                </div>
+              </div>
+
+              <div class="font-mono text-[11px] text-concrete">
+                ${(o.items || []).map((i) => `${i.qty}× ${i.name} [${i.size}]`).join("  //  ")}
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+                <div class="md:col-span-4">
+                  <select id="status-${o.id}" class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 font-mono text-xs text-chrome">
+                    ${ORDER_STEPS.map((s) => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="md:col-span-6">
+                  <input id="track-${o.id}" type="text" value="${(o.trackingNote || "").replace(/"/g, "&quot;")}" placeholder="Courier tracking note..." class="w-full bg-obsidian border border-steel rounded-sm px-2.5 py-1.5 text-xs text-chrome" />
+                </div>
+                <div class="md:col-span-2">
+                  <button onclick="saveAdminOrder('${o.id}')" class="w-full bg-chrome text-obsidian hover:bg-white py-1.5 rounded-sm font-mono font-bold uppercase text-[11px] transition">Save</button>
+                </div>
+              </div>
+            </div>`;
+        })
+        .join("");
+    };
+
+    window.saveAdminOrder = async (id) => {
+      const status = document.getElementById(`status-${id}`).value;
+      const trackingNote = document.getElementById(`track-${id}`).value.trim();
+      try {
+        if (firestoreReady && auth.currentUser) {
+          await updateDoc(orderDoc(id), { status, trackingNote });
+        } else {
+          const o = orders.find((x) => x.id === id);
+          if (o) {
+            o.status = status;
+            o.trackingNote = trackingNote;
+          }
+          renderAdminOrders();
+          renderAdminDashboard();
+          renderSheetMirror();
+        }
+        showToast(`Order ${id} → ${status}`);
+      } catch (err) {
+        console.error(err);
+        showToast("Error updating order");
+      }
+    };
+
+    /* --- TAB 3: PRODUCTS --- */
+    window.openNewProductCreator = () => {
+      resetProductForm();
+      document.getElementById("productEditorCard").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("apName").focus();
+    };
+
+    window.setAdminPreviewSide = (side) => {
+      adminPreviewSide = side;
+      document.getElementById("apPrevFrontBtn").className = side === "front" ? "px-2 py-0.5 bg-chrome text-obsidian font-bold rounded-sm" : "px-2 py-0.5 text-concrete hover:text-chrome";
+      document.getElementById("apPrevBackBtn").className = side === "back" ? "px-2 py-0.5 bg-chrome text-obsidian font-bold rounded-sm" : "px-2 py-0.5 text-concrete hover:text-chrome";
+      updateAdminPreview();
+    };
+
+    window.updatePriceConversionHint = () => {
+      const usd = Number(document.getElementById("apPriceUSD").value || 0);
+      document.getElementById("priceConversionHint").textContent =
+        `Auto-converts to: ৳${Math.round(usd * USD_TO_BDT).toLocaleString()} BDT • £${Math.round(usd * USD_TO_GBP).toLocaleString()} GBP`;
+    };
+
+    window.switchImageMode = () => {
+      const mode = document.getElementById("apImageMode").value;
+      document.getElementById("imgMode-svg").classList.toggle("hidden", mode !== "svg");
+      document.getElementById("imgMode-upload").classList.toggle("hidden", mode !== "upload");
+      document.getElementById("imgMode-url").classList.toggle("hidden", mode !== "url");
+      updateAdminPreview();
+    };
+
+    window.handleProductImageUpload = (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxDim = 480;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          uploadedImageDataUrl = canvas.toDataURL("image/jpeg", 0.8);
+          updateAdminPreview();
+          showToast("Image compressed & ready");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.updateAdminPreview = () => {
+      const mode = document.getElementById("apImageMode").value;
+      const preview = document.getElementById("adminProductPreview");
+      if (mode === "upload" && uploadedImageDataUrl) {
+        preview.innerHTML = `<img src="${uploadedImageDataUrl}" alt="Preview" class="w-full h-full object-contain" />`;
+        return;
+      }
+      if (mode === "url") {
+        const url = document.getElementById("apImageUrl").value.trim();
+        if (url) {
+          preview.innerHTML = `<img src="${url}" alt="Preview" class="w-full h-full object-contain" />`;
+          return;
+        }
+      }
+      const cfg = {
+        baseColor: document.getElementById("apColor1").value,
+        accentColor: document.getElementById("apColor2").value,
+        trimColor: document.getElementById("apColor3").value,
+        pattern: document.getElementById("apPattern").value,
+        frontMark: document.getElementById("apFrontMark").value || "REINCLO",
+        backText: document.getElementById("apBackText").value || "ARCHIVE",
+        number: document.getElementById("apNumber").value || "01",
+      };
+      preview.innerHTML = generateJerseySVG(cfg, adminPreviewSide, document.getElementById("apCategory").value);
+    };
+
+    function renderAdminProducts() {
+      const list = document.getElementById("adminProductsList");
+      list.innerHTML = products
+        .map(
+          (p) => `
+          <div class="bg-charcoal border border-steel rounded-sm p-3.5 space-y-3">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 stage-glow border border-steel rounded-sm p-1 shrink-0">${renderProductVisual(p, "front")}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] bg-obsidian border border-steel px-2 py-0.5 text-volt">${p.sku}</span>
+                  <span class="font-display uppercase tracking-wide text-lg text-chrome truncate">${p.name}</span>
+                </div>
+                <div class="font-mono text-[11px] text-concrete mt-0.5">
+                  $${p.priceUSD} (${formatPriceFromUSD(p.priceUSD, "BDT")}) // ${p.category}
+                </div>
+              </div>
+              <div class="flex gap-1.5 font-mono text-[10px]">
+                <button onclick="editAdminProduct('${p.id}')" class="border border-steel bg-obsidian hover:border-chrome text-chrome px-3 py-1.5 rounded-sm uppercase">Edit</button>
+                <button onclick="deleteAdminProduct('${p.id}')" class="border border-red-900 text-red-400 hover:bg-red-900/40 px-3 py-1.5 rounded-sm uppercase transition">Del</button>
+              </div>
+            </div>
+            <!-- Quick Stock Adjust Bar -->
+            <div class="grid grid-cols-5 gap-1.5 pt-2 border-t border-steel font-mono text-[10px]">
+              ${SIZES.map((sz) => {
+                const q = Number(p.stock?.[sz] || 0);
+                return `
+                  <div class="bg-obsidian border border-steel rounded-sm px-1.5 py-1 flex items-center justify-between">
+                    <span class="text-concrete">${sz}</span>
+                    <div class="flex items-center gap-1">
+                      <button onclick="quickAdjustStock('${p.id}', '${sz}', -1)" class="text-concrete hover:text-chrome px-0.5">−</button>
+                      <span class="${q <= 2 ? "text-volt font-bold" : "text-chrome"}">${q}</span>
+                      <button onclick="quickAdjustStock('${p.id}', '${sz}', 1)" class="text-concrete hover:text-chrome px-0.5">+</button>
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    window.quickAdjustStock = async (id, size, delta) => {
+      const p = products.find((x) => x.id === id);
+      if (!p) return;
+      const nextStock = { ...p.stock };
+      nextStock[size] = Math.max(0, Number(nextStock[size] || 0) + delta);
+      try {
+        if (firestoreReady && auth.currentUser) {
+          await updateDoc(productDoc(id), { stock: nextStock });
+        } else {
+          p.stock = nextStock;
+          renderAllStorefront();
+          renderAdminProducts();
+          renderAdminDashboard();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    window.editAdminProduct = (id) => {
+      const p = products.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById("prodFormHeading").textContent = `Edit ${p.sku}`;
+      document.getElementById("cancelEditProdBtn").classList.remove("hidden");
+      document.getElementById("apId").value = p.id;
+      document.getElementById("apName").value = p.name;
+      document.getElementById("apSku").value = p.sku;
+      document.getElementById("apCategory").value = p.category;
+      document.getElementById("apPriceUSD").value = p.priceUSD;
+      document.getElementById("apBadge").value = p.badge || "None";
+      document.getElementById("apFabric").value = p.fabric || "280 GSM Heavy Jacquard Mesh";
+      document.getElementById("apDesc").value = p.description || "";
+      document.getElementById("apImageMode").value = p.imageMode || "svg";
+      document.getElementById("apImageUrl").value = p.imageMode === "url" ? p.imageUrl || "" : "";
+      uploadedImageDataUrl = p.imageMode === "upload" ? p.imageUrl || "" : "";
+      document.getElementById("apColor1").value = p.svgConfig?.baseColor || "#111114";
+      document.getElementById("apColor2").value = p.svgConfig?.accentColor || "#D9FF00";
+      document.getElementById("apColor3").value = p.svgConfig?.trimColor || "#F4F4F6";
+      document.getElementById("apPattern").value = p.svgConfig?.pattern || "stripes";
+      document.getElementById("apFrontMark").value = p.svgConfig?.frontMark || "REINCLO";
+      document.getElementById("apBackText").value = p.svgConfig?.backText || "ARCHIVE";
+      document.getElementById("apNumber").value = p.svgConfig?.number || "01";
+      document.getElementById("apStockS").value = p.stock?.S ?? 0;
+      document.getElementById("apStockM").value = p.stock?.M ?? 0;
+      document.getElementById("apStockL").value = p.stock?.L ?? 0;
+      document.getElementById("apStockXL").value = p.stock?.XL ?? 0;
+      document.getElementById("apStockXXL").value = p.stock?.XXL ?? 0;
+      updatePriceConversionHint();
+      switchImageMode();
+    };
+
+    window.resetProductForm = () => {
+      document.getElementById("adminProductForm").reset();
+      document.getElementById("apId").value = "";
+      uploadedImageDataUrl = "";
+      document.getElementById("prodFormHeading").textContent = "Add New Product";
+      document.getElementById("cancelEditProdBtn").classList.add("hidden");
+      updatePriceConversionHint();
+      switchImageMode();
+    };
+
+    document.getElementById("adminProductForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const existingId = document.getElementById("apId").value;
+      const sku = document.getElementById("apSku").value.trim().toUpperCase();
+      const id = existingId || sku.toLowerCase().replace(/[^a-z0-9-]/g, "") + "-" + Date.now().toString().slice(-3);
+      const imageMode = document.getElementById("apImageMode").value;
+      const imageUrl =
+        imageMode === "upload"
+          ? uploadedImageDataUrl
+          : imageMode === "url"
+          ? document.getElementById("apImageUrl").value.trim()
+          : "";
+
+      const payload = {
+        id,
+        sku,
+        name: document.getElementById("apName").value.trim(),
+        category: document.getElementById("apCategory").value,
+        priceUSD: Number(document.getElementById("apPriceUSD").value),
+        badge: document.getElementById("apBadge").value,
+        fabric: document.getElementById("apFabric").value.trim(),
+        description: document.getElementById("apDesc").value.trim(),
+        imageMode,
+        imageUrl,
+        svgConfig: {
+          baseColor: document.getElementById("apColor1").value,
+          accentColor: document.getElementById("apColor2").value,
+          trimColor: document.getElementById("apColor3").value,
+          pattern: document.getElementById("apPattern").value,
+          frontMark: document.getElementById("apFrontMark").value.trim() || "REINCLO",
+          backText: document.getElementById("apBackText").value.trim() || "ARCHIVE",
+          number: document.getElementById("apNumber").value.trim() || "01",
+        },
+        stock: {
+          S: Number(document.getElementById("apStockS").value),
+          M: Number(document.getElementById("apStockM").value),
+          L: Number(document.getElementById("apStockL").value),
+          XL: Number(document.getElementById("apStockXL").value),
+          XXL: Number(document.getElementById("apStockXXL").value),
+        },
+      };
+
+      try {
+        if (firestoreReady && auth.currentUser) {
+          await setDoc(productDoc(id), payload);
+        } else {
+          const idx = products.findIndex((x) => x.id === id);
+          if (idx >= 0) products[idx] = payload;
+          else products.push(payload);
+          renderAllStorefront();
+          renderAdminProducts();
+          renderAdminDashboard();
+        }
+        resetProductForm();
+        showToast(`Saved ${sku} live`);
+      } catch (err) {
+        console.error(err);
+        showToast("Error saving product");
+      }
+    });
+
+    window.deleteAdminProduct = async (id) => {
+      try {
+        if (firestoreReady && auth.currentUser) {
+          await deleteDoc(productDoc(id));
+        } else {
+          products = products.filter((x) => x.id !== id);
+          renderAllStorefront();
+          renderAdminProducts();
+          renderAdminDashboard();
+        }
+        showToast("Product removed");
+      } catch (err) {
+        console.error(err);
+        showToast("Error deleting product");
+      }
+    };
+
+    /* --- TAB 4: GOOGLE SHEETS --- */
+    function populateSheetConfigUI() {
+      document.getElementById("sheetWebhookUrl").value = storeSettings.sheetWebhookUrl || "";
+      document.getElementById("sheetAutoSyncToggle").checked = storeSettings.sheetAutoSync !== false;
+    }
+
+    window.saveSheetConfig = async () => {
+      storeSettings.sheetWebhookUrl = document.getElementById("sheetWebhookUrl").value.trim();
+      storeSettings.sheetAutoSync = document.getElementById("sheetAutoSyncToggle").checked;
+      try {
+        if (firestoreReady && auth.currentUser) {
+          await setDoc(settingsDoc(), storeSettings);
+        }
+        showToast("Google Sheets URL saved");
+      } catch (err) {
+        console.error(err);
+        showToast("Error saving URL");
+      }
+    };
+
+    window.sendTestSheetRow = async () => {
+      const url = document.getElementById("sheetWebhookUrl").value.trim();
+      if (!url) {
+        showToast("Paste your Google Apps Script URL first");
+        return;
+      }
+      storeSettings.sheetWebhookUrl = url;
+      const testOrder = {
+        orderId: "RC-TEST",
+        createdAt: Date.now(),
+        customerName: "REINCLO Test Drop",
+        email: "ops@reinclo.com",
+        phone: "+880 1700-000000",
+        address: "Warehouse 01",
+        city: "Dhaka",
+        items: [{ qty: 1, name: "Obsidian Pitch Jersey", size: "L" }],
+        totalUSD: 62,
+        currency: currentCurrency,
+        paymentMethod: "Cash on Delivery",
+        status: "Order Placed",
+      };
+      const res = await pushOrderToGoogleSheet(testOrder);
+      showToast(res === "Synced" ? "Test row sent to Google Sheet!" : "Webhook failed");
+    };
+
+    window.copyAppsScriptCode = () => {
+      copyTextFallback(document.getElementById("appsScriptCodeBlock").textContent, "Apps Script code copied");
+    };
+
+    function renderSheetMirror() {
+      const body = document.getElementById("sheetMirrorBody");
+      if (orders.length === 0) {
+        body.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-concrete">No orders yet.</td></tr>`;
+        return;
+      }
+      body.innerHTML = orders
+        .map((o, i) => {
+          const itemsStr = (o.items || []).map((it) => `${it.qty}x ${it.name} (${it.size})`).join("; ");
+          return `
+            <tr class="hover:bg-obsidian">
+              <td class="p-2.5 border-r border-steel text-center text-concrete">${i + 1}</td>
+              <td class="p-2.5 border-r border-steel font-bold text-chrome">${o.orderId}</td>
+              <td class="p-2.5 border-r border-steel text-concrete">${new Date(o.createdAt).toLocaleDateString()}</td>
+              <td class="p-2.5 border-r border-steel">${o.customerName}</td>
+              <td class="p-2.5 border-r border-steel text-concrete">${o.phone}</td>
+              <td class="p-2.5 border-r border-steel max-w-[200px] truncate" title="${itemsStr}">${itemsStr}</td>
+              <td class="p-2.5 border-r border-steel font-bold">${formatPriceFromUSD(o.totalUSD, o.currency)}</td>
+              <td class="p-2.5 border-r border-steel text-concrete">${o.paymentMethod}</td>
+              <td class="p-2.5 border-r border-steel">${o.status}</td>
+              <td class="p-2.5 ${o.sheetSyncStatus === "Synced" ? "text-volt font-bold" : "text-concrete"}">${o.sheetSyncStatus || "Pending"}</td>
+            </tr>`;
+        })
+        .join("");
+    }
+
+    window.syncAllPendingToSheet = async () => {
+      const url = document.getElementById("sheetWebhookUrl").value.trim();
+      if (!url) {
+        showToast("Enter your Google Apps Script URL first");
+        return;
+      }
+      storeSettings.sheetWebhookUrl = url;
+      const unsynced = orders.filter((o) => o.sheetSyncStatus !== "Synced");
+      if (unsynced.length === 0) {
+        showToast("All orders already synced");
+        return;
+      }
+      let count = 0;
+      for (const o of unsynced) {
+        const res = await pushOrderToGoogleSheet(o);
+        if (res === "Synced") {
+          count++;
+          if (firestoreReady && auth.currentUser) {
+            await updateDoc(orderDoc(o.id), { sheetSyncStatus: "Synced" });
+          } else {
+            o.sheetSyncStatus = "Synced";
+          }
+        }
+      }
+      renderSheetMirror();
+      renderAdminOrders();
+      showToast(`Synced ${count} pending order(s)`);
+    };
+
+    window.exportOrdersCsv = () => {
+      const headers = ["Order ID", "Date", "Customer", "Email", "Phone", "Address", "Items", "Total", "Currency", "Payment", "Status"];
+      const rows = orders.map((o) => [
+        o.orderId,
+        new Date(o.createdAt).toISOString(),
+        o.customerName,
+        o.email,
+        o.phone,
+        `${o.address}, ${o.city || ""}`,
+        (o.items || []).map((i) => `${i.qty}x ${i.name} (${i.size})`).join("; "),
+        formatPriceFromUSD(o.totalUSD, o.currency),
+        o.currency,
+        o.paymentMethod,
+        o.status,
+      ]);
+      const csv = [headers, ...rows]
+        .map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `REINCLO-Orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV exported");
+    };
+
+    /* --- TAB 5: STOREFRONT CMS --- */
+    function populateAdminCmsForm() {
+      document.getElementById("cmsAnnouncement").value = storeSettings.announcementText || "";
+      document.getElementById("cmsEditionTag").value = storeSettings.editionTag || "";
+      document.getElementById("cmsHeroHeadline").value = storeSettings.heroHeadline || "";
+      document.getElementById("cmsHeroSubtext").value = storeSettings.heroSubtext || "";
+      document.getElementById("cmsPromoCode").value = storeSettings.promoCode || "REINCLO10";
+    }
+
+    document.getElementById("adminCmsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      storeSettings = {
+        ...storeSettings,
+        announcementText: document.getElementById("cmsAnnouncement").value.trim(),
+        editionTag: document.getElementById("cmsEditionTag").value.trim(),
+        heroHeadline: document.getElementById("cmsHeroHeadline").value.trim(),
+        heroSubtext: document.getElementById("cmsHeroSubtext").value.trim(),
+        promoCode: document.getElementById("cmsPromoCode").value.trim().toUpperCase(),
+      };
+      try {
+        if (firestoreReady && auth.currentUser) {
+          await setDoc(settingsDoc(), storeSettings);
+        } else {
+          applyStoreSettingsUI();
+        }
+        showToast("Storefront CMS published live");
+      } catch (err) {
+        console.error(err);
+        showToast("Error publishing CMS");
+      }
+    });
+
+    /* -----------------------------------------------------------------------
+       12. UI EVENT LISTENERS & TOAST
+       ----------------------------------------------------------------------- */
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
+    }
+
+    window.toggleMobileMenu = (force) => {
+      const m = document.getElementById("mobileMenu");
+      if (typeof force === "boolean") m.classList.toggle("hidden", !force);
+      else m.classList.toggle("hidden");
+    };
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => toggleMobileMenu());
+
+    document.getElementById("currencySelect").addEventListener("change", (e) => {
+      currentCurrency = e.target.value;
+      renderAllStorefront();
+      renderAdminDashboard();
+      renderAdminOrders();
+      renderSheetMirror();
+      showToast(`Currency: ${currentCurrency}`);
+    });
+
+    document.querySelectorAll(".cat-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.category;
+        document.querySelectorAll(".cat-tab").forEach((b) => {
+          const act = b.dataset.category === activeCategory;
+          b.className = act
+            ? "cat-tab px-3.5 py-2 rounded-sm bg-chrome text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider transition"
+            : "cat-tab px-3.5 py-2 rounded-sm bg-charcoal text-concrete hover:text-chrome border border-steel font-mono text-[11px] uppercase tracking-wider transition";
+        });
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      activeSort = e.target.value;
+      renderCatalog();
+    });
+
+    // Boot
+    initApp();
+  </script>
+</body>
+</html>
